@@ -4,6 +4,49 @@ Run commands from the repository root. [Quick start](README.md)
 
 All JSON brief arguments also accept `-` for stdin. Paths resolve from the current working directory. Output directories are new-only. The program reports unavailable options and can return a single take or a plan. Check `scores`, `blocked`, `reason` and `audio` before claiming a render. Use trusted local projects. Inspect paths and permissions before executing supplied code or rendering local assets.
 
+## Playing and exploring
+
+Run only the lines you need. The CLI prints JSON. Compact commands leave detailed files in the output directory.
+
+```sh
+python3 jamlin.py explore
+python3 jamlin.py explore recipe
+python3 jamlin.py explore perform
+python3 jamlin.py explore sounds
+python3 jamlin.py jam examples/bloom.json runs/demo
+python3 jamlin.py inspect runs/demo/A.json --track lead_base --limit 8
+python3 jamlin.py audition runs/demo/A.json lead runs/solo
+python3 jamlin.py reflect runs/demo
+python3 jamlin.py render runs/demo/B.json runs/replay
+```
+
+- `doctor --schema` aliases `explore recipe`. The example shows accepted fields together. Normally choose chords or degrees. Explicit chords take precedence. Custom parts replace defaults. `doctor --probe` reuses successful compiler checks for up to 30 minutes with matching paths and compiler metadata. Use --refresh to repeat. Network checks are always explicit.
+- `jam` runs play with rendering, reuses the build and summarizes the edit and signal issues. With no compiler or build it can save unrendered plans for briefs without measured balance. Full reports stay on disk. For multiple briefs use checkpoint below. `render` plays one score exactly as authored without generating alternatives.
+- `inspect` shows native and sample parts, patches, effects and six note events per track. Use --offset and --limit to page. Times are frames. `audition` makes a dry solo of a native stem, independent performance or native submix. `reflect` shows intent, first peak, lineup changes by bar and a listening question. It cannot judge emotion.
+- See [Bloom](examples/bloom.json). The optional top-level exact_motif uses every degree of the given motif in active lead bars before development, humanization and B edits. Degree zero starts at MIDI 60 plus the root pitch class. Use an unlocked lead with positive density and energy at least 0.5. Ordinary recipes keep the original chord-following first note and probabilistic rhythm.
+- Section develop accepts invert, reverse or fragment. Transition accepts pickup into a later lead, fill on an active snare, or breath to soften late attacks. These respond to the notes present. A pickup needs a gap. Top-level respond lists roles. Bass and arp try short chord-tone answers in rests, hats accent the lead and chords can move a crowded top voice down. Protected parts are skipped.
+- Section voices maps track IDs to engine, patch, adsr, velocity multipliers [first,last] or a parameter ramp [index,from,to] in native units. Ramps use 17 control points. Timbral changes get separate stems for release tails, up to 16 native tracks total. In Bloom, lead_base and lead_s1 feed lead. Measure levels again after changing sounds. Arrangement reviews precede timbre splits.
+
+## Connecting samples
+
+```sh
+python3 jamlin.py palette "warm pad"
+python3 jamlin.py palette piano
+python3 jamlin.py mount runs/demo/A.json lead_base runs/keys --links
+```
+
+Palette ranks native test patches by role and spectral brightness. These are starting points. Sample search puts likely sustains before releases using filename hints. Check the source before playing. Mount defaults to VCSL Kawai Player piano sustains. It plans just the pitches and velocity layers in the part, up to two semitones from a recorded root. It leaves other parts and mix routing intact. The recordings label MIDI 72 as C4. The mapping uses four approximate velocity bands and no automatic release noises.
+
+With a cold cache, the last command reports missing files, cost and links. After permission use --fetch --render instead of --links with a fresh output folder. The 25,000,000 byte budget covers the missing subset. Raise --budget only deliberately. Supply files offline under cache/kawai using original basenames, or set --cache. A complete cache writes A.json even without --fetch. The index verifies sizes and audio signatures only. Use trusted assets. Paths resolve from the repository root.
+
+For local sounds use `mount SCORE TRACK OUT --bank BANK.json --render`. The same object works in a play brief under `"mount":{"lead": BANK_OBJECT}`. Choose one of the following bank formats.
+
+- `{"path":"private/C4.wav","root":60}` for a known isolated WAV within three semitones.
+- `{"sfz":"private/keys.sfz"}` for supported local SFZ regions.
+- `{"regions":[{"path":"private/note.wav","root":60,"key":[58,62]}]}` for explicit performance zones including velocity, release and round robin options.
+
+Mount replaces the selected synth while preserving written notes. Keep the original score for the synth version. Use render for a fully sampled score. A bank with missing attacks can fail at render time. Choose a fuller bank or edit the performance. No automatic substitution. Check level in the mix before choosing a take.
+
 ## Write, audition, revise
 
 `play BRIEF OUT [--render] [--memory FILE]` accepts any one of the following.

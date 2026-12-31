@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 python3 audit.py
+python3 -m unittest discover -s tests -p test_playroom.py
 mkdir -p runs/check
 python3 jamlin.py doctor
 python3 core/instrument.py build > runs/check/engines.json

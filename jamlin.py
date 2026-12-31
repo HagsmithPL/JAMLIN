@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""JAMLIN 0.1.2. JSON in, editable takes and evidence out."""
+"""JAMLIN 0.1.4. JSON in, editable takes and evidence out."""
 import argparse, json, os, sys, shutil, tempfile, wave, subprocess, math
 from fractions import Fraction
 from copy import deepcopy
 from importlib.util import find_spec
 from pathlib import Path
 from contextlib import contextmanager
-import workspace
+import workspace,playroom
 import arrange, fret, listen, rig, shiny, takes, vocal
 
 VERSION="music-brain/0.1"
@@ -36,12 +36,12 @@ def doctor():
     have=(ROOT/"instrument.py").is_file()
     nam=os.getenv("AI_INSTRUMENT_NAM_RENDER","")
     lv=os.getenv("AI_BRAIN_NAM_LV2","")
-    return dict(environment=workspace.limits(),project="JAMLIN",version="0.1.2",schema=VERSION,engine_source=have,native_built=have and all(os.access(ROOT/"build"/p,os.X_OK) for p in ("instrument","fx")),
+    return dict(environment=workspace.limits(),project="JAMLIN",version="0.1.4",schema=VERSION,engine_source=have,native_built=have and all(os.access(ROOT/"build"/p,os.X_OK) for p in ("instrument","fx")),
         tools={k:bool(shutil.which(k)) for k in ("sh","cc","python3","ffmpeg","sfizz_render","c++","ffprobe","sox")},
         optional_imports={k:bool(find_spec(k)) for k in ("parselmouth","essentia","pedalboard","onnxruntime","mido","guitarpro","numpy","scipy","librosa","soundfile")},
         nam_worker_configured=bool(nam and os.access(nam,os.X_OK)),lv2_present=bool(lv and (Path(lv)/"neural_amp_modeler.so").is_file()),
         default_network=False,scope="Presence only. Test a short excerpt before committing to a session.",
-        commands=["play","guitar","subset","vocal","listen","compare","review","remember","ideas","styles","doctor","resources","acquire","request","import","benchmark","checkpoint","evaluate","export"])
+        commands=["play","guitar","subset","vocal","listen","compare","review","remember","ideas","styles","doctor","resources","acquire","request","import","benchmark","checkpoint","evaluate","export","explore","jam","inspect","palette","mount","audition","reflect","render"])
 
 def ideas(keys):
     path=ROOT/"optional/producer/moves.json"
@@ -93,7 +93,10 @@ def validate(s):
     if (ROOT/"native-description.json").is_file():
         takes.engine()
         import instrument,graph
-        instrument.prepare({k:v for k,v in s.items() if k!="graph"},read(ROOT/"native-description.json"))
+        if s["tracks"]:
+            instrument.prepare({k:v for k,v in s.items() if k!="graph"},read(ROOT/"native-description.json"))
+        elif s.get("sample_rate")!=44100 or not 0<s.get("duration_frames",0)<=44100*600:
+            raise ValueError("Invalid sample score timing")
         graph.validate_graph(s["graph"],{t["id"] for t in s["tracks"]},read(ROOT/"fx-description.json")["effects"])
     else:
         for t in s["tracks"]:
@@ -105,16 +108,18 @@ def validate(s):
 def play(q,memory,render):
     if sum(k in q for k in ("score","recipe","beats"))!=1:raise ValueError("choose one score, recipe, or beats object")
     q=deepcopy(q)
-    allowed={"score","recipe","beats","intent","protect","style","roles","move","bpm","meter","bars","pivot","balance","space","targets","focus","explore"}
+    allowed={"score","recipe","beats","intent","protect","style","roles","move","bpm","meter","bars","pivot","balance","space","targets","focus","explore","respond","mount","exact_motif"}
     if set(q)-allowed:raise ValueError("unknown brief fields "+str(sorted(set(q)-allowed)))
     if "recipe" in q:
         if set(q)&{"meter","bpm","bars"}:raise ValueError("keep bpm, meter and sections inside recipe")
         takes.engine()
         import compose
-        r=q["recipe"];g=compose.generate(r)
+        r=q["recipe"];g=playroom.compose_brief(q)
         s=g["score"];q.update(bpm=g["bpm"],meter=g["meter"],bars=len(g["harmony"]))
         q.setdefault("style",r.get("genre","house"))
         if "parts" in r:q.setdefault("roles",{z["role"]:z["id"] for z in r["parts"]})
+        if q.get("respond") or q.get("exact_motif") or any(set(z)&{"develop","transition"} for z in r["sections"]):playroom.perform(g,q)
+    elif "respond" in q or "exact_motif" in q:raise ValueError("respond needs recipe")
     elif "beats" in q:
         takes.engine()
         import music
@@ -123,7 +128,7 @@ def play(q,memory,render):
     else:
         s=read(q["score"]) if isinstance(q["score"],str) else q["score"]
     if s.get("sample_rate")!=44100 or not s.get("tracks"):raise ValueError("play needs 44.1 kHz native note tracks")
-    for flag in ["balance","space"]:
+    for flag in ["balance","space","exact_motif"]:
         if flag in q and type(q[flag]) is not bool:raise ValueError(f"{flag} must be boolean")
     if not isinstance(q.get("intent",""),str):raise ValueError("intent must be text")
     if q.get("space") and not q.get("balance"):raise ValueError("space uses the balance pass")
@@ -143,6 +148,19 @@ def play(q,memory,render):
         validate(b)
         move=report["experiment"]["move"]
         report["idea"]=ideas([arrange.MOVES[move][0]])
+    if "recipe" in q:
+        report["discover"]=["inspect SCORE --track ID","explore perform","mount SCORE TRACK OUT","reflect FOLDER"]
+    if q.get("mount") or ("recipe" in q and any("voices" in z for z in r["sections"])):
+        for score in (s,b):
+            if score is None:continue
+            if "humanize" in score:
+                import humanize
+                frozen=humanize.apply(score)
+                if frozen is not score:score.clear();score.update(frozen)
+            if "recipe" in q:playroom.voices(score,q)
+            for key,spec in q.get("mount",{}).items():playroom.mount(score,key,spec)
+            validate(score)
+        if levels:report["balance_scope"]="Base synth levels. Recheck new timbres in context."
     return s,b,report
 
 def guitar(q,memory=None):
@@ -230,9 +248,28 @@ def run(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     cmds=parser.add_subparsers(dest="cmd")
     cmds.add_parser("styles")
+    cmds.add_parser("explore").add_argument("topic",nargs="?",choices=["recipe","perform","sounds","sessions"])
+    p=cmds.add_parser("render")
+    p.add_argument("score");p.add_argument("out")
+    cmds.add_parser("reflect").add_argument("folder")
+    cmds.add_parser("palette").add_argument("query")
+    p=cmds.add_parser("inspect")
+    p.add_argument("score");p.add_argument("--track");p.add_argument("--limit",type=int,default=6);p.add_argument("--offset",type=int,default=0)
+    for name in ("jam","mount","audition"):
+        p=cmds.add_parser(name)
+        p.add_argument("file")
+        if name!="jam":p.add_argument("track")
+        p.add_argument("out")
+        if name=="mount":
+            p.add_argument("--bank");p.add_argument("--cache",default="cache/kawai")
+            p.add_argument("--fetch",action="store_true");p.add_argument("--links",action="store_true")
+            p.add_argument("--budget",type=int,default=25000000)
+            p.add_argument("--render",action="store_true")
     p=cmds.add_parser("doctor")
     p.add_argument("--probe",action="store_true")
     p.add_argument("--network",action="store_true")
+    p.add_argument("--schema",action="store_true")
+    p.add_argument("--refresh",action="store_true")
     p=cmds.add_parser("export")
     p.add_argument("folder");p.add_argument("zip");p.add_argument("--audio",action="store_true")
     cmds.add_parser("benchmark").add_argument("out")
@@ -266,11 +303,84 @@ def run(argv=None):
     p=cmds.add_parser("compare");p.add_argument("a");p.add_argument("b");p.add_argument("out")
     args=parser.parse_args(argv);cmd=args.cmd
     if cmd in (None,"doctor"):
+        if getattr(args,"schema",False):return run(["explore","recipe"])
         info=doctor()
-        if getattr(args,"probe",False):info["execution"]=workspace.probe()
+        if getattr(args,"probe",False):
+            info["execution"],info["probe_cached"]=playroom.cached_probe(args.refresh)
         if getattr(args,"network",False):info["environment"]["network"]=workspace.network()
         return info
     if cmd=="export":return workspace.export(args.folder,args.zip,args.audio)
+    if cmd=="explore":
+        takes.engine()
+        return playroom.explore(args.topic)
+    if cmd=="render":
+        score=read(args.score)
+        takes.mix_if_dry(score)
+        validate(score)
+        with fresh(args.out) as dest:
+            write(dest/"A.json",score)
+            report=dict(scores=["A"],audio=takes.audio({"A":score},dest))
+            write(dest/"report.json",report)
+        return report
+    if cmd=="reflect":return playroom.reflect(args.folder)
+    if cmd=="palette":
+        info=run(["resources",args.query])
+        return dict(matches=info["matches"][:4],piano="mount SCORE TRACK OUT",local="--bank BANK.json",native=playroom.colors(ROOT,args.query),basis="Role and brightness of recorded test probes. Audition before choosing.")
+    if cmd=="inspect":return playroom.details(read(args.score),args.track,args.limit,args.offset)
+    if cmd=="jam":
+        info=doctor()
+        can_render=info["native_built"] or (info["tools"]["sh"] and shutil.which(os.getenv("CC","cc")))
+        if not can_render:
+            brief=read(args.file)
+            if brief.get("balance"):raise ValueError("Balance requires native stems. Preserve the brief for a workspace with a compiler.")
+            with fresh(args.out) as dest:
+                a,b,plan=play(brief,None,False)
+                plan["scores"]=[]
+                for side,s in zip("AB",(a,b)):
+                    if s:write(dest/(side+".json"),s);plan["scores"].append(side)
+                write(dest/"report.json",plan)
+            return dict(status="unrendered",reason="Native tools unavailable",scores=plan["scores"])
+        result=run(["play",args.file,args.out,"--render"])
+        return dict(out=args.out,takes=result["scores"],edit=result.get("experiment"),next=result.get("discover"),warning=result.get("warning"),
+                    issues={k:result["audio"].get(k,result["audio"].get("check",{})).get("issues",[]) for k in result["scores"]})
+    if cmd in ("mount","audition"):
+        takes.engine()
+        score=read(args.file)
+        if "humanize" in score:
+            import humanize
+            score=humanize.apply(score)
+        key=args.track
+        track=playroom.find(score,key)
+        takes.mix_if_dry(score)
+        info={}
+        if cmd=="mount":
+            if not track:raise ValueError("Choose a native track")
+            if Path(args.out).exists():raise ValueError("Choose a fresh output")
+            if args.bank:
+                if args.fetch:raise ValueError("Local banks cannot request downloads")
+                spec=read(args.bank)
+            else:
+                spec,info=playroom.piano(track,args)
+                if not spec:return info
+            playroom.mount(score,key,spec)
+        else:
+            nodes=[] if track else [n for n in score["graph"]["nodes"] if n["op"]=="performance" and n["id"]==key]
+            solo=[track] if track else []
+            if not track and not nodes:
+                mix=next((n for n in score["graph"]["nodes"] if n["op"]=="mix" and n["id"]==key),None)
+                if mix:
+                    solo=[playroom.find(score,x["source"]) for x in mix["inputs"]]
+                    if all(solo):nodes=[mix]
+                if not nodes:raise ValueError("Choose a native track, independent performance or native submix")
+            score["tracks"]=solo
+            score["graph"]=dict(nodes=nodes+[dict(id="solo_out",op="mix",inputs=[dict(source=key,gain_db=-10)])],output="solo_out")
+        validate(score)
+        with fresh(args.out) as dest:
+            write(dest/"A.json",score)
+            info.update(scores=["A"],track=key)
+            if cmd=="audition" or args.render:info["audio"]=takes.audio({"A":score},dest)
+            write(dest/"report.json",info)
+        return info
     if cmd=="benchmark":return workspace.benchmark(args.out,ROOT,doctor()["native_built"])
     if cmd=="checkpoint":return workspace.checkpoint(args,run)
     if cmd in ("resources","acquire","request","import"):

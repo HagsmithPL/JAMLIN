@@ -94,7 +94,8 @@ def resources(args):
     import external_sounds as named
     catalog = named.catalog()
     if args.cmd=='resources':
-        hits = samples.search(args.query,limit=8) if args.query else []
+        from playroom import ranked
+        hits = ranked(samples,args.query) if args.query else []
         return dict(optional=True, named=list(catalog['assets']), advice=catalog['recommendations'],
                     matches=[dict(r,id=r['provider']+':'+r['path']) for r in hits],
                     guitar='subset BRIEF CACHE --links',voice='vocal BRIEF --midi line.mid; local singer or optional external voice',

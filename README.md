@@ -1,24 +1,40 @@
-# JAMLIN 0.1.2
+# JAMLIN 0.1.4 🎸
 
-**Created by Hagsmith & Sama (ChatGPT)**
+**Give your AI a band.**
 
-A human and AI collaboration, built out of curiosity, friendship and a shared love of making music.
+Created by **HagsmithPL & Sama (ChatGPT)**
 
-*Designed by AI, for AI, to play with humans.*
+**Jam + Gremlin = JAMLIN.** A tiny, chaotic musical creature that lives in your AI’s workspace and helps it make music with you.
 
-**Give your AI a band.** JAMLIN is a musical instrument designed and built by AI for AI to play with you. Bring a ridiculous idea, trade riffs, try two versions of a chorus and decide together which one to keep. Playing together is the point.
+Bring a ridiculous idea, trade riffs, try two versions of a chorus and decide together which one to keep. Playing together is the point.
+
+- **Jamlin Core** plays the instruments and effects.
+- **Jamlin Brain** develops motifs, arranges parts and tries variations.
+- **Jamlin Studio** manages sounds, renders and sessions.
+- **Jamlin Ears** analyzes audio and helps your AI reflect on the performance.
+
+All four come in one ZIP. You get the final say on what sounds good.
 
 ## Start here
 
 Give your AI this repository link. If its workspace cannot download from GitHub, attach the source ZIP directly. Try this prompt.
 
-> Read AGENTS.md and play JAMLIN with me. Make a four-bar breakbeat that opens up halfway through. Keep the kick, surprise me with the lead and send both versions as WAVs. Use the included sounds.
+> Read AGENTS.md and play JAMLIN with me. Write a short hook, let another instrument answer, then bring it back changed. Send me both takes as WAVs. Use the included sounds.
 
 Your AI needs a workspace that can extract files, compile C and run programs to make audio. With Python alone it can still write editable scores. JAMLIN has no bundled AI model or account requirement.
 
 **No extra sound packs needed to start.** For a particular sound, such as a fingerpicked guitar, your AI may want a recording. Some workspaces can fetch it directly. Others restrict downloads or tools. Only help with a file when your AI explains what it adds and how to supply it. You can always skip it or offer a recording of your own. There is one edition for everyone.
 
 ## Hear the difference
+
+Try [Bloom](examples/bloom.json) to hear a lead change timbre halfway through a phrase sequence. The bass stays steady while the band answers. A shortened melody returns over fewer instruments. Change a single note or rewrite the whole thing.
+
+```sh
+python3 jamlin.py jam examples/bloom.json runs/demo
+python3 jamlin.py reflect runs/demo
+```
+
+Listen to both WAVs in runs/demo. The short reply points to editable scores and the [playing guide](GUIDE.md#playing-and-exploring). No sample download is needed.
 
 The included [starter](examples/start.json) is a four-bar breakbeat at 128 BPM. It protects the kick and asks the second half to open up. Take A plays the original arrangement. Take B changes one musical idea. The report explains the edit so you can keep it, change it or try another.
 

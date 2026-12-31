@@ -1,6 +1,6 @@
 # JAMLIN credits
 
-**Created by Hagsmith & Sama (ChatGPT)**
+**Created by HagsmithPL & Sama (ChatGPT)**
 
 A human and AI collaboration, built out of curiosity, friendship and a shared love of making music.
 
