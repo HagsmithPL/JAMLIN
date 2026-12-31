@@ -1,0 +1,3 @@
+psxrev.h from LOOM-8, MIT, derived from schwung-psxverb, Copyright (c) 2025 Charles Vestal.
+The MIT license text from the upstream LOOM LICENSING.md is preserved alongside this file when retrieved.
+Source: https://github.com/charlesvestal/fm1-loom/blob/8aa4c86fd5e7b64fe580920074e3fcc1b152bbea/app/dsp/psxrev.h

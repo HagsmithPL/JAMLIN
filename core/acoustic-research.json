@@ -1,0 +1,1042 @@
+{
+  "schema": "ai-instrument.acoustic-research/0.1",
+  "date": "2026-12-30",
+  "method": "Use prior firmware catalog tags; query recursive Git tree and verify each selected source or notice blob SHA-1 using Git blob framing. Inspect reusable mechanisms only; no audio data files, factory audio banks or songs acquired/reconstructed. Source code may refer to assets not fetched. No copied donor code integrated.",
+  "source_tree_index": {
+    "mpyre": {
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "tree_sha": "f50926b251c49a67df882cc8d33d1044005cf9d8",
+      "count": 423,
+      "truncated": false,
+      "verified_file_count": 15
+    },
+    "porchlight": {
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "tree_sha": "4a35cba5d242f6b556c847ee50c1da838f648690",
+      "count": 1088,
+      "truncated": false,
+      "verified_file_count": 10
+    },
+    "frost1": {
+      "repo": "DoctorHobel/frost-1",
+      "ref": "v1.0.1",
+      "tree_sha": "8051ca78f0cbfebb42b2f690ac2a5c51bbf1c6ea",
+      "count": 82,
+      "truncated": false,
+      "verified_file_count": 4
+    },
+    "rock1": {
+      "repo": "youlsaion/ROCK-1",
+      "ref": "v1.0.3",
+      "tree_sha": "c88b902964709087cea70782327b83064cda9c2b",
+      "count": 538,
+      "truncated": false,
+      "verified_file_count": 4
+    },
+    "guitchordi": {
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "tree_sha": "09a4f170d76e7e6b1fad6cb3f3609553eabaf498",
+      "count": 267,
+      "truncated": false,
+      "verified_file_count": 7
+    },
+    "bluesbox": {
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "tree_sha": "8303a5c8171b0e6692a893ef86e2f37490e2ee4d",
+      "count": 133,
+      "truncated": false,
+      "verified_file_count": 10
+    },
+    "plissken": {
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "tree_sha": "6e2b43fa0fe8846364ee798dc7025e699323b658",
+      "count": 878,
+      "truncated": false,
+      "verified_file_count": 6
+    },
+    "bbbob": {
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "tree_sha": "06b839f84e3780378b3cc43afdd606be4216d4fc",
+      "count": 560,
+      "truncated": false,
+      "verified_file_count": 5
+    },
+    "pocketband": {
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "tree_sha": "7c33e36a8a06384bfcf5ef0e60fcef7ca81ffe64",
+      "count": 246,
+      "truncated": false,
+      "verified_file_count": 6
+    }
+  },
+  "source_evidence": [
+    {
+      "key": "mpyre",
+      "path": "README.md",
+      "blob": "6b22d92b0170d1854d9adf05c36d795fa748bdbe",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/README.md",
+      "verified": true,
+      "bytes": 9483
+    },
+    {
+      "key": "mpyre",
+      "path": "LICENSING.md",
+      "blob": "248d5af8ec5cf1eca70c8f590d03f77cea4e758f",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/LICENSING.md",
+      "verified": true,
+      "bytes": 6570
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/amp.c",
+      "blob": "d6cebf6c0a3eb9972b79cf787850c530ad2accc4",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/amp.c",
+      "verified": true,
+      "bytes": 20284
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/eng_sample.c",
+      "blob": "62694a631f8294fc968bf6b7f4fdef802d5c9802",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/eng_sample.c",
+      "verified": true,
+      "bytes": 12334
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/drums.c",
+      "blob": "12a3698ea09bbf2be670aebec7869347f100a16f",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/drums.c",
+      "verified": true,
+      "bytes": 28912
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/drum_synth.c",
+      "blob": "189805c00195be9f0b3bc2e7386b5f950d4409d0",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/drum_synth.c",
+      "verified": true,
+      "bytes": 20975
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/voice.c",
+      "blob": "e08eb9d534b33db6e4d77beb6b242c0808cc23ea",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/voice.c",
+      "verified": true,
+      "bytes": 43484
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/seq.c",
+      "blob": "d1740e2c142b3add99de1988aca7093605b465c4",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/seq.c",
+      "verified": true,
+      "bytes": 149947
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/core.h",
+      "blob": "cbb5b597b2d8b0c4c0250c4ea30fd626a895a614",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/core.h",
+      "verified": true,
+      "bytes": 28238
+    },
+    {
+      "key": "mpyre",
+      "path": "firmware/src/fx.c",
+      "blob": "5df7416f8272c2d064ceda9715cc70bd04227e45",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/firmware/src/fx.c",
+      "verified": true,
+      "bytes": 72399
+    },
+    {
+      "key": "mpyre",
+      "path": "tools/gen_mpyre_amp.py",
+      "blob": "059e7ab52f82e31f353e6dab8efab37263f5a864",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/tools/gen_mpyre_amp.py",
+      "verified": true,
+      "bytes": 14956
+    },
+    {
+      "key": "mpyre",
+      "path": "tools/gen_samples.py",
+      "blob": "a7dae4c62ac28b1f00cd2e51445320460ca5e346",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/tools/gen_samples.py",
+      "verified": true,
+      "bytes": 27969
+    },
+    {
+      "key": "mpyre",
+      "path": "tools/gen_drumkits.py",
+      "blob": "ee8681d5e615cd8ae3445e325b0cc6d03d409b42",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/tools/gen_drumkits.py",
+      "verified": true,
+      "bytes": 25434
+    },
+    {
+      "key": "porchlight",
+      "path": "README.md",
+      "blob": "f46558315afa26262d28597b7cdb03434ded05e3",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/README.md",
+      "verified": true,
+      "bytes": 22821
+    },
+    {
+      "key": "porchlight",
+      "path": "LICENSE",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/LICENSE",
+      "verified": true,
+      "bytes": 35149
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/engine.c",
+      "blob": "e76dbab50459cec9b48cc25c49568d5b75a9f0dd",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/engine.c",
+      "verified": true,
+      "bytes": 40833
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/strings.h",
+      "blob": "905682e10975d885d458b6f4209a847155af9c6a",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/strings.h",
+      "verified": true,
+      "bytes": 5967
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/voices.h",
+      "blob": "1d8e6adf517297f28fe58caf2001f53a62ea02c9",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/voices.h",
+      "verified": true,
+      "bytes": 9829
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/ensemble.h",
+      "blob": "bf6be9e9965332d5114a182edba3129937325356",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/ensemble.h",
+      "verified": true,
+      "bytes": 13129
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/mix.h",
+      "blob": "1a8dad45cc9ad4196d7ada04304e9b6589f99d66",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/mix.h",
+      "verified": true,
+      "bytes": 12417
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/firmware/room.h",
+      "blob": "667665b8a9f27b5580500aa8042fc82c6b690dd0",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/firmware/room.h",
+      "verified": true,
+      "bytes": 5163
+    },
+    {
+      "key": "frost1",
+      "path": "README.md",
+      "blob": "2efb5774c68663ae565171abea71e2aaba86da44",
+      "repo": "DoctorHobel/frost-1",
+      "ref": "v1.0.1",
+      "url": "https://raw.githubusercontent.com/DoctorHobel/frost-1/v1.0.1/README.md",
+      "verified": true,
+      "bytes": 4021
+    },
+    {
+      "key": "frost1",
+      "path": "LICENSE",
+      "blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "repo": "DoctorHobel/frost-1",
+      "ref": "v1.0.1",
+      "url": "https://raw.githubusercontent.com/DoctorHobel/frost-1/v1.0.1/LICENSE",
+      "verified": true,
+      "bytes": 16726
+    },
+    {
+      "key": "frost1",
+      "path": "app/dsp/frost.c",
+      "blob": "f023b32c7428ce8a71265264b66792c7ebbdc640",
+      "repo": "DoctorHobel/frost-1",
+      "ref": "v1.0.1",
+      "url": "https://raw.githubusercontent.com/DoctorHobel/frost-1/v1.0.1/app/dsp/frost.c",
+      "verified": true,
+      "bytes": 207394
+    },
+    {
+      "key": "frost1",
+      "path": "app/dsp/frost.h",
+      "blob": "2b2e90f3bf5a93335ae0ea0790c69cc6cc81cd94",
+      "repo": "DoctorHobel/frost-1",
+      "ref": "v1.0.1",
+      "url": "https://raw.githubusercontent.com/DoctorHobel/frost-1/v1.0.1/app/dsp/frost.h",
+      "verified": true,
+      "bytes": 13874
+    },
+    {
+      "key": "rock1",
+      "path": "README.md",
+      "blob": "974d53612262af65adeb55721fc99ee244c3b51b",
+      "repo": "youlsaion/ROCK-1",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/youlsaion/ROCK-1/v1.0.3/README.md",
+      "verified": true,
+      "bytes": 7007
+    },
+    {
+      "key": "rock1",
+      "path": "LICENSING.md",
+      "blob": "ede2455d70c1418a57b6ef32ba2c1f9aa49a1473",
+      "repo": "youlsaion/ROCK-1",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/youlsaion/ROCK-1/v1.0.3/LICENSING.md",
+      "verified": true,
+      "bytes": 6898
+    },
+    {
+      "key": "rock1",
+      "path": "firmware/src/dsp/amb.c",
+      "blob": "6edaa39443c3fb6567a8fd1fe64209a70d6eb004",
+      "repo": "youlsaion/ROCK-1",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/youlsaion/ROCK-1/v1.0.3/firmware/src/dsp/amb.c",
+      "verified": true,
+      "bytes": 436136
+    },
+    {
+      "key": "rock1",
+      "path": "firmware/src/dsp/live_band.h",
+      "blob": "a1eea5e8a3f0e4078ab947a01231062a180e0e35",
+      "repo": "youlsaion/ROCK-1",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/youlsaion/ROCK-1/v1.0.3/firmware/src/dsp/live_band.h",
+      "verified": true,
+      "bytes": 5601
+    },
+    {
+      "key": "guitchordi",
+      "path": "README.md",
+      "blob": "9fdc354c1f0b380f52c062d08503863f0a74eed5",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/README.md",
+      "verified": true,
+      "bytes": 12267
+    },
+    {
+      "key": "guitchordi",
+      "path": "LICENSE",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/LICENSE",
+      "verified": true,
+      "bytes": 35149
+    },
+    {
+      "key": "guitchordi",
+      "path": "dsp/engine.c",
+      "blob": "15e5cde0b71553439adc53094b0d8058f7a62485",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/dsp/engine.c",
+      "verified": true,
+      "bytes": 8137
+    },
+    {
+      "key": "guitchordi",
+      "path": "dsp/instruments.h",
+      "blob": "66d08ef8165f3e82d4c4dc19b02817d4f0f07bc7",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/dsp/instruments.h",
+      "verified": true,
+      "bytes": 1995
+    },
+    {
+      "key": "guitchordi",
+      "path": "scripts/create-instrument-library.py",
+      "blob": "49c89f86f4e491a50e043cda80fbea1ed95269db",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/scripts/create-instrument-library.py",
+      "verified": true,
+      "bytes": 3628
+    },
+    {
+      "key": "guitchordi",
+      "path": "scripts/measure-dsp.py",
+      "blob": "4c7f8766914db7ad5ebd31c40b40609a4005d95c",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/scripts/measure-dsp.py",
+      "verified": true,
+      "bytes": 1410
+    },
+    {
+      "key": "bluesbox",
+      "path": "README.md",
+      "blob": "f7cd6ad6c266c4abf50cc97dc61a5267759891ef",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/README.md",
+      "verified": true,
+      "bytes": 20905
+    },
+    {
+      "key": "bluesbox",
+      "path": "LICENSING.md",
+      "blob": "5d324dff6dd1ad3f03d10712518a5b45f04f3805",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/LICENSING.md",
+      "verified": true,
+      "bytes": 4397
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/dsp_voices.c",
+      "blob": "1176d57caea857842d8f23aea72c188e3bc5fce8",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/dsp_voices.c",
+      "verified": true,
+      "bytes": 77040
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/dsp_voices.h",
+      "blob": "74c85825141048ea1cb8cfaca518611833568630",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/dsp_voices.h",
+      "verified": true,
+      "bytes": 1011
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/sampler.c",
+      "blob": "0290a5ab2b5da2a457666f979725ab6da7f8a39e",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/sampler.c",
+      "verified": true,
+      "bytes": 3001
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/lead_fx.c",
+      "blob": "7d171f6d10304fea1e685691c1a6c7cb8b9d169e",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/lead_fx.c",
+      "verified": true,
+      "bytes": 10788
+    },
+    {
+      "key": "plissken",
+      "path": "README.md",
+      "blob": "b8df00a7f84b440e7df995f3fad1530bd1a6f486",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/README.md",
+      "verified": true,
+      "bytes": 23043
+    },
+    {
+      "key": "plissken",
+      "path": "LICENSE",
+      "blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/LICENSE",
+      "verified": true,
+      "bytes": 16726
+    },
+    {
+      "key": "plissken",
+      "path": "tools/pack_bass.py",
+      "blob": "a98ee3e63940ddf9bb3482f54ff40834869a3c30",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/tools/pack_bass.py",
+      "verified": true,
+      "bytes": 4294
+    },
+    {
+      "key": "plissken",
+      "path": "tools/pack_guitar.py",
+      "blob": "b1c58e672c8786199b801345a40644c11fb3f0fb",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/tools/pack_guitar.py",
+      "verified": true,
+      "bytes": 1949
+    },
+    {
+      "key": "plissken",
+      "path": "app.c",
+      "blob": "a611d40ea4c53952fc532c746ba472434ddc654a",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/app.c",
+      "verified": true,
+      "bytes": 238956
+    },
+    {
+      "key": "bbbob",
+      "path": "README.md",
+      "blob": "7341aaa13eeae0b469682593578351d5907be110",
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "url": "https://raw.githubusercontent.com/TexasRADIO/bb-bob-firmware/r52/README.md",
+      "verified": true,
+      "bytes": 5156
+    },
+    {
+      "key": "bbbob",
+      "path": "LICENSING.md",
+      "blob": "4de53b56988be5e6e457d0bc3fa9a4fed5fe205d",
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "url": "https://raw.githubusercontent.com/TexasRADIO/bb-bob-firmware/r52/LICENSING.md",
+      "verified": true,
+      "bytes": 812
+    },
+    {
+      "key": "bbbob",
+      "path": "src/sample_player.c",
+      "blob": "eaed5cb84ba2b8a1018ed21907c75ecad8cb0701",
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "url": "https://raw.githubusercontent.com/TexasRADIO/bb-bob-firmware/r52/src/sample_player.c",
+      "verified": true,
+      "bytes": 2466
+    },
+    {
+      "key": "bbbob",
+      "path": "src/voice_bank.c",
+      "blob": "09c248fc008b78e3909e282c8818c9167e010eec",
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "url": "https://raw.githubusercontent.com/TexasRADIO/bb-bob-firmware/r52/src/voice_bank.c",
+      "verified": true,
+      "bytes": 1880
+    },
+    {
+      "key": "bbbob",
+      "path": "src/swing.c",
+      "blob": "2fcc086338c6e9beaf0448e0579e963ff870c67e",
+      "repo": "TexasRADIO/bb-bob-firmware",
+      "ref": "r52",
+      "url": "https://raw.githubusercontent.com/TexasRADIO/bb-bob-firmware/r52/src/swing.c",
+      "verified": true,
+      "bytes": 112459
+    },
+    {
+      "key": "pocketband",
+      "path": "README.md",
+      "blob": "852242c977ac2c707bd33282d0d184289f256f9e",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/README.md",
+      "verified": true,
+      "bytes": 8752
+    },
+    {
+      "key": "pocketband",
+      "path": "LICENSING.md",
+      "blob": "694e0cffbc7c2970a54ab29ec89802cc7cb37b4f",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/LICENSING.md",
+      "verified": true,
+      "bytes": 5255
+    },
+    {
+      "key": "pocketband",
+      "path": "firmware/src/pb_band.c",
+      "blob": "6ecc518b71d118f3d942107f27434475b1ec519e",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/firmware/src/pb_band.c",
+      "verified": true,
+      "bytes": 18235
+    },
+    {
+      "key": "pocketband",
+      "path": "firmware/src/pb_brain.c",
+      "blob": "944e9825716c39bb789799ec3ae2b5f3a469fe2d",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/firmware/src/pb_brain.c",
+      "verified": true,
+      "bytes": 27575
+    },
+    {
+      "key": "pocketband",
+      "path": "firmware/src/eng_phys.c",
+      "blob": "ecabff6f072b3e364ad31617f6f3c1d9924780d6",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/firmware/src/eng_phys.c",
+      "verified": true,
+      "bytes": 15187
+    },
+    {
+      "key": "pocketband",
+      "path": "firmware/src/drums.c",
+      "blob": "5f86131715b3683e9eb75e5339866a42c5d7045f",
+      "repo": "elpabl0/pocketband",
+      "ref": "v0.4",
+      "url": "https://raw.githubusercontent.com/elpabl0/pocketband/v0.4/firmware/src/drums.c",
+      "verified": true,
+      "bytes": 23250
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/CREDITS.md",
+      "blob": "aacb013ef34dd13a8014296124f46bfa762b8365",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/CREDITS.md",
+      "verified": true,
+      "bytes": 5503
+    },
+    {
+      "key": "porchlight",
+      "path": "source/0.7.0/PROVENANCE.md",
+      "blob": "e96103aec9125bf2487f9fc31bebebecf4bd294c",
+      "repo": "andreashxc/porchlight",
+      "ref": "v0.7.0",
+      "url": "https://raw.githubusercontent.com/andreashxc/porchlight/v0.7.0/source/0.7.0/PROVENANCE.md",
+      "verified": true,
+      "bytes": 284
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/erk.c",
+      "blob": "c63fac54d6cfd0cf5a457426a07ff531454742ed",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/erk.c",
+      "verified": true,
+      "bytes": 47295
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/erk_bank.h",
+      "blob": "9d23792fe7620322da130b0317a70e133bdf69af",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/erk_bank.h",
+      "verified": true,
+      "bytes": 2932
+    },
+    {
+      "key": "bluesbox",
+      "path": "firmware/src/erk_codec.h",
+      "blob": "b56048abadf96fea18bf64f620cbe470952055c9",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/firmware/src/erk_codec.h",
+      "verified": true,
+      "bytes": 2016
+    },
+    {
+      "key": "bluesbox",
+      "path": "tools/build_samples.py",
+      "blob": "6006286b6161fe45e70564e98183a582431216b1",
+      "repo": "provostprovost/blues",
+      "ref": "v2.4.2",
+      "url": "https://raw.githubusercontent.com/provostprovost/blues/v2.4.2/tools/build_samples.py",
+      "verified": true,
+      "bytes": 18086
+    },
+    {
+      "key": "plissken",
+      "path": "CREDITS.md",
+      "blob": "aaeec14b55f6884a1ab50a67216c05e7404a6a31",
+      "repo": "dustekin/plissken",
+      "ref": "v0.32",
+      "url": "https://raw.githubusercontent.com/dustekin/plissken/v0.32/CREDITS.md",
+      "verified": true,
+      "bytes": 9608
+    },
+    {
+      "key": "mpyre",
+      "path": "assets/samples-cc0/ATTRIBUTION.txt",
+      "blob": "e31357650ce572c24dcdd3cbe3c3781d4244d9ab",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/assets/samples-cc0/ATTRIBUTION.txt",
+      "verified": true,
+      "bytes": 6001
+    },
+    {
+      "key": "mpyre",
+      "path": "tools/prep_mpyre.py",
+      "blob": "422781294f05e2d13d3d34ca6d8c2884ac7399d4",
+      "repo": "HistoryOfSky/m-pyre",
+      "ref": "v1.0.3",
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/tools/prep_mpyre.py",
+      "verified": true,
+      "bytes": 13597
+    },
+    {
+      "key": "guitchordi",
+      "path": "docs/license-audit.md",
+      "blob": "61fe6f075f1ed3feb16d761cba3320500e617e7b",
+      "repo": "stoogs/guitchordi",
+      "ref": "v0.1.0-beta.1",
+      "url": "https://raw.githubusercontent.com/stoogs/guitchordi/v0.1.0-beta.1/docs/license-audit.md",
+      "verified": true,
+      "bytes": 3006
+    }
+  ],
+  "firmware_findings": [
+    {
+      "key": "mpyre",
+      "priority": "P0",
+      "mechanisms": [
+        "Separate clean DI, palm-muted and picked-bass key zones; held loops can exit to recorded tail; IMA ADPCM with stored predictor/index and optional pre/de-emphasis.",
+        "Voice continuity and explicit playing actions: legato/hammer-on (short glide), slide, bend, vibrato, octave/whammy, palm mute; pedal and amp bus.",
+        "Input compressor, volume taper, boost/overdrive/distortion/fuzz, resonant wah, EQ voicing, multiple biased saturation stages at 2x sample rate, anti-alias decimation; measured short FIR cabinet IRs; bass uses clean low band plus driven high band.",
+        "Sampled heavy kit, per-piece tuning/level/attack, distinct ghost snare, cymbal tails and closed/pedal hat choke."
+      ],
+      "anchors": [
+        "firmware/src/eng_sample.c:6-20,124-180",
+        "firmware/src/voice.c:276-304,364-433,860",
+        "firmware/src/seq.c:2388-2498",
+        "firmware/src/amp.c:4-12,72-160,184-243,243-380",
+        "firmware/src/drums.c:92-162,249-302,364-394",
+        "LICENSING.md:34-79"
+      ],
+      "difference": "0.6 already supports local samples/zones, pitch curves, drive, EQ, compressor and convolution. Missing automatic articulation selection, loop-release trigger, choke/retrigger policy, continuously connected mono voice state and richer oversampled multi-stage amp. Avoid copying hardware/UI or bundling recorded assets.",
+      "license": "GPL-3.0-only source. Author DI, palm mutes, bass and cabinet IR CC BY 4.0; drum recordings CC0; other pack components separate per notice. No recordings retrieved."
+    },
+    {
+      "key": "porchlight",
+      "priority": "P0",
+      "mechanisms": [
+        "Sample attack injected into fractional delay waveguide, followed by free decay; second weakly split polarization, bridge loss, open-string damping distinction.",
+        "Alternate sampled strokes; physical string/fret identity and position. Hammer/pull preserves an earlier vibration cycle re-expressed at new speaking length instead of continuous pitch slew; same-string notes fade; adjacent reach checked.",
+        "Guitar picking versus strumming, staggered contact, coordinated bassist/drummer cues; release clips and staccato."
+      ],
+      "anchors": [
+        "source/0.7.0/firmware/strings.h:1-145",
+        "source/0.7.0/firmware/voices.h:1-57,60-189",
+        "source/0.7.0/firmware/ensemble.h:13-41,156-176,198-257",
+        "source/0.7.0/CREDITS.md:7-21"
+      ],
+      "difference": "Native 0.6 generic string waves lack cross-note physical string/fret state, sampled-excitation-to-free-decay hybrid and alternating attacks. Major reusable acoustic extension; do not copy preset arrangement music.",
+      "license": "0.7 combined firmware GPL-3.0-only; strings.h/voices leaf notices may be MIT; verify per file. CREDITS identifies CC0 note sources Black and Green Guitars, Growlybass, Virtuosity Drums, VSCO trumpet, brush snare. No audio retrieved."
+    },
+    {
+      "key": "bluesbox",
+      "priority": "P0",
+      "mechanisms": [
+        "Sampled bass, drums, tenor sax and guitar mixed with synthesized voices; walking bass ghost and gate controls, organ rotary.",
+        "Erik37 piano: 2 velocity streams blended, two-slope decay and damper release, release noises, key-position panning, una corda, sustain/sostenuto/half-pedal, sympathetic resonance combs and FDN reverb; optional hybrid partial sustain."
+      ],
+      "anchors": [
+        "firmware/src/dsp_voices.c:7-14,106-135,239-268",
+        "firmware/src/erk.c:1-31,360-413,504-588,634-647,902-958,1203",
+        "LICENSING.md:17-26"
+      ],
+      "difference": "Implement generic pedal state/release triggering, velocity crossfade and piano key-position/resonance recipe; optional specialized piano backend. Current sampler can import note recordings but not the acoustic behavior.",
+      "license": "Blues Box GPL; Erik37 modified files MPL-2.0. Salamander by Alexander Holm CC BY 3.0; selected Karoryfer and Versilian samples CC0. No audio retrieved."
+    },
+    {
+      "key": "frost1",
+      "priority": "P1",
+      "mechanisms": [
+        "Procedural Karplus-Strong strings, pluck excitation/brightness, per-note damping, tuned delay, mute filter, two rhythm guitars independently varied, lead and amp chain with sag, bass oscillator dynamics, synthetic acoustic-ish drums."
+      ],
+      "anchors": [
+        "app/dsp/frost.c:331-401,401-514,527-635,2521-2575"
+      ],
+      "difference": "Useful sample-free fallback and metal orchestration. General plucked string, drive, pan and drum engines already exist; replace no donor merely because a new genre uses it. Amp sag, string-specific decay and independent double tracking are worth implementing or arranging.",
+      "license": "MPL-2.0 release; inspected DSP source, no sound/preset bank fetched."
+    },
+    {
+      "key": "guitchordi",
+      "priority": "P1",
+      "mechanisms": [
+        "16 string instrument patches driving Clipper-derived physical string kernel, strike position/damping/intensity, bounded bow surrogate, per-note envelopes and stealing/fade. Strum and guitar voicing logic."
+      ],
+      "anchors": [
+        "dsp/engine.c:16-66,84-100,114-135",
+        "dsp/instruments.h",
+        "docs/license-audit.md"
+      ],
+      "difference": "Existing 0.6 generic string synthesis overlaps. Useful for original fret/voicing, pick position and damping reference; not real sampled guitar quality by itself.",
+      "license": "GPL-3.0 app with MIT Clipper physical leaf; see license audit."
+    },
+    {
+      "key": "rock1",
+      "priority": "P2",
+      "mechanisms": [
+        "Synthetic kit/bass/key engines; additive/inharmonic piano-like timbres, FM plucks, synthesized keyboard families; timed snare flams and swing."
+      ],
+      "anchors": [
+        "firmware/src/dsp/amb.c:1215-1235,1270-1289,1601,1648,2412,2687,2825",
+        "LICENSING.md"
+      ],
+      "difference": "Mainly arrangement and compact approximations. No reason to import preset patterns or duplicate 0.6 general drum/FM/keyboard mechanisms.",
+      "license": "GPL-3.0-only; FM engine upstream Apache-2.0. No arrangements reused."
+    },
+    {
+      "key": "plissken",
+      "priority": "P2",
+      "mechanisms": [
+        "ADPCM note samples for electric/nylon/acoustic guitar, electric/upright bass and sampled grand; compact mapping/packing."
+      ],
+      "anchors": [
+        "tools/pack_guitar.py:1-38",
+        "tools/pack_bass.py:1-38",
+        "CREDITS.md:41-71"
+      ],
+      "difference": "Mostly redundant sample playback; demonstrates tiny per-instrument fallback sets. No high-quality performance realism from three single-note guitar samples. Do not import copyrighted soundtrack presets or samples whose separate rights are unclear.",
+      "license": "MPL-2.0 app; CC0 listed isolated guitar and piano notes; other recordings separate and require verification."
+    },
+    {
+      "key": "bbbob",
+      "priority": "P2",
+      "mechanisms": [
+        "Physical string initialization for steel and guitar; sampled/oscillator period banks, external fiddle/upright/piano support, steel vibrato/bend; player-role coordination."
+      ],
+      "anchors": [
+        "src/swing.c:37-38,118-149,299-300,870-920",
+        "src/sample_player.c",
+        "LICENSING.md"
+      ],
+      "difference": "Reuse conceptual legato, bending and steel string physical behavior only; sample pack and historical materials NOT assumed reusable.",
+      "license": "GPL-3.0-only code, separate historical recordings/editions/art; do not acquire those recordings."
+    },
+    {
+      "key": "pocketband",
+      "priority": "P2",
+      "mechanisms": [
+        "Band generation and track assignment to existing SLOOP-like synth/drum engines; no significant unique acoustic engine identified in inspected files."
+      ],
+      "anchors": [
+        "firmware/src/pb_band.c:2,255",
+        "firmware/src/pb_brain.c",
+        "firmware/src/eng_phys.c",
+        "firmware/src/drums.c"
+      ],
+      "difference": "Agent can directly compose original band arrangements, so human-oriented genre map not a core dependency.",
+      "license": "GPL-3.0-only and donor notices; no preset music reused."
+    }
+  ],
+  "priority_gaps": [
+    {
+      "id": "performance.articulation",
+      "priority": "P0",
+      "problem": "0.6 sample planner plays every matching key/velocity region. No explicit round robin, release region, named articulation, choke group, controlled note state or velocity crossfade.",
+      "proposal": "Extend generic sampler event selection with articulation, deterministic RR group/position, velocity crossfade, trigger attack/release, exclusive group/choke with fade, loop until release then tail, per-note expression and optional gain/filters. Support note-ID and string identity. Do not add genre-specific engines for each technique.",
+      "tests": [
+        "RR order repeatable and adjacent recordings nonidentical",
+        "velocity hard boundary vs smooth crossfade",
+        "release sample triggers exactly once",
+        "open hat decays until closed hat chokes only its exclusive group",
+        "loop exits to tail at note-off",
+        "sample regions from separate articulations not accidentally layered",
+        "same-note reattack policy"
+      ]
+    },
+    {
+      "id": "assets.sfz",
+      "priority": "P0",
+      "problem": "SF2 common zones and PCM only; 64 regions per sampler and 128 graph nodes; no full SFZ, no lazy asset resolution.",
+      "proposal": "Map a bounded subset of SFZ controls to the generic performance sampler, or explicit optional installed sfizz backend on demand; document unsupported opcodes. Select only needed local samples/regions per score, avoid one graph node per sample for large libraries. Import keyswitch metadata, RR, group/off_by, trigger, loop, tune, gain, pan, key/velocity fade; no silent unsupported fallback. Keep authorization/license+hash per recording and separation of assets from instrument.",
+      "tests": [
+        "local SFZ relative paths and bounded include depth",
+        "unknown essential opcode returns explicit error",
+        "no network/implicit acquisition",
+        "large synthetic bank subset memory budget, no load of unused regions",
+        "repeat deterministic rendering"
+      ]
+    },
+    {
+      "id": "guitar.string",
+      "priority": "P0",
+      "problem": "Generic phys/creative models and stereo sample playback do not retain physical string/fret state or re-excite previous vibration for legato.",
+      "proposal": "Optional sample-excited fractional delay/string resonator, 6+ configurable string identities and tunings; playable fret assignment and fingering, pick direction/position, string damping, mute, harmonics, fret/slide noise using authorized audio if needed; string-specific legato transitions and expressive curves. Keep distinct acoustic body, DI pickup, amp/cab chain. Original voicing planner must decide which strings can coexist, not random offsets.",
+      "tests": [
+        "frequency/decay across pitch range",
+        "same-string hammer/pull transfers energy without fresh pick transient",
+        "different string rings independently",
+        "open versus stopped decay",
+        "palm mute shorter/darker",
+        "strum timing and physically achievable fret positions",
+        "stereo double tracking independently performed not copied"
+      ]
+    },
+    {
+      "id": "fx.amp_chain",
+      "priority": "P0",
+      "problem": "Existing Pendel amp/drive/convolution does not expose dedicated multistage oversampled amp tone stack, sag and parallel bass clean crossover as one controllable mechanism.",
+      "proposal": "Compose or implement small original configurable preamp stages, 2x/4x optional oversampling with filters, bias/drive, power-stage compression/sag, tone stack, externally supplied IR, parallel bass path. Existing graph compressor/EQ/dynamics/convolution used rather than duplicate. Compare spectral numerical checks; no exact branded amp claim.",
+      "tests": [
+        "oversampling reduces measured alias energy on high-frequency tone",
+        "bias produces even harmonics",
+        "different gain changes compression and spectrum",
+        "bass crossover preserves low fundamental while driving upper content",
+        "IR response matches convolution reference",
+        "stable gain/automation and no runaway"
+      ]
+    },
+    {
+      "id": "piano.perform",
+      "priority": "P1",
+      "problem": "Existing SF2/PCM and generic resonator cannot express sustain/sostenuto/half-pedal release and sympathetic undamped realistic piano.",
+      "proposal": "General pedal/voice-release controller with stateful note IDs, release noise, velocity crossfade, per-key pan and resonance network. Optional external piano rendering or focused Erik37-derived MPL module only if shared primitives cannot cover behavior.",
+      "tests": [
+        "sustain holds after key release",
+        "sostenuto only holds previously pressed notes",
+        "half pedal decays between damped and fully held",
+        "released notes trigger quiet release",
+        "sympathetic resonant partials depend on pedal",
+        "velocity layer blend and pitch-dependent decay"
+      ]
+    },
+    {
+      "id": "drums.acoustic",
+      "priority": "P0",
+      "problem": "Procedural drums and simple sampler lack drummer-specific articulation/round-robin/choke plus mic grouping.",
+      "proposal": "Use generalized sampler RR/choke/velocity, kit metadata, independent authored limb hits, ghost/rim/brush/ride/bell/hat openness, dynamic cymbal tails, kit bus/acoustic room. Preserve optional multiple mic stems if supplied. No fixed kit data.",
+      "tests": [
+        "kit plays correct hit, no machine-gun repeats",
+        "closed hat choke works",
+        "ride and kick ring independently",
+        "velocity changes spectrum with recorded/synthetic layers",
+        "reasonable hand/foot constraints in generated original score",
+        "room-send/bus comparison"
+      ]
+    },
+    {
+      "id": "acoustic.knowledge",
+      "priority": "P1",
+      "problem": "0.6 role and genre priors aimed mainly at synths; acoustic playing choices and constraints insufficient.",
+      "proposal": "Machine-readable instrument ranges, transposition, technique compatibility, fretted voicings, notation/expression vocabulary, brass/wind breath and tonguing, bowed-string transitions, drummer sticking and timing, role-oriented mixes. Constraints opt-in by intent; agent can ignore for experimental sounds.",
+      "tests": [
+        "fret position and monophonic wind constraint validator",
+        "original acoustic ensemble render incl sampler, voice expression, amp/pedal and drum checks",
+        "measure layer isolation, transient distribution and tails; disclose no subjective listening fidelity unless actually evaluated"
+      ]
+    }
+  ],
+  "on_demand_resource_catalog": [
+    {
+      "name": "M-PYRE isolated DI guitar/muted guitar/bass notes and cabinet IRs",
+      "source": "https://github.com/HistoryOfSky/m-pyre/blob/v1.0.3/LICENSING.md",
+      "license": "CC BY 4.0 per author; heavy kit CC0",
+      "use": "On-demand source reference for permitted isolated instrument assets; retain attribution. No protected songs or bundled soundpack."
+    },
+    {
+      "name": "Black and Green Guitars",
+      "source": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+      "license": "CC0 per Porchlight credits",
+      "use": "Hollowbody, picked and alternate articulation source; only needed bank/assets, not bundled."
+    },
+    {
+      "name": "Growlybass",
+      "source": "https://github.com/sfzinstruments/karoryfer.growlybass",
+      "license": "CC0",
+      "use": "Bass velocity/round-robin source."
+    },
+    {
+      "name": "Virtuosity Drums",
+      "source": "https://github.com/sfzinstruments/virtuosity_drums",
+      "license": "CC0 per Porchlight credits",
+      "use": "Acoustic kit hits, articulation and mic stems."
+    },
+    {
+      "name": "VSCO 2 CE",
+      "source": "https://versilian-studios.com/vsco-community/",
+      "license": "CC0",
+      "use": "Orchestral sampled instruments. Entire library around 3 GB; selective acquisition outside core only."
+    },
+    {
+      "name": "VCSL",
+      "source": "https://github.com/sgossner/VCSL",
+      "license": "CC0 per source credits",
+      "use": "Piano, mallets, sax and other ensemble sounds."
+    },
+    {
+      "name": "Salamander Grand Piano V3",
+      "source": "https://archive.org/details/SalamanderGrandPianoV3",
+      "license": "CC BY 3.0 per Blues Box notice; retain attribution",
+      "use": "Piano notes; reduced bank reference or higher fidelity external bank."
+    },
+    {
+      "name": "SFZ format",
+      "source": "https://sfzformat.com/opcodes/",
+      "license": "Format documentation, not sample authorization",
+      "use": "Articulation/control reference. Source audio license must be verified separately."
+    }
+  ],
+  "architecture": "Agent score/semantic articulation -> shared selection and voice state -> sample or physical/hybrid engine -> shared graph/FX -> renderer. External authorized samples and optional engines loaded explicitly, cache only required files; no model/bank/network required. Prefer generic composable primitives over one synth per band instrument. Measured size only after implementation.",
+  "known_limits": [
+    "No sound rendered in this audit and no claim that 0.6 acoustic band sounds convincing.",
+    "Nine firmware releases inspected through 67 hash-verified selected files, not complete repo audits or full license opinions. Tag and blob hashes preserved; code notices verified for named components.",
+    "No complete SFZ/SF2 compatibility or realistic orchestral coverage implied; external packs can be large, sample access and rights must be checked.",
+    "A natural singer and realistic instruments depend on source recordings/model and expressive performance. Native algorithms alone cannot guarantee acoustic fidelity."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "ai-instrument.score/0.4",
+  "sample_rate": 44100,
+  "duration_frames": 44100,
+  "tracks": [
+    {
+      "id": "source",
+      "engine": "creative",
+      "patch": {
+        "0": 22
+      },
+      "notes": [
+        [
+          0,
+          14000,
+          60,
+          91
+        ]
+      ],
+      "adsr": [
+        5,
+        60,
+        800,
+        120
+      ]
+    },
+    {
+      "id": "key",
+      "engine": "drum",
+      "notes": [
+        [
+          0,
+          5500,
+          36,
+          100
+        ]
+      ],
+      "adsr": [
+        1,
+        50,
+        800,
+        50
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "dynamics",
+        "op": "effect",
+        "source": "source",
+        "effect": "dynamics",
+        "side": "key",
+        "params": [
+          5000,
+          25000,
+          0,
+          32767
+        ]
+      },
+      {
+        "id": "room",
+        "op": "effect",
+        "source": "dynamics",
+        "effect": "reverb",
+        "params": [
+          9000,
+          15000,
+          17000,
+          9000
+        ]
+      },
+      {
+        "id": "bus",
+        "op": "mix",
+        "inputs": [
+          {
+            "source": "room",
+            "gain_db": -6,
+            "pan": -0.2
+          },
+          {
+            "source": "key",
+            "gain_db": -10,
+            "pan": 0
+          }
+        ]
+      },
+      {
+        "id": "limit",
+        "op": "effect",
+        "source": "bus",
+        "effect": "master",
+        "params": [
+          16384,
+          10000,
+          24575,
+          32767
+        ]
+      }
+    ],
+    "output": "limit"
+  }
+}

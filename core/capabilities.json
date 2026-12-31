@@ -1,0 +1,1669 @@
+{
+  "schema": "ai-instrument.capabilities/0.10",
+  "coverage_definition": "Tested useful mechanism per family, not every branded hardware circuit, file format, model or fidelity level. Externally sourced recordings are deliberately not bundled.",
+  "counts": {
+    "working_representative": 63,
+    "external_asset_conditional": 1,
+    "partial": 1
+  },
+  "families_tested": 65,
+  "items": [
+    {
+      "id": "cap.001",
+      "kind": "synthesis",
+      "ability": "Classic subtractive (saw/pulse/triangle/sine, noise/sub, filter and envelopes)",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing / P0 preserve",
+      "source_evidence_summary": "MIT Felucca ANALOG; Modelar `app/dsp/synth.c`; Fune `eng_kanalog.c` not selected in this pass",
+      "implementation_rationale": "Core basses, leads, pads, brass; add filter/oscillator modes rather than four subtractive hosts.",
+      "implementation": "analog; trio; voice envelope",
+      "known_limitations": "original six preserved",
+      "test_ids": [
+        "engine.analog",
+        "baseline.0.3_regression"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.002",
+      "kind": "synthesis",
+      "ability": "Three-oscillator / mono analog",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [],
+      "original_status": "Existing",
+      "source_evidence_summary": "TRIO; Modelar oscillator bank; Fune Mini is GPL-3.0-or-later",
+      "implementation_rationale": "Thick mono bass, lead, sync; no separate Minimoog-style host necessary.",
+      "implementation": "trio",
+      "known_limitations": "",
+      "test_ids": [
+        "engine.trio"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.003",
+      "kind": "synthesis",
+      "ability": "Phase distortion (CZ-like)",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [],
+      "original_status": "Existing",
+      "source_evidence_summary": "PHASE; Plaits phase distortion registration; Ravel and Clipper",
+      "implementation_rationale": "Retain native PHASE; compare extras rather than reimport.",
+      "implementation": "phase; creative mode 6",
+      "known_limitations": "",
+      "test_ids": [
+        "engine.phase",
+        "creative.06.VPS"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.004",
+      "kind": "synthesis",
+      "ability": "Lo-fi digital / simple chip waves",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [],
+      "original_status": "Existing",
+      "source_evidence_summary": "LOFI",
+      "implementation_rationale": "Already provides general 8-bit-type character; exact historic chip emulation is distinct.",
+      "implementation": "lofi; creative mode 19",
+      "known_limitations": "general chip character, not cycle accuracy",
+      "test_ids": [
+        "engine.lofi",
+        "creative.19.CHIP"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.005",
+      "kind": "synthesis",
+      "ability": "Organ, wheel / drawbar timbre",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "Existing / P1 extend",
+      "source_evidence_summary": "WHEEL; Fune Ensemble and Modelar",
+      "implementation_rationale": "Sustain organ, drawbar tone; add rotary speaker, percussion/key click where missing.",
+      "implementation": "wheel",
+      "known_limitations": "",
+      "test_ids": [
+        "engine.wheel"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.006",
+      "kind": "synthesis",
+      "ability": "Noise / textures",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "Existing / P1 extend",
+      "source_evidence_summary": "NOISE; Nullwave `fx.c`, Plaits noise/particle registrations",
+      "implementation_rationale": "More textures via modulation and resonators; no need for duplicate white-noise oscillators.",
+      "implementation": "noise; creative chaos/rain",
+      "known_limitations": "",
+      "test_ids": [
+        "engine.noise",
+        "creative.18.RAIN"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.007",
+      "kind": "synthesis",
+      "ability": "Multi-oscillator unison / supersaw, PWM stack",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `app/eng_super.c` (MPL; detuned stack through 24 dB LP); Modelar `synth.c`; Plaits swarm",
+      "implementation_rationale": "Dance leads, hyperpop, trance, pads; one voice implementation with adjustable width/drift.",
+      "implementation": "super (Nullwave)",
+      "known_limitations": "",
+      "test_ids": [
+        "engine.super"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.008",
+      "kind": "synthesis",
+      "ability": "Two-operator FM/PM",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Fune `eng_kfm2.c` (MPL, modulator feedback); Plaits FM",
+      "implementation_rationale": "Metallic bass, mallets, simple FM plucks; share sine/envelope implementation with more operators where practical.",
+      "implementation": "creative 0; fm6",
+      "known_limitations": "",
+      "test_ids": [
+        "creative.00.FM2",
+        "engine.fm6"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.009",
+      "kind": "synthesis",
+      "ability": "Six-operator DX-style FM (32 routing algorithms)",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `eng_fm6.c` MPL clean implementation, Fune `eng_kfm6.c` MPL with cited routing, Felucca `fm6_core.c` Apache-2.0 msfa, upstream Dexed `source/msfa/fm_core.cc`",
+      "implementation_rationale": "Bells, EP, bass, keys, complex evolving sounds; compare CPU, modulation, envelopes and original patch import. Choose one engine, do not ship four.",
+      "implementation": "fm6 (Nullwave) 32 routings",
+      "known_limitations": "DX-inspired, not hardware bit-exact; six operator envelopes; slots 0..7 only",
+      "test_ids": [
+        "engine.fm6",
+        "fm6.alg.1",
+        "fm6.alg.2",
+        "fm6.alg.3",
+        "fm6.alg.4",
+        "fm6.alg.5",
+        "fm6.alg.6",
+        "fm6.alg.7",
+        "fm6.alg.8",
+        "fm6.alg.9",
+        "fm6.alg.10",
+        "fm6.alg.11",
+        "fm6.alg.12",
+        "fm6.alg.13",
+        "fm6.alg.14",
+        "fm6.alg.15",
+        "fm6.alg.16",
+        "fm6.alg.17",
+        "fm6.alg.18",
+        "fm6.alg.19",
+        "fm6.alg.20",
+        "fm6.alg.21",
+        "fm6.alg.22",
+        "fm6.alg.23",
+        "fm6.alg.24",
+        "fm6.alg.25",
+        "fm6.alg.26",
+        "fm6.alg.27",
+        "fm6.alg.28",
+        "fm6.alg.29",
+        "fm6.alg.30",
+        "fm6.alg.31",
+        "fm6.alg.32"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.010",
+      "kind": "synthesis",
+      "ability": "Flexible 4-/6-op FM, arbitrary routing, feedback, waveforms and ring modulation",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "Clipper `eng_fmx.c` six configurable operators and modulation modes GPL; Fizz `quad_voice.c` / `quad_ext.c` MPL four-op; MANTRIS `synth.c`",
+      "implementation_rationale": "Modern digital bass, metallic/glitch tones; flexible graph extends basic FM instead of duplicating it.",
+      "implementation": "creative 22; explicit 6x6 routes/ratios/levels/waves",
+      "known_limitations": "arbitrary delayed modulation matrix, not full operator envelope editor",
+      "test_ids": [
+        "creative.22.MATRIXFM",
+        "matrix.custom"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.011",
+      "kind": "synthesis",
+      "ability": "Wavetable scanning / morph, user single-cycle tables",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Plaits `wavetable_engine.cc` MIT; Clipper `eng_wave.c` GPL 16-frame interpolation and IFFT band-limited frames; Carnac `oscillators.c`, `wavetable_attach.c`; LOOM-FM1 `eng_wavetable.c` GPL 8×512 i16 table = 8 KiB per table",
+      "implementation_rationale": "Critical modern electronic palette. Shared generated/imported, mipmapped table resources; per-voice position/phase, no copies per note.",
+      "implementation": "asset bank; adaptive cycle sinc read",
+      "known_limitations": "Equal-cycle bank scan, adaptive lowpass during fast traversal; not mathematically alias-free for all settings or every proprietary table format",
+      "test_ids": [
+        "creative.02.WAVETABLE",
+        "asset.wav.3",
+        "wavegen.user_table",
+        "sound.wavetable_bank_scan",
+        "sound.spectral_bank_edit_and_play"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.012",
+      "kind": "synthesis",
+      "ability": "Vector synthesis (4 corner mix), wave sequencing",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Fune plugin `vector/vector.c` MPL, 6 KiB precomputed wavetable header; Clipper `eng_vector.c`, `eng_wseq.c` GPL",
+      "implementation_rationale": "Morphing pads, timbral sequences; implement movement as generic automation and wavetable crossfades.",
+      "implementation": "creative 3,4",
+      "known_limitations": "4-corner interpolation and step sequence; macro parameters control it",
+      "test_ids": [
+        "creative.03.VECTOR",
+        "creative.04.WSEQ",
+        "parameter.automation"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.013",
+      "kind": "synthesis",
+      "ability": "Wavetable offline generation and spectral warp",
+      "status": "working_representative",
+      "research_status": "reference_only",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "R / P1",
+      "source_evidence_summary": "MANTRIS WAVE/LAB (README feature list + `synth.c` selected); Clipper `eng_wave.c`; Etch `engine/etch.cpp`",
+      "implementation_rationale": "Author original waveforms and spectra, bake band-limited tables before render. Separate generator from playback; no copying factory content.",
+      "implementation": "wavegen, sample_tools.bank, generators.spectral_bank",
+      "known_limitations": "FFT harmonic shift, tilt, limit and phase rotation; power-of-two equal cycles; not a visual spectral editor",
+      "test_ids": [
+        "wavegen.user_table",
+        "creative.02.WAVETABLE",
+        "sound.wavetable_bank_scan",
+        "sound.spectral_bank_edit_and_play"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.014",
+      "kind": "synthesis",
+      "ability": "Harmonic/additive, partial banks, inharmonics",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Plaits `additive_engine.cc` MIT; Fune Macro `macro/macro.c` MIT; Frasil `frasil.c`, `glint.c` MPL; K-WASUB `ksub_dsp.c` GPL additive mode",
+      "implementation_rationale": "Organs, bells, rich evolving timbres; use simple oscillator/FFT table generators for static spectra, live partial engine for modulated spectra.",
+      "implementation": "creative 1",
+      "known_limitations": "live up to 24 harmonics; user harmonic table generation",
+      "test_ids": [
+        "creative.01.ADDITIVE"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.015",
+      "kind": "synthesis",
+      "ability": "Wave shaping, folding, wavesync, AM/ring, cross mod",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Plaits model registry; Fune Macro; Clipper `eng_hybrid.c`, `eng_fmx.c`; OberVave `obv_dsp.h`; Warps `modulator.cc` MIT",
+      "implementation_rationale": "West Coast and aggressive spectra. Put common shaper/sync/ring in reusable DSP blocks.",
+      "implementation": "creative 7,8; fx.ring; fx.shaper",
+      "known_limitations": "bandlimited central oscillator, not oversampled all nonlinearities",
+      "test_ids": [
+        "creative.07.FOLD",
+        "creative.08.SYNC",
+        "fx.ring",
+        "fx.shaper"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.016",
+      "kind": "synthesis",
+      "ability": "Wave terrain / vector phaseshaping",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Plaits `engine2/wave_terrain_engine.cc`; Clipper `eng_terrain.c`, `eng_vps.c` GPL",
+      "implementation_rationale": "Nonlinear scanning and unusual evolving phase trajectories; wave terrain independent, VPS optional phase mode.",
+      "implementation": "creative 5,6",
+      "known_limitations": "",
+      "test_ids": [
+        "creative.05.TERRAIN",
+        "creative.06.VPS"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.017",
+      "kind": "synthesis",
+      "ability": "Analog filter variants, acid (accent/slide)",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "S / P0/P1",
+      "source_evidence_summary": "Fune plugin `acid/acid.c` MIT header cites Open303; Open303 source `rosic_Open303.cpp`, `rosic_TeeBeeFilter.cpp`; Clipper `eng_acid.c`; Hortator `dm_acid.c` GPL; X0X `bass303.c` GPL",
+      "implementation_rationale": "House/techno/acid; select small MIT plugin or licensed upstream after dependency audit; reusable slide/accent and resonant ladder.",
+      "implementation": "creative ACID; filter24, filter_models",
+      "known_limitations": "Eight TPT SVF/cascade modes plus previous acid accent/slide; not calibrated 303/SEM/MS20/diode circuits",
+      "test_ids": [
+        "creative.09.ACID",
+        "fx.filter",
+        "fx.filter_models",
+        "fx.filter24_all_modes"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.018",
+      "kind": "synthesis",
+      "ability": "Modern bass/sub, growl, 808 pitch kick",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "K-WASUB `ksub_dsp.c` GPL (cases E_ANALOG, E_CS, E_WAVE, E_FM, E_GROWL, E_ADD, E_PHASE, E_SYNC, E_KICK), Ravel `rv_synth.c`, MANTRIS; share P0 sampler/FM/wavetable/drum/filter primitives",
+      "implementation_rationale": "DnB, dubstep, trap, EDM: no separate bass-only host; macro patches combining FM, table position, filter, phase, saturation and modulation.",
+      "implementation": "creative 10,20; drum; fm6; super",
+      "known_limitations": "",
+      "test_ids": [
+        "creative.10.GROWL",
+        "creative.20.FM_DRUM",
+        "engine.drum",
+        "engine.fm6"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.019",
+      "kind": "synthesis",
+      "ability": "Divide-down ensemble strings and BBD-style modulation",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Fune `ensemble/ensemble.c` MPL; ShineOn `shn_engine.h`,`shn_fx.h` GPL (divide-down, triple modulation lines); Clipper `eng_strings.c`",
+      "implementation_rationale": "Vintage disco, synthwave, ambient. Distinct divide-down phase relationships and ensemble effect, useful as one optional voice.",
+      "implementation": "creative DIVIDER, fx.bbd, chorus",
+      "known_limitations": "Shared phase clock octave dividers and clocked companded delay; no transistor-level BBD clone",
+      "test_ids": [
+        "creative.11.ENSEMBLE",
+        "engine.wheel",
+        "fx.chorus",
+        "creative.23.DIVIDER",
+        "fx.bbd"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.020",
+      "kind": "synthesis",
+      "ability": "Physical plucked string / Karplus–Strong / waveguide",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `eng_phys.c` MPL; Felucca `phys_dsp.c` MIT, DaisySP `KarplusString.cpp`, `stringvoice.cpp`; Rings `string.cc`; LOOM `braids.h` MIT",
+      "implementation_rationale": "Guitar-like plucks, bass strings, zithers, tuned percussion. Choose common pluck/string core with excitation and damping.",
+      "implementation": "phys 1; creative 13",
+      "known_limitations": "",
+      "test_ids": [
+        "phys.mode.1",
+        "creative.13.BOW"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.021",
+      "kind": "synthesis",
+      "ability": "Modal resonant struck objects, bars, bells, mallets",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "DaisySP `modalvoice.cpp`; Plaits `modal_engine.cc`; Rings `resonator.cc`; Elements `part.cc`; Felucca `phys_dsp.c` MIT; FIMBA `kalimba.c` GPL",
+      "implementation_rationale": "Marimba, gamelan, steel, glass, bells, tuned drums. Shared resonator bank, different ratios/decays/excitations.",
+      "implementation": "phys 0,2",
+      "known_limitations": "four-mode resonators",
+      "test_ids": [
+        "engine.phys",
+        "phys.mode.2"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.022",
+      "kind": "synthesis",
+      "ability": "Sympathetic strings / body resonance / resonator on external sound",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Rings `part.cc`, Felucca/Coqui `phys_symp.c` MIT, Hawkchua `resonator.c` licensed GPL with linking exception as noted; Hortator `reson.c`",
+      "implementation_rationale": "Transform excitation and drums, simulate instrument bodies; share physical resonance voice code and audio insert.",
+      "implementation": "phys 3; fx.resonator",
+      "known_limitations": "track-level sympathetic strings and audio comb resonator",
+      "test_ids": [
+        "phys.mode.3",
+        "fx.resonator"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.023",
+      "kind": "synthesis",
+      "ability": "Bowed strings, blown flute/reeds, pipes",
+      "status": "working_representative",
+      "research_status": "reference_only",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "R / P1",
+      "source_evidence_summary": "Hawkchua `waveguide.c` (GPL-3.0-only + linking exception); MANTRIS BOW/BLOW source/README; Elements excitation & resonators",
+      "implementation_rationale": "Harder than plucks; continuously excited nonlinear waveguide needs separate model, not guaranteed orchestral realism.",
+      "implementation": "creative BOW, BLOW, REED; phys",
+      "known_limitations": "Nonlinear driven string/pipe/reed approximations, not calibrated acoustic instruments",
+      "test_ids": [
+        "creative.13.BOW",
+        "creative.14.BLOW",
+        "creative.27.REED"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.024",
+      "kind": "synthesis",
+      "ability": "Electric piano / tines, reed, mallets",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Fune `epiano/epiano.c` MPL (FM tine, 6.94× strike partial, tonebar, pickup drive); Frodhes `engine.c` dispatch, distinct tone model GPL; MIN-1 `min.c` GPL",
+      "implementation_rationale": "Soul, jazz, funk, ballads, house. Compare efficient EPNO against more detailed physical reference; not a full acoustic grand.",
+      "implementation": "creative 12; fm6 slot 0",
+      "known_limitations": "tine/ringing keys, detailed reed models not claimed",
+      "test_ids": [
+        "creative.12.TINE",
+        "engine.fm6"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.025",
+      "kind": "synthesis",
+      "ability": "Acoustic piano, upright, orchestral and realistic instrument library",
+      "status": "external_asset_conditional",
+      "research_status": "gap_or_reference",
+      "priority": [
+        "P0",
+        "P2"
+      ],
+      "original_status": "G/S / P0 for sampler, P2 for assets",
+      "source_evidence_summary": "Fune `eng_ksf2.c`, `sample/k_sf2.c`; FM1-GM `gm.c` GPL sample zones and 4-bit ADPCM, sinc interpolation; Felucca sample architecture. Frodhes, Min1 reference physical models",
+      "implementation_rationale": "Most reliable broad coverage via legally sourced velocity-layer/multisample banks. No promise of realistic orchestra from 6 FM oscillators. Don't bundle banks; provenance, disk/RAM budget and articulation are separate.",
+      "implementation": "graph soundfont and sampler; local PCM or optional decoder",
+      "known_limitations": "Realistic instrument timbre depends on authorized recordings or external model; tested generated SF2 layer and stereo sample playback, no bundled banks",
+      "test_ids": [
+        "asset.wav.0",
+        "asset.sf2.30",
+        "asset.sf2.110",
+        "sampler.soundfont_overlapping_zones",
+        "sampler.stereo_velocity_key_layers"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.026",
+      "kind": "synthesis",
+      "ability": "Voice/singing formants, vowel morph, breath, talkbox",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `eng_voice.c`; Fune `eng_kformant.c`; Plaits `speech_engine.cc` MIT; LOOM `braids.h`",
+      "implementation_rationale": "Synthetic vowel pads, choir, vowel bass; share resonant filters. Does not model natural singing or intelligible lyrics by itself.",
+      "implementation": "voice (Nullwave); creative 21",
+      "known_limitations": "synthetic voice timbres, not natural vocals",
+      "test_ids": [
+        "engine.voice",
+        "creative.21.FOF"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.027",
+      "kind": "synthesis",
+      "ability": "FOF formant singer, LPC speech, robotic phonemes",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "S/R / P2",
+      "source_evidence_summary": "MONK `monk.c` mixed MIT AND GPL port; SPELLBOX `speech.c` GPL (ten reflection coefficients per frame); original MonkSynth MIT attribution in file; Plaits speech",
+      "implementation_rationale": "Distinct synthetic voice and spoken effects; inspect original standalone source before reuse. Natural expressive vocal synthesis still separate, optional with consent and asset rights.",
+      "implementation": "creative FOF; voice; phoneme; LPC source/side carrier and MIDI targets; optional Flite",
+      "known_limitations": "LPC and approximate 31-phoneme singing, not naturally expressive multilingual neural singing; external audio sources fully composable",
+      "test_ids": [
+        "creative.21.FOF",
+        "engine.voice",
+        "vocal.all_phonemes",
+        "vocal.pitch_targets",
+        "voice.optional_flite",
+        "voice.lpc_note_controlled_resynthesis"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.028",
+      "kind": "synthesis",
+      "ability": "Sample playback, chromatic mapping, loop, reverse, pitch",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `eng_sample.c` MPL; Fune `eng_ksampler.c`,`sample/k_wav.c`; LOOM `sample.c`; Felucca `eng_sample.c`; FM1-GM `gm.c`",
+      "implementation_rationale": "Essential all-genre ability; one high-quality resampler and source cache; stereo, loop points, boundaries and velocity maps. Prefer WAV/PCM first; optional ADPCM for compact assets.",
+      "implementation": "asset 0",
+      "known_limitations": "WAV PCM16/24 or float converted to mono, chromatic, reverse/loop controls",
+      "test_ids": [
+        "asset.wav.0"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.029",
+      "kind": "synthesis",
+      "ability": "SF2 multisample/velocity zones and controller handling",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "S / P0/P1",
+      "source_evidence_summary": "Fune `eng_ksf2.c`,`sample/k_sf2.c` MPL parsing RIFF sfbk and zones",
+      "implementation_rationale": "Broad keys, orchestration, brass, acoustic drums. Validate unsupported generators/modulators, pitch loops and pedal; no assumption of full SF2 compliance.",
+      "implementation": "graph soundfont exports prior parser zones, layered stereo graph sampler, per-note pitch/level/pan",
+      "known_limitations": "All matching flattened key/velocity zones, tune/attenuation/pan/loop, expression; SF2 linked stereo, full modulators and sample-end release semantics not fully implemented; native asset mode4 remains legacy first zone",
+      "test_ids": [
+        "asset.sf2.30",
+        "asset.sf2.110",
+        "sampler.soundfont_overlapping_zones",
+        "sampler.stereo_velocity_key_layers",
+        "sampler.reverse_crossfade_pingpong_expression"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.030",
+      "kind": "synthesis",
+      "ability": "Granular sample synthesis/clouds, pitch and playhead independently",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave GRAIN `eng_sample.c`; Fune `eng_kgranular.c`; Mutable Clouds `granular_processor.cc`; Beads `granular_processor.h`; Plaits grain engine is *oscillator* grains, not equivalent to sample granulation",
+      "implementation_rationale": "Ambient, sound collage, glitch, granular pads. Start simple and lazy allocated; pitch-preserving texture and overlap windows.",
+      "implementation": "asset 1",
+      "known_limitations": "four grains per voice, position, length, jitter and independent pitch",
+      "test_ids": [
+        "asset.wav.1"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.031",
+      "kind": "synthesis",
+      "ability": "Transient slicing/chopping, scrub, loop reconstruction",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave SLICE; Fune `sample/k_slice.c` onset detection; LOOM-FM1 `eng_scrub.c`,`eng_slice.c`, ZP12 `sp_sampler.c`, X0X `breaks.c`",
+      "implementation_rationale": "Jungle, breakbeat, hip-hop, granular chops; use authorized source material/original generated loops, never auto-fetch protected recordings.",
+      "implementation": "asset 2",
+      "known_limitations": "Fune onset detector and equal/strongest slicing plus reverse",
+      "test_ids": [
+        "asset.wav.2"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.032",
+      "kind": "synthesis",
+      "ability": "Procedural drum kit (kick, snare, hats, clap, tom, rim, cymbal, percussion)",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave `eng_drum.c` MPL eight lanes / synthesis types; DaisySP analog/synth drums; Plaits drum modes; LOOM `drumline.c` MPL; Felucca drum voice GPL",
+      "implementation_rationale": "One modular percussion engine: pitched/inharmonic oscillator, noise, envelopes, body filters, choke groups, impact layers. Humanize velocity/timing via sequencer.",
+      "implementation": "drum (Nullwave)",
+      "known_limitations": "8 lanes, 9 kit flavors; GM key mapping",
+      "test_ids": [
+        "engine.drum",
+        "drum.note.36",
+        "drum.note.38",
+        "drum.note.39",
+        "drum.note.42",
+        "drum.note.46",
+        "drum.note.45",
+        "drum.note.37",
+        "drum.note.56"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.033",
+      "kind": "synthesis",
+      "ability": "Circuit character percussion 808/909-style",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "X0X `drum808.c`, `drum909.c`, upstream sources Optimist/9W9 noted in code, GPL; Hortator `dm_dsp.c`; DaisySP MIT alternatives",
+      "implementation_rationale": "Hardware-character accuracy and hats/claps/toms; choose model on sound tests, license and CPU, not name.",
+      "implementation": "donor drum kit; creative RESON_KICK, METAL_HAT, FM_DRUM",
+      "known_limitations": "Triggered swept oscillator and metallic multi-oscillator hi-pass; original analog-inspired mechanisms, not calibrated circuit copies",
+      "test_ids": [
+        "engine.drum",
+        "drum.note.36",
+        "drum.note.38",
+        "drum.note.39",
+        "drum.note.42",
+        "drum.note.46",
+        "drum.note.45",
+        "drum.note.37",
+        "drum.note.56",
+        "creative.20.FM_DRUM",
+        "creative.28.RESON_KICK",
+        "creative.29.METAL_HAT"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.034",
+      "kind": "synthesis",
+      "ability": "Tuned digital drum / FM percussion and transients",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "JIANT `drumx_voice.c` GPL (oscillator/noise model); LUXR `lx_synth.c` (FM/click/noise, optional separately licensed transient layer); Fizz/Fune FM sources",
+      "implementation_rationale": "Techno/industrial/IDM; use FM + noise + envelopes to create many drums with shared core. LUXR original LXR provenance unresolved.",
+      "implementation": "creative 20; drum and FM6",
+      "known_limitations": "",
+      "test_ids": [
+        "creative.20.FM_DRUM",
+        "engine.drum",
+        "engine.fm6"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.035",
+      "kind": "synthesis",
+      "ability": "Latin, world, hand percussion and drones",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "Delrio `drone.c` MPL tanpura/jawari/resonance, shruti box; `drums.c` sample voice (bank excluded). Coqui `voices.c`, directory PERC metadata (22 models, dedicated `perc.c` not selected); MANTRIS METAL/objects references; modal models",
+      "implementation_rationale": "Human performance and instruments require rhythms, articulation and/or licensed samples; reusable physical models and tuning.",
+      "implementation": "creative HAND_DRUM, JAWARI, DIVIDER and general modes",
+      "known_limitations": "Dispersive membrane, buzzing bridge and shared-clock drone; world instruments are approximations or external samples",
+      "test_ids": [
+        "engine.phys",
+        "phys.mode.1",
+        "engine.drum",
+        "asset.wav.0",
+        "creative.24.HAND_DRUM",
+        "creative.25.JAWARI"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.036",
+      "kind": "synthesis",
+      "ability": "Vintage chip emulation (NES, GB, SN76489, PCE, AY, SID, OPL, OPN/OPM and kin)",
+      "status": "partial",
+      "research_status": "source_inspected",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "S/R / P2",
+      "source_evidence_summary": "Chipbox `chips.c`,`fm.c`,`sid.c`, GPL; inspect exact timer/noise/envelope/filter behavior and chip family differences; Plaits chiptune is lower-weight approximation",
+      "implementation_rationale": "Retro/game styles: general LOFI first, optional chip family cores on demand. Not all advertised 35+ models need individual native engine.",
+      "implementation": "creative PSG; FM6 and chip-like modes; optional local FFmpeg/libgme chip decoder",
+      "known_limitations": "Native programmable clock divisors/duty/DAC/LFSR and original SN76489 VGM decode verified; no native authentic cycle emulators for every named chip, external codec format coverage depends on build",
+      "test_ids": [
+        "engine.lofi",
+        "creative.19.CHIP",
+        "engine.fm6",
+        "creative.26.PSG",
+        "audio.optional_codec_rubberband"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.037",
+      "kind": "synthesis",
+      "ability": "Bytebeat/floatbeat, logic/bitwise, algorithmic noise",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "S / P2",
+      "source_evidence_summary": "BYTEMANIA `bytebeat.c` bounded stack interpreter, `randbeat.c` GPL; Ravel `ENG_LOGIC`; MANTRIS BYTE",
+      "implementation_rationale": "Tiny procedural glitches. Own bounded expression evaluator; distinguish audio oscillator from executable code and avoid presets/songs.",
+      "implementation": "generators.formula byte/float modes, creative BYTEBEAT/CHAOS",
+      "known_limitations": "Bounded AST arithmetic/logic/math, no general executable code or arbitrary host access",
+      "test_ids": [
+        "creative.15.BYTEBEAT",
+        "sound.bounded_programmable_byte_floatbeat"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.038",
+      "kind": "synthesis",
+      "ability": "Chaos/attractors, animal/environment synthesis, particle/objects",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "S/R / P2",
+      "source_evidence_summary": "Hawkchua `synth.c` Chua oscillator; JIANT `eng_animal.c` whistle/glottal/pulse/wing/CMOS; Plaits particle engine registration; MANTRIS source/README RAIN/INSECT/CHAOS/OBJECTS; Frasil textures",
+      "implementation_rationale": "Foley, weird pads, cinematic and experimental sound, not prerequisite for core. Choose individual components that cannot be made with existing modulation/resonance.",
+      "implementation": "creative 16,17,18",
+      "known_limitations": "stylized procedural textures, not realistic recordings",
+      "test_ids": [
+        "creative.16.CHAOS",
+        "creative.17.INSECT",
+        "creative.18.RAIN"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.039",
+      "kind": "synthesis",
+      "ability": "Audio input, resynthesis, feedback/modular patching",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1",
+        "P2"
+      ],
+      "original_status": "S/R / P1/P2",
+      "source_evidence_summary": "Matryoshka `engine.c` fixed-point patch graph, MODFM1 `engine/rack.cc` module registry, Warps `modulator.cc`, Ravel `rv_engine.c`",
+      "implementation_rationale": "Native routing and reusable DSP units rather than virtual rack UI; explicit feedback delay and bounded loops. Offline input is a user file or own render.",
+      "implementation": "graph local audio, sampler, network, warp, spectral/LPC",
+      "known_limitations": "Offline local audio input and explicit sample-delayed graph cycles with bounded state; no device capture or hard realtime latency guarantee",
+      "test_ids": [
+        "asset.wav.0",
+        "graph.parallel_sidechain_stereo",
+        "fx.stereo_delay",
+        "audio.stereo_audio_only_graph",
+        "graph.causal_feedback_cycles",
+        "voice.lpc_note_controlled_resynthesis"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.040",
+      "kind": "synthesis",
+      "ability": "Spectral synthesis / FFT analysis, resynthesis, morph, vocoder",
+      "status": "working_representative",
+      "research_status": "partial_reference_or_gap",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "Partial/G / P2",
+      "source_evidence_summary": "Clouds `granular_processor.cc` contains spectral path; MANTRIS wavetable LAB features read in README; Warps modulator as source donor; exact spectral algorithms/dependencies to review",
+      "implementation_rationale": "FFT-domain transformations and vocoder distinct from wavetable and formants. Don't call all wavetable or grain processing spectral.",
+      "implementation": "spectral, spectral_morph, LPC, warp, sample inspection, spectral bank",
+      "known_limitations": "FFT magnitude/phase morph with side, variable spectral resynthesis, analysis; not a full editable spectrogram or transparent resynthesis in every condition",
+      "test_ids": [
+        "wavegen.user_table",
+        "fx.spectral",
+        "fx.spectral.freeze",
+        "fx.vocoder",
+        "fx.spectral_morph_external_modulator",
+        "audio.variable_time_polyphonic_pitch",
+        "audio.analysis_pitch_map_and_fingerprint"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.041",
+      "kind": "effect_production",
+      "ability": "Gain, pan law, balance, stereo width, dry/wet, DC block, mute",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "Fune Pendel `pd_modules.c` Gain, Nullwave FX; standard native graph, consistent units and headroom.",
+      "implementation_rationale": "",
+      "implementation": "graph mix; balance/mid-side, utility, DC block",
+      "known_limitations": "Balance, width, gain, explicit MS encode/decode, mute/phase, wet/dry; stereo graph only",
+      "test_ids": [
+        "graph.parallel_sidechain_stereo",
+        "fx.pan",
+        "fx.gain",
+        "graph.unified_vocal_harmony_fx",
+        "fx.utility",
+        "fx.balance"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.042",
+      "kind": "effect_production",
+      "ability": "Low/high/band/notch, peak, LP12/LP24, SVF; resonant ladder/diode/SEM/MS20 flavors",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "stmlib `filter.h`, Fune Pendel Filter, Clipper `eng_hybrid.c`, Ravel `rv_synth.c`, OberVave and Open303 as different topologies. One filter catalog, per-voice or insert; test cutoff and self-oscillation.",
+      "implementation_rationale": "",
+      "implementation": "filter24, filter_models, Pendel filter",
+      "known_limitations": "TPT LP/HP/BP/notch/peak, cascaded LP/HP/saturation, not calibrated hardware filter topologies or guaranteed self oscillation",
+      "test_ids": [
+        "fx.filter",
+        "fx.filter_models",
+        "fx.filter24_all_modes"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.043",
+      "kind": "effect_production",
+      "ability": "Parametric EQ, shelving, tilt, tone, high-pass, low-pass",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "Current mixer EQ; Frodhes `fx_eq.c` GPL, LOOM `efx.c` MPL tilt. Native biquads; frequency and Q in real units.",
+      "implementation_rationale": "",
+      "implementation": "eq, shelving, tilt, filter24",
+      "known_limitations": "Independent cascaded nodes for multiband EQ; tilt and shelves are simple complementary filters",
+      "test_ids": [
+        "fx.eq",
+        "fx.filter",
+        "fx.amp",
+        "fx.tilt",
+        "fx.shelving"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.044",
+      "kind": "effect_production",
+      "ability": "Overdrive, saturation, fuzz, soft/hard clipping, waveshaping, fold",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "Nullwave `fx.c`; Pendel Drive/Fuzz; DaisySP `overdrive` candidate and verified `wavefolder.cpp`, LOOM `efx.c`. Shared shape primitives; optional oversampling and anti-alias.",
+      "implementation_rationale": "",
+      "implementation": "drive/fuzz/shaper; creative 7",
+      "known_limitations": "",
+      "test_ids": [
+        "fx.drive",
+        "fx.fuzz",
+        "fx.shaper",
+        "creative.07.FOLD"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.045",
+      "kind": "effect_production",
+      "ability": "Bitcrush, sample-rate reduction, sample-hold, quantization/dither",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "DaisySP decimation candidates; Pendel Crush; Nullwave and LOOM effects; distinguish bit depth from sample rate and avoid bit-depth claims for exported floats.",
+      "implementation_rationale": "",
+      "implementation": "crush, dither",
+      "known_limitations": "TPDF-like triangular noise, optional first-order error feedback, adjustable integer quantization; Q15 internal amplitude limits high-bit-depth significance",
+      "test_ids": [
+        "fx.crush",
+        "engine.lofi",
+        "fx.dither"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.046",
+      "kind": "effect_production",
+      "ability": "Chorus, ensemble/BBD style, flanger",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "Nullwave FX chorus/flanger; DaisySP `chorus.cpp`; Pendel Flanger, LOOM chorus/Juno/Univibe, ShineOn ensemble. One fractional-delay engine supporting multiple mod taps.",
+      "implementation_rationale": "",
+      "implementation": "bbd, chorus, flanger, DIVIDER",
+      "known_limitations": "Clocked fractional delay/hold, companding and lowpass coloration; not transistor-level modeling",
+      "test_ids": [
+        "fx.chorus",
+        "fx.flanger",
+        "creative.11.ENSEMBLE",
+        "fx.bbd",
+        "creative.23.DIVIDER"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.047",
+      "kind": "effect_production",
+      "ability": "Phaser, vibrato, tremolo, autopan",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "DaisySP `phaser.cpp`; Pendel Phaser/Tremolo/Wobble; LOOM `efx.c`; Nullwave `fx.c`. Phaser allpass, vibrato delay, tremolo/pan gain modulation.",
+      "implementation_rationale": "",
+      "implementation": "phaser/tremolo/wobble/rotary/pan",
+      "known_limitations": "build modulation motion through effects; static pan available",
+      "test_ids": [
+        "fx.phaser",
+        "fx.tremolo",
+        "fx.wobble",
+        "fx.rotary",
+        "fx.pan"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.048",
+      "kind": "effect_production",
+      "ability": "Delay tempo sync, ping-pong, stereo cross feedback, tape glide/duck",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing partly / P0",
+      "source_evidence_summary": "Pendel Delay, Nullwave FX, LOOM `efx.c`, OberVave `obv_fx.h`, X0X `fxbus.c`. Common delay line with selectable taps, damping, saturation and safe feedback.",
+      "implementation_rationale": "",
+      "implementation": "pendel delay; stereo_delay; wobble",
+      "known_limitations": "tempo 20..255, cross feedback, tape-style slew in Pendel, sidechain graph for duck",
+      "test_ids": [
+        "fx.delay",
+        "fx.delay.tempo",
+        "fx.stereo_delay",
+        "fx.wobble"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.049",
+      "kind": "effect_production",
+      "ability": "Algorithmic room, hall, plate, diffusion, spring, ambient/shimmer",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "Existing basic room / P0 room/plate; P1 extras",
+      "source_evidence_summary": "Pendel Room, Tonitor `reverb.c` Dattorro-inspired plate, Rings/Clouds reverbs, Frasil `nuage.c` MPL shimmer, MANTRIS spring/hall README and `fx.c`; include only proven distinct algorithms. Spring physical/synthetic response not identical.",
+      "implementation_rationale": "",
+      "implementation": "spaceverb scattering network; room, reverb, convolution",
+      "known_limitations": "4 original tail/color modes incl. spring allpass and swept octave feedback; not calibrated Dattorro/spring hardware reproduction",
+      "test_ids": [
+        "fx.room",
+        "fx.reverb",
+        "fx.psx_color",
+        "fx.diffusion_plate_spring_shimmer_modes"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.050",
+      "kind": "effect_production",
+      "ability": "Convolution and captured impulse responses",
+      "status": "working_representative",
+      "research_status": "gap_or_reference",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "G / P2",
+      "source_evidence_summary": "No verified donor in audited set; implement optional partitioned convolution or independently reviewed library. Use original/licensed IRs; lazy load; FFT resource budget.",
+      "implementation_rationale": "",
+      "implementation": "convolve FFT overlap-add",
+      "known_limitations": "user supplied IR <=4 sec, fixed output length; tail must be provided as silence",
+      "test_ids": [
+        "fx.convolve"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.051",
+      "kind": "effect_production",
+      "ability": "Dynamic compressor/limiter, sidechain / ducking, pump, RMS/peak, expander/gate",
+      "status": "working_representative",
+      "research_status": "previous_prototype",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Existing sidechain curve/limiting partial / P0",
+      "source_evidence_summary": "Nullwave DUCK+limiter, X0X `master.c` GPL (feed-forward dB knee), MANTRIS FX compressor and pump, LOOM gate. Own standard gain computer and envelope detector with actual audio input, sidechain routing, release and lookahead only if useful.",
+      "implementation_rationale": "",
+      "implementation": "dynamics; master; graph sidechain",
+      "known_limitations": "entry compressor, duck/gate and peak scaling; not standards-transparent true-peak limiter",
+      "test_ids": [
+        "fx.dynamics",
+        "fx.master",
+        "graph.parallel_sidechain_stereo"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.052",
+      "kind": "effect_production",
+      "ability": "Multiband dynamics, de-ess, transient shaper, exciter",
+      "status": "working_representative",
+      "research_status": "gap_or_reference",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "G/R / P1",
+      "source_evidence_summary": "MANTRIS README transient effect; separate generic bands/filter bank plus dynamics. True-peak and multiband not established from source subset.",
+      "implementation_rationale": "",
+      "implementation": "multicomp, crossover, deess, transient, exciter",
+      "known_limitations": "3 independent band threshold controls, complementary crossover and graph parallel independent dynamics; not calibrated multiband crossover hardware",
+      "test_ids": [
+        "fx.multiband",
+        "fx.transient",
+        "fx.deess",
+        "fx.exciter",
+        "fx.gate",
+        "fx.complementary_crossover",
+        "fx.multicomp"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.053",
+      "kind": "effect_production",
+      "ability": "Pitch shift, harmonizer, frequency shift",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "Pendel Pitch and DaisySP `pitchshifter.h` (delay-based), MANTRIS frequency shift feature, granulation; distinguish pitch from frequency shift. Test artifacts. More transparent processing can be optional.",
+      "implementation_rationale": "",
+      "implementation": "pendel pitch; frequency_shift; graph parallel mix",
+      "known_limitations": "delay pitch shifter, Hilbert approximate shift; harmonizer via parallel pitch branches",
+      "test_ids": [
+        "fx.pitch",
+        "fx.frequency_shift",
+        "graph.parallel_sidechain_stereo"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.054",
+      "kind": "effect_production",
+      "ability": "Time-stretch without pitch shift, formant-preserving transpose",
+      "status": "working_representative",
+      "research_status": "partial_reference_or_gap",
+      "priority": [
+        "P1",
+        "P2"
+      ],
+      "original_status": "Partial/G / P1/P2",
+      "source_evidence_summary": "Granular source/independent pitch already; not equivalent to high-quality transient-preserving stretch or vocal formant preservation. Evaluate WSOLA/phase vocoder or optional reviewed library separately.",
+      "implementation_rationale": "",
+      "implementation": "warp phase vocoder independent variable time and pitch; formant, tune; optional RubberBand",
+      "known_limitations": "Approximate coarse formant envelope compensation, optional external higher-quality constant warp; polyphonic synthetic stereo tests, not perceptual guarantee",
+      "test_ids": [
+        "fx.stretch",
+        "fx.pitch",
+        "vocal.pitch_targets",
+        "vocal.formant_keeps_f0",
+        "vocal.scale_mask",
+        "audio.variable_time_polyphonic_pitch",
+        "audio.optional_codec_rubberband"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.055",
+      "kind": "effect_production",
+      "ability": "Ring modulation, AM, envelope follower/auto-wah, comb resonance",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "S / P0/P1",
+      "source_evidence_summary": "Pendel Auto Wah, Warps `modulator.cc`, LOOM ring/auto-wah, Ravel insert comb, Rings. Share modulation/filter/resonator nodes.",
+      "implementation_rationale": "",
+      "implementation": "ring; autowah; resonator",
+      "known_limitations": "",
+      "test_ids": [
+        "fx.ring",
+        "fx.autowah",
+        "fx.resonator"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.056",
+      "kind": "effect_production",
+      "ability": "Vocal/formant filter and vocoder",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "Nullwave formant voice, MANTRIS vowel, Warps modulator; turn formant filter into audio effect; multiband vocoder requires carrier/modulator signals and verified source.",
+      "implementation_rationale": "",
+      "implementation": "voice as source; vocoder (spectral envelope); filter",
+      "known_limitations": "synthetic voice and approximate spectral vocoder, configurable carrier/modulator",
+      "test_ids": [
+        "engine.voice",
+        "fx.vocoder",
+        "fx.filter_models"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.057",
+      "kind": "effect_production",
+      "ability": "Granular delay, freeze, spectral freeze/blur, reverse and smear",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S/R / P1",
+      "source_evidence_summary": "Clouds `granular_processor.cc`/Beads; Coqui `grain.c`; Tonitor `gran.c`; MANTRIS FX feature list + source. Check actual freeze and spectral mode dependencies.",
+      "implementation_rationale": "",
+      "implementation": "granular_delay; spectral; stutter",
+      "known_limitations": "buffered offline grains/reverse/blur/freeze; no live realtime device",
+      "test_ids": [
+        "fx.granular_delay",
+        "fx.spectral",
+        "fx.spectral.freeze",
+        "fx.stutter"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.058",
+      "kind": "effect_production",
+      "ability": "Tape wow/flutter, hiss, crackle, dust, vinyl degradation, lossy effect",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1"
+      ],
+      "original_status": "S / P1",
+      "source_evidence_summary": "Coqui `tapefx.c`, Pendel Noise/Wobble, LOOM tape/lofi, Nullwave texture/dust. Parameterize noise source, modulation and distortion.",
+      "implementation_rationale": "",
+      "implementation": "tape; wobble; noise; crush",
+      "known_limitations": "",
+      "test_ids": [
+        "fx.tape",
+        "fx.wobble",
+        "fx.noise",
+        "fx.crush"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.059",
+      "kind": "effect_production",
+      "ability": "Stutter, rhythmic gate, slicer, repeat, reverse buffer, glitch looper",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "S / P0/P1",
+      "source_evidence_summary": "Hortator `slicer.c`, JIANT `slicer.c`/`pfx.c`, Nullwave SLICER, Ravel loop; Fune slice detection. Replace hardcoded pad/step UI with programmable gate and buffer scopes.",
+      "implementation_rationale": "",
+      "implementation": "stutter; asset slicing",
+      "known_limitations": "rhythmic segments/reverse/repetition; no live recording UI",
+      "test_ids": [
+        "fx.stutter",
+        "asset.wav.2"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.060",
+      "kind": "effect_production",
+      "ability": "Amp/cabinet modeling, guitar drive, rotary, specialized coloration",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P1",
+        "P2"
+      ],
+      "original_status": "S/R / P1/P2",
+      "source_evidence_summary": "Fune Pendel Amp model (gain/EQ/cab), Fune Ensemble, LOOM; rotary and convolution cab IR distinct gaps. Optional; no fidelity claim.",
+      "implementation_rationale": "",
+      "implementation": "Pendel amp; rotary; drive/convolve",
+      "known_limitations": "cab character and rotary approximation; not component-level amplifier emulation",
+      "test_ids": [
+        "fx.amp",
+        "fx.rotary",
+        "fx.drive",
+        "fx.convolve"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.061",
+      "kind": "effect_production",
+      "ability": "PSX-era reverb/color",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "S / P2",
+      "source_evidence_summary": "LOOM `psxrev.h` MIT standalone header with source credit; not a separate host; avoid importing game audio.",
+      "implementation_rationale": "",
+      "implementation": "psx_color (LOOM MIT SPU reverb)",
+      "known_limitations": "actual SPU register/tap algorithm with FIR half-rate adapter, not PlayStation CPU emulation",
+      "test_ids": [
+        "fx.psx_color"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.062",
+      "kind": "effect_production",
+      "ability": "Reverb kick rumble, distortion chains, EDM pumping, drum bus",
+      "status": "working_representative",
+      "research_status": "source_inspected",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "S / P0",
+      "source_evidence_summary": "LOOM rumble effect, MANTRIS rumble, Nullwave duck, X0X pump. These are reusable routing recipes (filtered reverberation + sidechain), not new base algorithms.",
+      "implementation_rationale": "",
+      "implementation": "reverb+filter/dynamics/parallel routing",
+      "known_limitations": "routing recipe; kick rumble via filtered reverb/duck",
+      "test_ids": [
+        "fx.reverb",
+        "fx.dynamics",
+        "fx.filter",
+        "graph.parallel_sidechain_stereo"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.063",
+      "kind": "effect_production",
+      "ability": "Feedback, send/return, parallel chains, serial chains, mid-side",
+      "status": "working_representative",
+      "research_status": "partial_reference_or_gap",
+      "priority": [
+        "P0"
+      ],
+      "original_status": "Partial / P0",
+      "source_evidence_summary": "Native graph; Fune `kreisel_effect.h` per-instance ABI, Pendel memory-size field, Ravel chain; independent of original track/send counts. Graph cycles only with explicit latency/limits.",
+      "implementation_rationale": "",
+      "implementation": "graph network explicit delayed links, DAG mix/sidechain, balance M/S",
+      "known_limitations": "64 modules, 256 routed edges, delayed cycles supported, bounded headroom; instantaneous cycles prohibited; not arbitrary full plug-in feedback processing",
+      "test_ids": [
+        "graph.parallel_sidechain_stereo",
+        "fx.stereo_delay",
+        "fx.pan",
+        "graph.unified_vocal_harmony_fx",
+        "graph.causal_feedback_cycles",
+        "fx.balance"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.064",
+      "kind": "effect_production",
+      "ability": "Stereo spatial placement, binaural/3D, surround",
+      "status": "working_representative",
+      "research_status": "partial_reference_or_gap",
+      "priority": [
+        "P2"
+      ],
+      "original_status": "Partial/G / P2",
+      "source_evidence_summary": "Pan and width existing, advanced spatial/binaural no verified donor. Optional HRTF/IR resources; do not bloat stereo core.",
+      "implementation_rationale": "",
+      "implementation": "binaural ITD/ILD; convolution external stereo IR; pack ordered multichannel PCM",
+      "known_limitations": "Approximate spatial stereo, caller-defined 1..8 channel pack, external authorized HRTF; no bundled HRTF dataset, no automatic multichannel spatial trajectory renderer",
+      "test_ids": [
+        "fx.pan",
+        "fx.spatial",
+        "fx.binaural_and_surround_channel_pack"
+      ],
+      "test_pass": true
+    },
+    {
+      "id": "cap.065",
+      "kind": "effect_production",
+      "ability": "Mastering (loudness, true peak, spectral balance, stereo correlation)",
+      "status": "working_representative",
+      "research_status": "gap_or_reference",
+      "priority": [
+        "P0",
+        "P1"
+      ],
+      "original_status": "G / P0 analysis, P1 mastering",
+      "source_evidence_summary": "Earlier peak and simple saturation only; build deterministic metering, loudness normalization, optional oversampled true-peak and transparent limiter. No automated claims of professional mastering without listening.",
+      "implementation_rationale": "",
+      "implementation": "meter, mastering target, true_limit sinc4 peak estimate",
+      "known_limitations": "Gated loudness estimate, bounded loudness target, lookahead limiting and interpolated peak estimate; not certified BS.1770 or true peak across arbitrary dynamics",
+      "test_ids": [
+        "fx.master",
+        "analysis.meter",
+        "fx.limiter",
+        "fx.mastering_loudness_and_peak_control"
+      ],
+      "test_pass": true
+    }
+  ],
+  "extensions": {
+    "native_engine_count": 14,
+    "native_effect_count": 59,
+    "new_engine": "phoneme",
+    "new_effects": [
+      "balance",
+      "tilt",
+      "crossover",
+      "multicomp",
+      "filter24",
+      "dither",
+      "bbd",
+      "binaural",
+      "spaceverb",
+      "spectral_morph",
+      "lpc",
+      "true_limit"
+    ],
+    "control": [
+      "effect frame automation",
+      "track pitch lane",
+      "phoneme events",
+      "mix gain/pan/level curves",
+      "note-target and scale correction",
+      "parallel harmony"
+    ],
+    "sound_creation": [
+      "multicycle wavetable bank morph",
+      "local sample analysis and extraction",
+      "original waveform recipes"
+    ],
+    "knowledge": [
+      "scale/chord/beat functions",
+      "genre/role priors",
+      "measured timbre fingerprints",
+      "acoustic ranges/transposition/techniques",
+      "bounded fretboard voicing and strum planning",
+      "drummer limb and timing planning"
+    ],
+    "external_optional": [
+      "FFmpeg/libflite stock English speech"
+    ],
+    "creative_modes": 30,
+    "graph_operations": [
+      "audio",
+      "sampler",
+      "soundfont",
+      "warp",
+      "network",
+      "rubberband",
+      "mastering",
+      "mix",
+      "effect",
+      "performance",
+      "strings",
+      "amp_model",
+      "sympathetic"
+    ],
+    "acoustic_performance": {
+      "test_snapshot": "test-results.json",
+      "items": [
+        {
+          "id": "articulation",
+          "status": "implemented_bounded",
+          "test_ids": [
+            "acoustic.round_robin_articulation_lazy",
+            "acoustic.velocity_crossfade",
+            "acoustic.held_loop_tail",
+            "acoustic.multi_batch_bank"
+          ]
+        },
+        {
+          "id": "sfz",
+          "status": "bounded_subset",
+          "test_ids": [
+            "acoustic.sfz_subset_lazy"
+          ]
+        },
+        {
+          "id": "string",
+          "status": "representative",
+          "test_ids": [
+            "acoustic.physical_string_transition_harmonic",
+            "acoustic.fret_and_drum_constraints"
+          ]
+        },
+        {
+          "id": "amp",
+          "status": "representative",
+          "test_ids": [
+            "acoustic.amp_oversample_alias_reduction"
+          ]
+        },
+        {
+          "id": "piano",
+          "status": "representative",
+          "test_ids": [
+            "acoustic.sustain_sostenuto_soft_release",
+            "acoustic.half_pedal",
+            "acoustic.piano_resonance_pedal"
+          ]
+        },
+        {
+          "id": "drums",
+          "status": "sample_dependent",
+          "test_ids": [
+            "acoustic.drum_choke",
+            "acoustic.synchronized_mic_round_robin",
+            "acoustic.fret_and_drum_constraints"
+          ]
+        },
+        {
+          "id": "knowledge",
+          "status": "implemented_priors",
+          "test_ids": [
+            "acoustic.fret_and_drum_constraints"
+          ]
+        },
+        {
+          "id": "catalog",
+          "status": "metadata_and_explicit_acquisition",
+          "test_ids": [
+            "acoustic.catalog_offline_authorization"
+          ]
+        }
+      ]
+    },
+    "humanize": {
+      "id": "humanize",
+      "status": "optional tested event transform",
+      "test_ids": [
+        "feel.bypass",
+        "feel.deterministic_chords",
+        "feel.groups_and_lock",
+        "feel.strength_and_offset",
+        "feel.dense_boundaries",
+        "feel.native_expression",
+        "feel.strict_controls",
+        "feel.mixed_render_replay"
+      ],
+      "controls": "contract.json#/protocol/humanize"
+    },
+    "producer": {
+      "optional": true,
+      "commands": "python3 music.py ideas",
+      "evidence": "optional/producer/checks.json",
+      "paths": 8,
+      "moves": 33
+    },
+    "sound_sources": {
+      "status": "optional inspection plus local asset import",
+      "test_snapshot": "test-results.json",
+      "note": "Adds advisory velocity, articulation, round robin, pitch and convolution checks; explicit pinned asset routing and M-PYRE FSMP sample extraction; native DSP and existing score schema unchanged.",
+      "id": "sound_sources",
+      "test_ids": [
+        "sources.flags_single_layer_no_cab",
+        "sources.distinct_velocity_recording",
+        "sources.no_false_layers",
+        "sources.cab_route",
+        "sources.zone_warning",
+        "sources.ima_decode",
+        "sources.slot_export",
+        "sources.invalid_pack_and_fetch",
+        "sources.advice_render_nonblocking"
+      ]
+    },
+    "studio": {
+      "id": "studio_0.10",
+      "status": "representative_tested",
+      "count": 18,
+      "native_processors": 17,
+      "graph_processor": 1,
+      "legacy_effects": 59,
+      "test_ids": [
+        "studio.r128_known_stereo_tone",
+        "studio.meter_silence",
+        "studio.level_matched_AB",
+        "studio.compress_static_curve",
+        "studio.compress_sidechain",
+        "studio.expander_gate",
+        "studio.true_peak_ceiling",
+        "studio.eq_bell_response",
+        "studio.EQ_mid_side",
+        "studio.dynamic_EQ",
+        "studio.EQ_automation",
+        "studio.phase_coherent_multiband",
+        "studio.band_independent_compression",
+        "studio.oversampled_color",
+        "studio.alias_reduction",
+        "studio.all_exact_static_bypasses",
+        "studio.stereo_delay_time",
+        "studio.FDN_decay_and_stereo",
+        "studio.granular_pitch",
+        "studio.spectral_morph",
+        "studio.single_sideband_shift",
+        "studio.stereo_mono_bass",
+        "studio.creative_processors",
+        "studio.dynamic_IR",
+        "studio.audio_reactive_automation",
+        "studio.airwindows_donor_adaptations",
+        "studio.filterbank_vocoder",
+        "studio.resonance_bank",
+        "studio.named_ranges",
+        "studio.composition_styles_custom_meter_reroll",
+        "studio.MIDI_roundtrip",
+        "studio.MIDI_tempo_map",
+        "studio.local_monophonic_transcription",
+        "studio.Signalsmith_polyphonic_pitch_duration",
+        "studio.optional_backend_no_implicit_download",
+        "studio.NAM_adapter_file_protocol",
+        "studio.end_to_end_graph"
+      ],
+      "note": "New named-unit processors, source analysis and optional composition/MIDI/stretch tools. No certified listening or exact third-party plugin recreation."
+    },
+    "optional_backends_0.10": {
+      "NAM": "Explicit local bridge; missing backend and actual WAV/rate protocol tested with test-only identity renderer; real model inference conditional and untested.",
+      "Basic Pitch": "optional installed package, actual model untested",
+      "Signalsmith": "optional local C++ backend built and polyphonic pitch/time evidence passed"
+    }
+  }
+}

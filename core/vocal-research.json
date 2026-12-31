@@ -1,0 +1,1047 @@
+{
+  "schema": "ai-instrument.vocal-sampler-research/0.1",
+  "date": "2026-12-30",
+  "scope": "Source inspection, documentation, artifact metadata and one local speech-to-sampler probe. No code integration in this pass; no protected audio fetched; no model weights fetched; no perceptual or cloning quality tests. All code and data licenses verified before redistribution separately. Current platform has no PyTorch/ONNX Runtime installed; optional engines lazy, bounded and explicit.",
+  "candidate_count": 49,
+  "candidates": [
+    {
+      "id": "native.jiant",
+      "kind": "firmware",
+      "source_url": "https://github.com/juanjiant-bit/JIANT",
+      "capability": "46-phoneme melodic speech, English/Spanish/Japanese rules, consonant and vowel timing, melisma, vibrato, shimmer, breath, per-track choir articulation",
+      "license": "GPL-3.0-only",
+      "footprint": "sing.c 60,364 B + eng_formant.c 25,800 B + gen_lyrics.py 21,449 B (source, not binary)",
+      "decision": "P0 design reference; independent implementation in existing VOICE plus phoneme event stream or separate GPL worker",
+      "limitations": "Generated dictionary, host track and block helpers, 63-character device lyric limit; dictionary data terms; no natural voice cloning; same syllable shared per track. Do not port firmware UI, presets or lyric generators.",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.spellbox",
+      "kind": "firmware",
+      "source_url": "https://github.com/pjac1810/spellbox",
+      "capability": "10th-order LPC lattice, 8 kHz, 25/12.5ms frames, chirp/noise, retuned syllables, 42 phonemes, circuit-bent controls",
+      "license": "GPL-3.0-only; source wordfreq data CC-BY-SA-4.0",
+      "footprint": "speech.c 9,997 B; tts.c 7,886 B; speech.h tree 614,153 B (text including generated data, not compiled bytes)",
+      "decision": "P0 design reference for original LPC implementation and on-demand encoding",
+      "limitations": "No original toy ROM data; generator uses eSpeak, numpy, scipy, wordfreq; do not bundle static dictionary/word bank; generated audio/data rights separately",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.plaits",
+      "kind": "DSP",
+      "source_url": "https://github.com/pichenettes/eurorack/tree/master/plaits/dsp/speech",
+      "capability": "SAM-inspired synthesis, naive speech, LPC synthesis/controllers/phonemes",
+      "license": "MIT source headers; independently check data licenses",
+      "footprint": "lpc_speech_synth.cc 5,629 B; sam_speech_synth.cc 6,268 B; naive_speech_synth.cc 6,067 B",
+      "decision": "P0 permissive LPC/formant donor; separate C++ worker or slim port",
+      "limitations": "stmlib, oscillator, resources, controller dependencies; omit pre-encoded word tables; not full arbitrary lyrics singer",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.gator",
+      "kind": "firmware",
+      "source_url": "https://github.com/npi3pak/fm1-gator",
+      "capability": "Plaits integration, voice dispatch and shared scratch memory",
+      "license": "GPL-3.0-only wrapper, upstream Plaits MIT",
+      "footprint": "macro.cc uses a 16,384 B shared buffer, not total engine memory",
+      "decision": "reference only; take permissible Plaits upstream rather than entire GPL host",
+      "limitations": "hardware mono design and event queue; avoid copying host and UI",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.fune",
+      "kind": "firmware",
+      "source_url": "https://github.com/hugelton/Fune",
+      "capability": "5-vowel glottal/polyBLEP formant, vowel morph, vibrato; recorder pre-roll, metadata-only browser, WAV/SF2 parsers and slices",
+      "license": "MPL-2.0 selected files",
+      "footprint": "eng_kformant.c 9,903 B; k_rec.c 6,406 B, k_browse.c 7,716 B",
+      "decision": "P0 selective sampler reference; existing WAV/SF2/slicing retained",
+      "limitations": "duplicates much current voice engine; device recording irrelevant unless authorized external input; no microphone required",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.nullwave",
+      "kind": "firmware",
+      "source_url": "https://github.com/nullwave-cc/fm1",
+      "capability": "8-vowel formant source, width, shift, noise, TALK morph",
+      "license": "MPL-2.0",
+      "footprint": "eng_voice.c 4,998 B upstream",
+      "decision": "existing; extend API rather than duplicate",
+      "limitations": "no consonant scheduler or text mapping",
+      "evidence": "existing_0.4_source"
+    },
+    {
+      "id": "native.clipper",
+      "kind": "firmware",
+      "source_url": "https://github.com/isod89/clipper-fm1",
+      "capability": "granular ADPCM and slice techniques",
+      "license": "GPL-3.0-only selected files",
+      "footprint": "eng_grain.c 24,043 B; eng_slice.c 17,211 B",
+      "decision": "P1 compare algorithms, no copied GPL code into permissive core",
+      "limitations": "embedded XIP and decoder seeking not necessary for normal file-backed host",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.sloop",
+      "kind": "firmware",
+      "source_url": "https://github.com/isod89/sloop-fm1/blob/main/firmware/src/eng_grain.c",
+      "capability": "seekable ADPCM blocks and granular layered samples",
+      "license": "verify exact file license",
+      "footprint": "not measured",
+      "decision": "P2 reference only, duplicate with existing modes",
+      "limitations": "source file documentation inspected online; not source pin or runtime test",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.hortator",
+      "kind": "firmware",
+      "source_url": "https://github.com/deadactive/hortator",
+      "capability": "sample start/end, crossfade, envelopes, forward and ping-pong loop, ADPCM seek",
+      "license": "GPL-3.0-only selected files",
+      "footprint": "dm_sample.c 34,765 B; editor_sample.c 17,025 B",
+      "decision": "P0 playback features as design reference",
+      "limitations": "firmware code not necessary for PCM; avoid incorporating GPL implementation into mixed core without license decision",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.coqui",
+      "kind": "firmware",
+      "source_url": "https://github.com/saulofilho/coqui-fm1",
+      "capability": "8-grain bus with density, spread, freeze, per-grain pan, sampler",
+      "license": "verify exact file headers; GPL firmware",
+      "footprint": "grain.c 11,240 B; sampler.c 14,681 B; source describes 55 KB ring",
+      "decision": "P1 granular upgrade reference",
+      "limitations": "half-rate in firmware; no need for hardware-optimized compromises",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.loom",
+      "kind": "firmware",
+      "source_url": "https://github.com/charlesvestal/fm1-loom",
+      "capability": "recording preparation and sampler slice workflows",
+      "license": "file-level licensing; verify each exact file",
+      "footprint": "sample.c 27,798 B; prep_recordings.py 4,497 B",
+      "decision": "P1 reference",
+      "limitations": "avoid proprietary product emulation or included banks; code/data separate",
+      "evidence": "pinned_source"
+    },
+    {
+      "id": "native.klatt",
+      "kind": "DSP",
+      "source_url": "https://github.com/espeak-ng/klatt",
+      "capability": "parametric cascade-parallel formant speech; exact frame-level vocal controls",
+      "license": "verify original/modernized code terms before reuse",
+      "footprint": "not measured",
+      "decision": "P0 algorithm reference",
+      "limitations": "raw frame parameters not full text-to-phoneme; not identity cloning",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.voc",
+      "kind": "DSP",
+      "source_url": "https://paulbatchelor.github.io/res/soundpipe/docs/voc.html",
+      "capability": "physical vocal tract and glottal model based on Pink Trombone",
+      "license": "verify source/license chain",
+      "footprint": "small code, no weights; footprint not measured",
+      "decision": "P1 physical model for expressive vowel/consonant gesture",
+      "limitations": "requires articulation planning; not TTS out of box",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.espeak",
+      "kind": "TTS/G2P",
+      "source_url": "https://github.com/espeak-ng/espeak-ng",
+      "capability": "multilingual compact phoneme conversion, formant speech and external MBROLA option",
+      "license": "GPL-3.0-or-later; verify data and voice exceptions",
+      "footprint": "not installed in current environment",
+      "decision": "P0 optional CLI for pronunciation, local speech and IPA/phoneme timelines",
+      "limitations": "language coverage not same as singing; no identity cloning; do not link into core casually",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.flite",
+      "kind": "TTS",
+      "source_url": "https://github.com/festvox/flite",
+      "capability": "fast classic speech, existing FFmpeg lavfi integration",
+      "license": "CMU permissive runtime license; per-voice terms separately",
+      "footprint": "already installed as ffmpeg filter + shared libs; not additional install",
+      "decision": "P0 immediately usable speech provider",
+      "limitations": "not singing or cloning; select allowed voice and verify provenance; measured I/O not naturalness",
+      "evidence": "locally_executed"
+    },
+    {
+      "id": "native.world",
+      "kind": "DSP",
+      "source_url": "https://github.com/mmorise/World",
+      "capability": "estimate F0, spectral envelope, aperiodicity then resynthesize pitch, spectral shape, time",
+      "license": "modified BSD",
+      "footprint": "not built/measured",
+      "decision": "P0 evaluate standalone C++ helper for monophonic singing and voice modeling",
+      "limitations": "not text-to-speech, no speaker cloning by itself; preserve consonants and assess artifacts",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.signalsmith",
+      "kind": "DSP",
+      "source_url": "https://github.com/Signalsmith-Audio/signalsmith-stretch",
+      "capability": "duration-independent pitch shifting; formant compensation; stereo/polyphonic pitch/time processing",
+      "license": "MIT",
+      "footprint": "C++11 plus Signalsmith Linear; not compiled/measured",
+      "decision": "P0 candidate for replacing basic OLA stretch while retaining small base",
+      "limitations": "formant compensation needs rough F0, exact timing pre-roll/flush; benchmark before adoption",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "native.rubberband",
+      "kind": "DSP",
+      "source_url": "https://breakfastquay.com/rubberband/",
+      "capability": "pitch/tempo independent processing with optional formant preservation",
+      "license": "GPL or commercial license",
+      "footprint": "already in FFmpeg installation; incremental zero install here",
+      "decision": "P0 optional existing CLI instead of duplicate dependency",
+      "limitations": "do not claim transparent quality; GPL distribution review; tested request and output duration only",
+      "evidence": "locally_executed"
+    },
+    {
+      "id": "sing.openutau",
+      "kind": "singing",
+      "source_url": "https://github.com/openutau/OpenUtau",
+      "capability": "phoneme timing, UTAU oto.ini format, WORLDLINE resampler plus wavtool, pitch curves, voice colors",
+      "license": "verify each code and voicebank license",
+      "footprint": "whole GUI not wanted; per-bank data variable",
+      "decision": "P0 UTAU-style adapter design; optional native worldline after license/size audit",
+      "limitations": "requires compatible labeled voicebank, not few-second clone; avoid downloading bank without explicit rights",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sing.vocalb1",
+      "kind": "singing",
+      "source_url": "https://github.com/cc-shortwave/vocalb1-v1",
+      "capability": "recording decomposition, spectral-envelope/formant targets, UTAU import without pretraining",
+      "license": "verify code and bank license",
+      "footprint": "not measured",
+      "decision": "P2 alternative technical reference",
+      "limitations": "new project, quality and source dependencies unverified",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.kitten",
+      "kind": "neural TTS",
+      "source_url": "https://github.com/KittenML/KittenTTS",
+      "capability": "fixed voices; Pico/Nano multilingual models, separate large Ternary clone+expression option",
+      "license": "check exact model card and license",
+      "footprint": "Pico int4 4 MB/language; Nano int4 8.8 MB/language; Ternary 492 MB documented",
+      "decision": "P1 smallest speech candidate; not clone for tiny versions",
+      "limitations": "download numbers model only, runtimes separate; no Mandarin in Pico/Nano language list; no score control; no local run",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.tinyvoca",
+      "kind": "neural TTS",
+      "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
+      "capability": "two fixed English voices; source-filter neural model incl phonemizer",
+      "license": "Apache-2.0 code/weights, CC-BY-4.0 dataset",
+      "footprint": "4.5M params; 21.4 MB ONNX plus 5.4 MB phonemizer; audio.cpp GGUF 24 MB",
+      "decision": "P1 CPU-provider benchmark",
+      "limitations": "no cloning or melodic pitch control; runtime size separate",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.pocket",
+      "kind": "neural TTS/clone",
+      "source_url": "https://github.com/kyutai-labs/pocket-tts",
+      "capability": "reference-conditioned speech without prompt transcript via sherpa; text-to-speech small English model family",
+      "license": "model-specific terms; audio.cpp GGUF listing CC-BY-4.0",
+      "footprint": "base 100M params; new English 1.9M to 18.2M parameter generation models (do not equate to full installation); verified sherpa compressed int8 archive 98,337,865 B",
+      "decision": "P1 English cloning candidate; evaluate audio.cpp small before downloading",
+      "limitations": "separate reference encoder/conditioning/runtime size not measured; supported cloning in smallest variant to verify; no precise musical note control; no Mandarin in listed base languages",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.zipvoice",
+      "kind": "neural TTS/clone",
+      "source_url": "https://github.com/k2-fsa/ZipVoice",
+      "capability": "zero-shot Chinese/English from reference waveform and matching transcript, distilled CPU ONNX option",
+      "license": "Apache-2.0 repo; verify exact released weights/vocoder",
+      "footprint": "123M params; verified distill int8 sherpa archive 109,162,785 B plus separately distributed Vocos and runtime",
+      "decision": "P1 preferred Mandarin/English speech cloning probe",
+      "limitations": "not singing; requires matching transcript; size not total install; no run",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.piper",
+      "kind": "neural TTS",
+      "source_url": "https://github.com/OHF-Voice/piper1-gpl",
+      "capability": "CPU speech with downloadable voices; C++/ONNX ecosystem",
+      "license": "GPL runtime project; voice model licenses separately",
+      "footprint": "variable per voice",
+      "decision": "P2 fallback if quality/availability superior",
+      "limitations": "not zero-shot cloning or score singing",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.openvoice",
+      "kind": "voice conversion/TTS",
+      "source_url": "https://github.com/myshell-ai/OpenVoice",
+      "capability": "reference tone-color conversion plus base speech models",
+      "license": "MIT repo; verify weights and speaker model terms",
+      "footprint": "not measured; multiple models",
+      "decision": "P2 only if lightweight providers fail",
+      "limitations": "tone color is not accent/emotion cloning; source speech needed; no lyric alignment",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.f5",
+      "kind": "neural TTS/clone",
+      "source_url": "https://github.com/SWivid/F5-TTS",
+      "capability": "reference-conditioned flow-matching speech",
+      "license": "repo and pretrained checkpoint terms differ; inspect before use",
+      "footprint": "not measured; larger neural path",
+      "decision": "P3 defer for bloat",
+      "limitations": "speech not exact singing; no automatic dependency installation",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.audiocpp",
+      "kind": "native model runtime",
+      "source_url": "https://github.com/0xShug0/audio.cpp",
+      "capability": "ggml/GGUF CLI for diverse speech, singing, conversion, ASR and alignment; CPU/optional accelerators",
+      "license": "verify pinned runtime and each model license separately",
+      "footprint": "runtime release size not verified; model downloads independent",
+      "decision": "P1 compare single native CPU backend to sherpa and standalone providers",
+      "limitations": "does not remove model weights; avoid UI, bundled models and music generators in native instrument; no test yet",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "speech.sherpa",
+      "kind": "native model runtime",
+      "source_url": "https://k2-fsa.github.io/sherpa/onnx/tts/",
+      "capability": "native ONNX TTS/ASR incl PocketTTS and ZipVoice, reusable CLI/API",
+      "license": "verify runtime and each model license",
+      "footprint": "runtime not measured; exact compressed models separately reported",
+      "decision": "P1 alternative single runtime (not both by default)",
+      "limitations": "dependency and peak memory must be benchmarked; no test yet",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sing.soulx",
+      "kind": "neural singing/clone",
+      "source_url": "https://github.com/Soul-AILab/SoulX-Singer",
+      "capability": "score or F0 conditioned singing, reference voice; SVS and SVC, English/Mandarin/Cantonese per GGUF model card",
+      "license": "Apache-2.0 converted model card; check upstream weights and voice rights",
+      "footprint": "verified HF mixed Q8 SVS file 1,173,681,632 B; SVC 1,593,903,776 B",
+      "decision": "P3 optional high-fidelity external renderer only",
+      "limitations": "not tiny; needs aligned reference singing and target note/phoneme metadata in audio.cpp; no direct raw MIDI-only; authors report CPU slower than real time, not measured here",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sing.diffsinger",
+      "kind": "neural singing",
+      "source_url": "https://github.com/openvpi/DiffSinger",
+      "capability": "lyrics + note/variance/phoneme conditioned singing, singer-specific model",
+      "license": "Apache-2.0 project; models/vocoders separately",
+      "footprint": "variable; no weights measured",
+      "decision": "P2 optional singer-specific provider",
+      "limitations": "typically trained voicebank/model; not automatic tiny reference clone; no run",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sing.nnsvs",
+      "kind": "neural singing",
+      "source_url": "https://github.com/nnsvs/nnsvs",
+      "capability": "research neural singing with timing/acoustic/vocoder components",
+      "license": "MIT project; checkpoints/licenses separate",
+      "footprint": "unmeasured, model-dependent",
+      "decision": "P3 research alternative",
+      "limitations": "training-oriented workflow; no tiny default",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sing.rvc",
+      "kind": "neural singing conversion",
+      "source_url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "capability": "changes timbre of source vocals; useful on generated guide singing; pitch curves retained approximately",
+      "license": "verify code, base model, target voice model rights",
+      "footprint": "variable, weights and content/pitch encoder",
+      "decision": "P2 optional conversion after permission and quality validation",
+      "limitations": "requires target model/training data, source singing; not 5-second universal clone; no celebrity models or songs",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.source",
+      "kind": "sample searching",
+      "source_url": "https://github.com/ffont/source",
+      "capability": "Freesound semantic/descriptive search, duration/license filters, perceptual queries and similar-sound replacement, MIDI mapping",
+      "license": "verify project license before copying",
+      "footprint": "whole plugin not wanted",
+      "decision": "P0 design reference for agent sample tool",
+      "limitations": "online auth, sample rights, no GUI; metadata search only until rights allow",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.freesound",
+      "kind": "sample metadata",
+      "source_url": "https://freesound.org/docs/api/overview.html",
+      "capability": "query tags, duration, descriptor, similarity and pitch/bpm metadata",
+      "license": "each sound license; API noncommercial free, commercial permission required",
+      "footprint": "no local bank; API key/account",
+      "decision": "P1 metadata-only search; ingest authorized non-music sounds only",
+      "limitations": "avoid scraping, protected audio, and automatic assumption that CC tag permits voice cloning; provenance required",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.openverse",
+      "kind": "sample metadata",
+      "source_url": "https://openverse.org/about",
+      "capability": "discover openly licensed nonmusical audio with license metadata",
+      "license": "per asset; verify at original host",
+      "footprint": "no local bank",
+      "decision": "P1 alternative metadata provider",
+      "limitations": "do not fetch protected music; check license accuracy and other rights",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.licensed_local",
+      "kind": "sample resource",
+      "source_url": "https://common-voice.github.io/common-voice-docs/en/datasets/",
+      "capability": "authorized user local recordings, original synthetic samples; Common Voice as speech research reference",
+      "license": "user rights/consent; Common Voice language datasets CC0 plus terms incl no identification, no mirroring request",
+      "footprint": "no bundle; only selected authorized assets",
+      "decision": "P0 prefer original/authorized local assets; dataset reference only",
+      "limitations": "dataset not blanket consent to target speaker cloning; do not harvest or clone identities from public dataset",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.dr_libs",
+      "kind": "decode",
+      "source_url": "https://github.com/mackron/dr_libs",
+      "capability": "single-file WAV, FLAC, MP3 decoders",
+      "license": "MIT-0 or public domain per source file",
+      "footprint": "single C headers, not compiled here",
+      "decision": "P1 only if standalone decoders needed; existing ffmpeg and WAV parser suffice",
+      "limitations": "no need to duplicate WAV path; import input rights",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.tsf",
+      "kind": "sampling",
+      "source_url": "https://github.com/schellingb/TinySoundFont",
+      "capability": "single-header SF2 synth",
+      "license": "verify exact header license",
+      "footprint": "single header, not measured",
+      "decision": "P1 compare missing layering/envelopes against current Fune parser",
+      "limitations": "external bank still required; verify multi-zone features, effects and limits",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.sfizz",
+      "kind": "sampling",
+      "source_url": "https://github.com/sfztools/sfizz",
+      "capability": "SFZ sample instrument parser and playback",
+      "license": "verify exact license and dependencies",
+      "footprint": "C++ runtime, not measured",
+      "decision": "P2 optional SFZ if custom multisample schema inadequate",
+      "limitations": "avoid duplicate host and effects; SFZ text can contain file refs, validate",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.just_a_sample",
+      "kind": "sampler design",
+      "source_url": "https://bobona.github.io/just-a-sample/",
+      "capability": "crossfade loops, sample-accurate bounds, wave mode, automatic tuning, independent stretch",
+      "license": "verify donor license",
+      "footprint": "plugin framework not needed",
+      "decision": "P0 design ref for auto loops / tuning",
+      "limitations": "UI not needed; verify pitch estimation in agent tests",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.wavecleaver",
+      "kind": "wavetable",
+      "source_url": "https://github.com/cemkod/wavecleaver",
+      "capability": "find individual cycles with F0 and zero-crossing; build wavetables from samples",
+      "license": "verify source license",
+      "footprint": "Go GUI project; no dependency needed",
+      "decision": "P1 reference for sample-to-wavetable, no GUI",
+      "limitations": "existing wavetable mode single cycle; use only original/authorized source assets",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "sampler.mtya",
+      "kind": "autosampling",
+      "source_url": "https://github.com/mtyas/mtyaSampler",
+      "capability": "recording assistant, multisample layers and granular modes",
+      "license": "verify donor license",
+      "footprint": "whole plugin unnecessary",
+      "decision": "P1 design reference for automatic per-note/velocity capture",
+      "limitations": "sample our own DSP offline rather than MIDI/hardware I/O",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.aubio",
+      "kind": "DSP analysis",
+      "source_url": "https://github.com/aubio/aubio",
+      "capability": "onsets, pitch, beat, slicing",
+      "license": "GPL; verify exact version",
+      "footprint": "unmeasured C library",
+      "decision": "P1 reference; use existing onset code and lightweight YIN/autocorrelation first",
+      "limitations": "pitch estimates confidence limited; no neural dependency",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.essentia",
+      "kind": "audio analysis",
+      "source_url": "https://github.com/MTG/essentia",
+      "capability": "broad spectral/temporal/tonal audio descriptors and music retrieval",
+      "license": "AGPLv3 or commercial terms",
+      "footprint": "larger C++ suite; optional models",
+      "decision": "P2 reference for feature vocabulary",
+      "limitations": "avoid entire framework in core; implement needed classical descriptors",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.clap",
+      "kind": "semantic retrieval",
+      "source_url": "https://github.com/LAION-AI/CLAP",
+      "capability": "shared embeddings for text and audio; semantic local asset search",
+      "license": "check exact code and checkpoint/dataset terms",
+      "footprint": "neural embeddings weights not measured",
+      "decision": "P2 optional after descriptors prove inadequate",
+      "limitations": "not needed for basic search; no protected music retrieval; embeddings not a substitute for provenance",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.basic_pitch",
+      "kind": "audio-to-notes",
+      "source_url": "https://github.com/spotify/basic-pitch",
+      "capability": "lightweight polyphonic audio-to-note plus pitch bends",
+      "license": "verify code/model terms",
+      "footprint": "size unmeasured; runtime separate",
+      "decision": "P2 compare optional existing transcriber against YIN for mono",
+      "limitations": "not lyric transcription; authorized inputs only",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.whisper",
+      "kind": "speech recognition",
+      "source_url": "https://github.com/ggml-org/whisper.cpp",
+      "capability": "speech transcripts/timestamps to aid indexing and alignment",
+      "license": "MIT project; model terms check",
+      "footprint": "tiny model 75 MiB documented",
+      "decision": "P2 optional spoken sample metadata; forced phoneme alignment separate",
+      "limitations": "not accurate music lyric or phoneme timing by itself; not default dependency",
+      "evidence": "project_documentation"
+    },
+    {
+      "id": "analysis.silero",
+      "kind": "VAD",
+      "source_url": "https://github.com/snakers4/silero-vad",
+      "capability": "speech/silence segmentation",
+      "license": "MIT project; verify model terms",
+      "footprint": "about 2 MB JIT model documented, ONNX runtime extra",
+      "decision": "P2 optional for noisy inputs; energy threshold first",
+      "limitations": "speech VAD can miss breaths or singing; do not use blindly",
+      "evidence": "project_documentation"
+    }
+  ],
+  "source_evidence": {
+    "new_verified": [
+      {
+        "key": "jiant",
+        "repo": "juanjiant-bit/JIANT",
+        "commit": "34e76f319c108c6f73ff42f53fc51061a7d55c18",
+        "path": "firmware/src/sing.c",
+        "git_blob": "04507cf377f6617d6c758a3e96ed4e2054b57aac",
+        "bytes": 60364,
+        "url": "https://raw.githubusercontent.com/juanjiant-bit/JIANT/34e76f319c108c6f73ff42f53fc51061a7d55c18/firmware/src/sing.c",
+        "verified": true
+      },
+      {
+        "key": "spellbox",
+        "repo": "pjac1810/spellbox",
+        "commit": "d1b90ea5d22200d424fbf2ab154bf52923378abe",
+        "path": "tools/gen_speech.py",
+        "git_blob": "f343e85b88cb563badcdbbe2d5ba4ec662c26bca",
+        "bytes": 24364,
+        "url": "https://raw.githubusercontent.com/pjac1810/spellbox/d1b90ea5d22200d424fbf2ab154bf52923378abe/tools/gen_speech.py",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_rec.c",
+        "git_blob": "ebf4eaa560836b29ebc03d64060b09fc9b54f755",
+        "bytes": 6406,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_rec.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_browse.c",
+        "git_blob": "a053f130d505d38b86d759375c3d206198b9ad4c",
+        "bytes": 7716,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_browse.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_sample.c",
+        "git_blob": "be518693ff1cb7dcca9ebf8b195a1199ec099be4",
+        "bytes": 3155,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_sample.c",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/lpc_speech_synth.cc",
+        "git_blob": "83c73f1532cdf2c64173123383b1b9c5f7698caf",
+        "bytes": 5629,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/lpc_speech_synth.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/lpc_speech_synth.h",
+        "git_blob": "5f5bfc371945992eca28ec25dad72e09987901b5",
+        "bytes": 2988,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/lpc_speech_synth.h",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/lpc_speech_synth_controller.cc",
+        "git_blob": "be2ef462a138bd75fe705b8aef0d23a4a9611f96",
+        "bytes": 10204,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/lpc_speech_synth_controller.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/lpc_speech_synth_controller.h",
+        "git_blob": "caacba49a7947a680c61944971df951d478e3c65",
+        "bytes": 5294,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/lpc_speech_synth_controller.h",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/lpc_speech_synth_phonemes.cc",
+        "git_blob": "ef229a42225a5f0a9f3e86a28056eaf1422d3bb2",
+        "bytes": 2848,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/lpc_speech_synth_phonemes.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/naive_speech_synth.cc",
+        "git_blob": "6af864ea1e1e3337d50999ef368375447810987e",
+        "bytes": 6067,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/naive_speech_synth.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/sam_speech_synth.cc",
+        "git_blob": "78ae3642bf83833193dab04fc93cd0357fd7f720",
+        "bytes": 6268,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/sam_speech_synth.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/speech/sam_speech_synth.h",
+        "git_blob": "52c630e217ddffb7045280e0db0cfa371cf8a5d9",
+        "bytes": 2661,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/speech/sam_speech_synth.h",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "plaits/dsp/engine/speech_engine.cc",
+        "git_blob": "aa3efb912d65c59a75ab5403363237fc35c86d78",
+        "bytes": 4334,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/plaits/dsp/engine/speech_engine.cc",
+        "verified": true
+      },
+      {
+        "key": "mutable-upstream",
+        "repo": "pichenettes/eurorack",
+        "commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+        "path": "clouds/dsp/wsola_sample_player.h",
+        "git_blob": "f962a3c2aceedf9cb8389d1cef8cd5a596885ca2",
+        "bytes": 8460,
+        "url": "https://raw.githubusercontent.com/pichenettes/eurorack/f4cfa7697095a28d292bff758beb51deb49b5a86/clouds/dsp/wsola_sample_player.h",
+        "verified": true
+      },
+      {
+        "key": "hortator",
+        "repo": "deadactive/hortator",
+        "commit": "c8cca2ce9a6a1ba5a055ef3bd4aadc9ef5237bb4",
+        "path": "firmware/src/editor_sample.c",
+        "git_blob": "fe1f28d995e8e99f3090e45c4326ee39ef217ef9",
+        "bytes": 17025,
+        "url": "https://raw.githubusercontent.com/deadactive/hortator/c8cca2ce9a6a1ba5a055ef3bd4aadc9ef5237bb4/firmware/src/editor_sample.c",
+        "verified": true
+      },
+      {
+        "key": "clipper",
+        "repo": "isod89/clipper-fm1",
+        "commit": "7bc15a950a8b3fd51aec280514905448e4faaf1b",
+        "path": "firmware/src/eng_grain.c",
+        "git_blob": "6d55a7da053588a213c77ca879a97487be3a9859",
+        "bytes": 24043,
+        "url": "https://raw.githubusercontent.com/isod89/clipper-fm1/7bc15a950a8b3fd51aec280514905448e4faaf1b/firmware/src/eng_grain.c",
+        "verified": true
+      },
+      {
+        "key": "clipper",
+        "repo": "isod89/clipper-fm1",
+        "commit": "7bc15a950a8b3fd51aec280514905448e4faaf1b",
+        "path": "firmware/src/eng_slice.c",
+        "git_blob": "2b46aea0c12f4f943a802fa615d26d66e52a2904",
+        "bytes": 17211,
+        "url": "https://raw.githubusercontent.com/isod89/clipper-fm1/7bc15a950a8b3fd51aec280514905448e4faaf1b/firmware/src/eng_slice.c",
+        "verified": true
+      },
+      {
+        "key": "loom",
+        "repo": "charlesvestal/fm1-loom",
+        "commit": "8aa4c86fd5e7b64fe580920074e3fcc1b152bbea",
+        "path": "tools/prep_recordings.py",
+        "git_blob": "f7b24e6c0f5cf2eb4bb22f0099a2de6df2c9eb62",
+        "bytes": 4497,
+        "url": "https://raw.githubusercontent.com/charlesvestal/fm1-loom/8aa4c86fd5e7b64fe580920074e3fcc1b152bbea/tools/prep_recordings.py",
+        "verified": true
+      },
+      {
+        "key": "coqui",
+        "repo": "saulofilho/coqui-fm1",
+        "commit": "33b118ce6631536d1a3da5ec0d66b360e8c39b37",
+        "path": "firmware/src/sampler.c",
+        "git_blob": "72f6bce94123581db08b3479bc82108f2c665d6f",
+        "bytes": 14681,
+        "url": "https://raw.githubusercontent.com/saulofilho/coqui-fm1/33b118ce6631536d1a3da5ec0d66b360e8c39b37/firmware/src/sampler.c",
+        "verified": true
+      },
+      {
+        "key": "jiant",
+        "repo": "juanjiant-bit/JIANT",
+        "commit": "34e76f319c108c6f73ff42f53fc51061a7d55c18",
+        "path": "tools/gen_lyrics.py",
+        "git_blob": "5fad2bebddbf2b3a43e641c65bb5d039c786d8f6",
+        "bytes": 21449,
+        "url": "https://raw.githubusercontent.com/juanjiant-bit/JIANT/34e76f319c108c6f73ff42f53fc51061a7d55c18/tools/gen_lyrics.py",
+        "verified": true
+      },
+      {
+        "key": "spellbox",
+        "repo": "pjac1810/spellbox",
+        "commit": "d1b90ea5d22200d424fbf2ab154bf52923378abe",
+        "path": "src/tts.c",
+        "git_blob": "dfc0ce5ab323df0f4da0e09c777492c00bf262c6",
+        "bytes": 7886,
+        "url": "https://raw.githubusercontent.com/pjac1810/spellbox/d1b90ea5d22200d424fbf2ab154bf52923378abe/src/tts.c",
+        "verified": true
+      }
+    ],
+    "prior_reverified": [
+      {
+        "key": "jiant",
+        "repo": "juanjiant-bit/JIANT",
+        "commit": "34e76f319c108c6f73ff42f53fc51061a7d55c18",
+        "path": "firmware/src/eng_formant.c",
+        "git_blob": "0640822b0c9ef04bb09bfc10ac35658e2ed2e4e9",
+        "bytes": 25800,
+        "url": "https://raw.githubusercontent.com/juanjiant-bit/JIANT/34e76f319c108c6f73ff42f53fc51061a7d55c18/firmware/src/eng_formant.c",
+        "verified": true
+      },
+      {
+        "key": "spellbox",
+        "repo": "pjac1810/spellbox",
+        "commit": "d1b90ea5d22200d424fbf2ab154bf52923378abe",
+        "path": "src/speech.c",
+        "git_blob": "5cc7b16979831c5c0b509967b3b2da09f467deb5",
+        "bytes": 9997,
+        "url": "https://raw.githubusercontent.com/pjac1810/spellbox/d1b90ea5d22200d424fbf2ab154bf52923378abe/src/speech.c",
+        "verified": true
+      },
+      {
+        "key": "gator",
+        "repo": "npi3pak/fm1-gator",
+        "commit": "92f923e0b9fe6101d5cd422cffa5946ce20d785a",
+        "path": "firmware/apps/gator/macro.cc",
+        "git_blob": "264612843443f85d5a33b702cd0f2eac68e2f390",
+        "bytes": 12315,
+        "url": "https://raw.githubusercontent.com/npi3pak/fm1-gator/92f923e0b9fe6101d5cd422cffa5946ce20d785a/firmware/apps/gator/macro.cc",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/eng_kformant.c",
+        "git_blob": "41ea1732130012ebadad9a98f3b5a114f15da543",
+        "bytes": 9903,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/eng_kformant.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/eng_ksampler.c",
+        "git_blob": "3900445f52a0b43a8ea6a9ecf106b61768c2ef17",
+        "bytes": 9860,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/eng_ksampler.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_wav.c",
+        "git_blob": "0be2023823afa43c23612063a354548cba52f7da",
+        "bytes": 8002,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_wav.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_sf2.c",
+        "git_blob": "4bd1f77352c44390e4bf34e6819ade8c03211c2f",
+        "bytes": 10535,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_sf2.c",
+        "verified": true
+      },
+      {
+        "key": "fune",
+        "repo": "hugelton/Fune",
+        "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+        "path": "src/sample/k_slice.c",
+        "git_blob": "12bd0aa77bd00dc72e948837212fb5e5ab9e805e",
+        "bytes": 4766,
+        "url": "https://raw.githubusercontent.com/hugelton/Fune/b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8/src/sample/k_slice.c",
+        "verified": true
+      },
+      {
+        "key": "hortator",
+        "repo": "deadactive/hortator",
+        "commit": "c8cca2ce9a6a1ba5a055ef3bd4aadc9ef5237bb4",
+        "path": "firmware/src/dm_sample.c",
+        "git_blob": "8bebdeaa4e959582b108ad3eb214e5598ea8005c",
+        "bytes": 34765,
+        "url": "https://raw.githubusercontent.com/deadactive/hortator/c8cca2ce9a6a1ba5a055ef3bd4aadc9ef5237bb4/firmware/src/dm_sample.c",
+        "verified": true
+      },
+      {
+        "key": "coqui",
+        "repo": "saulofilho/coqui-fm1",
+        "commit": "33b118ce6631536d1a3da5ec0d66b360e8c39b37",
+        "path": "firmware/src/grain.c",
+        "git_blob": "60c3cf10f74a9de5428140d0f91c0e480dff68b8",
+        "bytes": 11240,
+        "url": "https://raw.githubusercontent.com/saulofilho/coqui-fm1/33b118ce6631536d1a3da5ec0d66b360e8c39b37/firmware/src/grain.c",
+        "verified": true
+      },
+      {
+        "key": "loom",
+        "repo": "charlesvestal/fm1-loom",
+        "commit": "8aa4c86fd5e7b64fe580920074e3fcc1b152bbea",
+        "path": "app/dsp/sample.c",
+        "git_blob": "21780dd3c50d90fce3b620cda6608dc62827d742",
+        "bytes": 27798,
+        "url": "https://raw.githubusercontent.com/charlesvestal/fm1-loom/8aa4c86fd5e7b64fe580920074e3fcc1b152bbea/app/dsp/sample.c",
+        "verified": true
+      },
+      {
+        "key": "nullwavefm1",
+        "repo": "nullwave-cc/fm1",
+        "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+        "path": "app/eng_voice.c",
+        "git_blob": "9b494fb5b4fca1e0455f069d0b4e2821dde3c1cf",
+        "bytes": 4998,
+        "url": "https://raw.githubusercontent.com/nullwave-cc/fm1/3506c32ced591acda0823dead48686cba4a58aa4/app/eng_voice.c",
+        "verified": true
+      }
+    ],
+    "note": "Git blob checks against pinned repository tree. Source not copied into instrument and no embedded/generated speech/sample banks collected. Only metadata for speech.h and model files."
+  },
+  "model_metadata": {
+    "source_urls": [
+      "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models",
+      "https://huggingface.co/api/models/audio-cpp/SoulX-Singer-GGUF?blobs=true",
+      "https://kyutai.org/blog/2026-10-20-pocket-tts-small/",
+      "https://github.com/KittenML/KittenTTS/blob/main/docs/kitten-tts-2-tiny.md"
+    ],
+    "raw_discovery": {
+      "soulx": [
+        [
+          "ROSVOT-GGUF/rosvot-f32.gguf",
+          456486848
+        ],
+        [
+          "SoulX-Singer-GGUF/soulx-singer-f16.gguf",
+          1536394464
+        ],
+        [
+          "SoulX-Singer-GGUF/soulx-singer-q8_0.gguf",
+          1173681632
+        ],
+        [
+          "SoulX-Singer-SVC-GGUF/soulx-singer-svc-f16.gguf",
+          1956616608
+        ],
+        [
+          "SoulX-Singer-SVC-GGUF/soulx-singer-svc-q8_0.gguf",
+          1593903776
+        ]
+      ],
+      "pocket-small": "HTTP Error 401: Unauthorized",
+      "pocket": "HTTP Error 401: Unauthorized",
+      "audio-cpp": [],
+      "sherpa": [
+        [
+          "sherpa-onnx-zipvoice-distill-zh-en-emilia.tar.bz2",
+          634815977
+        ],
+        [
+          "sherpa-onnx-zipvoice-zh-en-emilia.tar.bz2",
+          634731511
+        ],
+        [
+          "sherpa-onnx-zipvoice-distill-int8-zh-en-emilia.tar.bz2",
+          109162785
+        ],
+        [
+          "sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia.tar.bz2",
+          477800463
+        ],
+        [
+          "sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
+          98337865
+        ],
+        [
+          "sherpa-onnx-pocket-tts-2026-01-26.tar.bz2",
+          168148772
+        ]
+      ]
+    },
+    "interpretation": "Compressed archives or model file bytes, not installed size, peak RAM, runtime or model quality. Inaccessible metadata explicitly recorded. No model downloaded. SoulX model is optional GB-class despite native runtime. Base Pocket archive separate from tiny generator models."
+  },
+  "architecture": {
+    "core": "Preserve existing ABI/0.4 regression; extend with native phoneme/formant articulation event stream, LPC codec, reusable sample asset metadata, no UI, no weights, deterministic. Choose MIT Plaits source or original algorithm; GPL JIANT/Spellbox are references or explicitly separate GPL workers not silently copied. Keep stereo samples stereo in graph and retain mono compatibility where required.",
+    "providers": "One declarative provider interface (discover, estimate, render, provenance) for optional text->speech, score->singing, guide->converted voice, pitch/time, alignment; use host-installed flite/ffmpeg immediately; consider WORLD/Signalsmith; choose a single native neural runtime via measured comparison (audio.cpp vs sherpa-onnx); no default mandatory model/runtime.",
+    "assets": "Immutable content hash, original/generated/authorized provenance, model version, voice permission, source URL and license, original rate/channels, F0 confidence and loop points. Keep original, produce derivative; never crawl music or harvest speakers. Cache only permitted material, deterministic keys, disk quota and selective eviction.",
+    "score_vocal_event": {
+      "format": "proposed; no implementation",
+      "note_fields": [
+        "start_frame",
+        "duration_frames",
+        "midi_note",
+        "velocity",
+        "phonemes",
+        "syllable_id",
+        "articulation",
+        "pitch_curve",
+        "breath",
+        "vibrato",
+        "formant_shift",
+        "hold_or_release"
+      ],
+      "physics": "separate pitched nucleus, unvoiced consonants, duration interpolation; preserve language tone and consonant clarity; phoneme labels plus raw curve control; use exact frames rather than preset songs",
+      "backend_result": [
+        "wav_path",
+        "sha256",
+        "format",
+        "timing_alignment",
+        "model_id",
+        "model_digest",
+        "voice_permission",
+        "warnings",
+        "elapsed_ms",
+        "peak_rss_bytes"
+      ]
+    },
+    "sampler_pipeline": [
+      "Agent chooses desired sound role + pitch/mood/duration/texture constraints",
+      "Prefer existing original DSP; if none, resample agent-made patch or generate authorized synthetic vocal; search authorized local assets or public metadata for nonmusical sounds",
+      "Decode to PCM; keep source and rights; estimate pitch, onset, RMS, pitch confidence, spectral centroid, bandwidth, flatness, transient strength, noisiness, stereo width, duration, loudness and optional tags",
+      "Normalize only explicit gain, trim optional silence, detect loop candidates by periodicity plus crossfade, segment onsets/phonemes, preserve stereo",
+      "Map per-note/velocity zones, round robins and root key; time/pitch independence when requested; create reusable recipes or wavetable from stable cycles",
+      "Cache with hash and metadata, retrieve with SQLite FTS + simple feature distance; optional semantic embeddings on demand; no vector database requirement",
+      "Render graph, test onset alignment, root note, loops, polyphony, aliasing and levels; use results as feedback for instrument-specific recipe library"
+    ],
+    "sample_asset_manifest_fields": [
+      "id",
+      "sha256",
+      "source_kind",
+      "source_uri_or_generation_recipe",
+      "license_id",
+      "attribution",
+      "authorized_use",
+      "voice_consent_scope",
+      "rate_hz",
+      "channels",
+      "frames",
+      "pitch_hz",
+      "pitch_confidence",
+      "root_midi",
+      "onset_frames",
+      "loop_start",
+      "loop_end",
+      "loop_crossfade_frames",
+      "velocity_range",
+      "note_range",
+      "round_robin_group",
+      "rms",
+      "peak",
+      "spectral_centroid",
+      "spectral_flatness",
+      "tags",
+      "derivative_of",
+      "tool_versions"
+    ],
+    "music_intelligence": "Use existing instrument descriptors plus autonomous probe sweeps: timbre features mapped to patch and pitch/velocity; use reference genre constraints authored as general principles (BPM/groove/instrument roles/arrangement/harmonic vocabulary) rather than copying songs. Select ingredients by timbre/dynamics; version and evaluate recipes, no giant sound bank."
+  },
+  "budgets": {
+    "native_core": "target under 512 KiB total stripped executables after adding phoneme/LPC/analyzer; measured baseline 217.04 KiB; target not promise",
+    "default": "no model downloads or new mandatory dependencies; no sample library",
+    "optional_tiny_speech": "try <= 32 MB weights when fixed voice adequate; independently report runtime",
+    "optional_clone": "prefer <= 128 MB model archive, actual total including encoder/vocoder/runtime measured; explicit model allocation",
+    "optional_singing": "GB-class model only demand-loaded; no default",
+    "cache": "content-addressed bounded by explicit byte quota, preserve user assets and provenance; unlimited catalog metadata not required"
+  },
+  "evidence_limits": [
+    "Planned P0/P1/P2/P3 changes not implemented.",
+    "No weights or externally sourced samples downloaded; no voices cloned.",
+    "No source code redistribution in this report; reviewed exact source pins and metadata.",
+    "The test voice was generated from original text, no music or user voice.",
+    "No claims of perceptual listening or perfect formant preservation.",
+    "Full target voice-bank and model rights independent of code license."
+  ]
+}

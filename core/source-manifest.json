@@ -1,0 +1,965 @@
+{
+  "schema": "ai-instrument.source-manifest/0.10",
+  "notes": "Existing upstream donors preserved. New exact MIT files pinned to Git tree/commit and hashed; Airwindows small hand adaptation annotated. GPL/AGPL source references in research10.json are research only. Source-only archive.",
+  "entries": [
+    {
+      "local": "donors/nullwave/LICENSE",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "LICENSE",
+      "upstream_git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "local_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/nullwave/eng_drum.c",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/eng_drum.c",
+      "upstream_git_blob": "d7a258fa0cef860d179bec8895d7b3d7c96b7b55",
+      "local_sha256": "421400c3fd23500e4224990dfaf36d44977a213a6561aa346343c1c75017ba20",
+      "matches_upstream_git_blob": false,
+      "license": "MPL-2.0",
+      "modification": "native host polyphony/compatibility and arithmetic safety adaptation"
+    },
+    {
+      "local": "donors/nullwave/eng_fm6.c",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/eng_fm6.c",
+      "upstream_git_blob": "4d613dff6e586f490bffc7df5a8a715c37722592",
+      "local_sha256": "2d58c8019e96009bd1dc5123d4c2ffd4aff43c538f744a87c0147b8eebe92134",
+      "matches_upstream_git_blob": false,
+      "license": "MPL-2.0",
+      "modification": "native host polyphony/compatibility and arithmetic safety adaptation"
+    },
+    {
+      "local": "donors/nullwave/eng_phys.c",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/eng_phys.c",
+      "upstream_git_blob": "c3ac14277643e1272bf49cb2db98e5c2461339a2",
+      "local_sha256": "c29dce01d399d07eb60e9ce88b9a0ac03ab4887b236ee251a685a5ca5268f015",
+      "matches_upstream_git_blob": false,
+      "license": "MPL-2.0",
+      "modification": "native host polyphony/compatibility and arithmetic safety adaptation"
+    },
+    {
+      "local": "donors/nullwave/eng_super.c",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/eng_super.c",
+      "upstream_git_blob": "40929bc9c9f9897a126fee150aad3811df02d67a",
+      "local_sha256": "a25500b2e942872874b583ee6af2b15d02e580a57aaa1b7cff1581f70c94fbfd",
+      "matches_upstream_git_blob": false,
+      "license": "MPL-2.0",
+      "modification": "native host polyphony/compatibility and arithmetic safety adaptation"
+    },
+    {
+      "local": "donors/nullwave/eng_voice.c",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/eng_voice.c",
+      "upstream_git_blob": "9b494fb5b4fca1e0455f069d0b4e2821dde3c1cf",
+      "local_sha256": "dcb704a02eeecc14a2fad7d321f4a3d02725240719bc42c4fe1fe8025427856e",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/nullwave/fm6_sin.h",
+      "repo": "nullwave-cc/fm1",
+      "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
+      "upstream_path": "app/fm6_sin.h",
+      "upstream_git_blob": "41376b1f0a719c650e0af26457500ad681e5cae2",
+      "local_sha256": "f06d7db51e2f8a9817f7e8a7248d32c419a194bc444f9161ebcf7d4eaa9d16ad",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/LICENSE",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "LICENSE",
+      "upstream_git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "local_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_sf2.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_sf2.c",
+      "upstream_git_blob": "4bd1f77352c44390e4bf34e6819ade8c03211c2f",
+      "local_sha256": "4a29ea350dbc600c441fcadf9991a458bf4be72bc34aa55790b974d35be9911c",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_sf2.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_sf2.h",
+      "upstream_git_blob": "e53a62b4080af7aa83874697d232102e739295ad",
+      "local_sha256": "2dfdbbafc403a55d1e7d4790ebeb8d4bef62d2a75bdc325221d7d602f074fb28",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_slice.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_slice.c",
+      "upstream_git_blob": "12bd0aa77bd00dc72e948837212fb5e5ab9e805e",
+      "local_sha256": "bf59b50ea19ae5dd991796035d625979875f5fecb81dd4547ca7079381c410e4",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_slice.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_slice.h",
+      "upstream_git_blob": "4a21244c064d86e3459fa5b8e19ef0e557257376",
+      "local_sha256": "3109a6f739930b5d9106e60f0a7ee306813e03e54b3f992d5d472461f99ee545",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_wav.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_wav.c",
+      "upstream_git_blob": "0be2023823afa43c23612063a354548cba52f7da",
+      "local_sha256": "a8c496a72cca8ba5dba1470c01d2f9b888694c9414fbd023c9fc129c89d7f2bb",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/sample/k_wav.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "src/sample/k_wav.h",
+      "upstream_git_blob": "e4e13dcffcde89f808f3c0ae658ab2bf87ce5aba",
+      "local_sha256": "0e6593829717110b80913af1422a99f4c64fec85da38ad9d7bf24a7f66287997",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/LICENSE",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "LICENSE",
+      "upstream_git_blob": "14e2f777f6c395e7e04ab4aa306bbcc4b0c1120e",
+      "local_sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/gen_tables.py",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/gen_tables.py",
+      "upstream_git_blob": "ed2b60090bf0ec70087e00d6514b695b6ad26235",
+      "local_sha256": "9770253ec74ef181d96fde567fce3cf6742f88573acadde390ab27b8c4a083c5",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_core.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_core.c",
+      "upstream_git_blob": "b23224fb0098c854a6d844af35776854d8b1e083",
+      "local_sha256": "8443c23c84542a8887c915591561a93256b08b838cbf66742c9def0c81ea0036",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_dsp.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_dsp.h",
+      "upstream_git_blob": "c3f6b9a842c25ce296bd12fca1c2f5776887f5e2",
+      "local_sha256": "e258be13cacdcf14b4f35a140f6b3a30f765ff16f36cc9524220a9eda47d1279",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_effects.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_effects.c",
+      "upstream_git_blob": "b35b778e04144367dc173973ca604f07ef00f98a",
+      "local_sha256": "4829749f1481ae988f852cfb80612213db451d31c6c929c97da04ba23f1595da",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_effects.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_effects.h",
+      "upstream_git_blob": "745e0720fff4e5238126c5ed4526f3c905a6e4be",
+      "local_sha256": "16db70d2e92505b02c7141032fffe35d172ee72fda4f89078393aebfe11e5dbf",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_modules.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_modules.c",
+      "upstream_git_blob": "5abf1629a71f80a5c1ace37e05e701cf9e24ed5f",
+      "local_sha256": "ed56577514fc3af259747f61043bc254d4b23955e515f806da9ca7b430445e51",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_modules.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_modules.h",
+      "upstream_git_blob": "2468551d931999031e042a43fe52777a32b535b3",
+      "local_sha256": "6185ac7e71efe8baf6513418468fce0bfbc797269e468350afbc49a030e35520",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_osc.c",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_osc.c",
+      "upstream_git_blob": "c6acc77d55727143c02f959e0aad724d5ab0bf27",
+      "local_sha256": "9167e0f4a74ba35c69a5d9a4cb2aff4714b3f95689a37dca01acb6b4d332d03a",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/pendel/pd_osc.h",
+      "repo": "hugelton/Fune",
+      "commit": "b8e818712bb9e9eec5c968c49e3d98a6ca01e6e8",
+      "upstream_path": "third_party/pendel-dsp/pd_osc.h",
+      "upstream_git_blob": "576c5fef019ee45d0ecd550610e0b5a8427b4db8",
+      "local_sha256": "126d0748e8aa258c4b3a7330bb345167c31e2d64a445160275e8e4f8004e62cf",
+      "matches_upstream_git_blob": true,
+      "license": "MPL-2.0",
+      "modification": "none"
+    },
+    {
+      "local": "donors/psx/LICENSING.md",
+      "repo": "charlesvestal/fm1-loom",
+      "commit": "8aa4c86fd5e7b64fe580920074e3fcc1b152bbea",
+      "upstream_path": "LICENSING.md",
+      "upstream_git_blob": "2a00376d61d41ea308344c104d2575913411bd31",
+      "local_sha256": "f2b8a29334d0af752306caa3c25dfb302507d882de4f2043df491ef3d4234585",
+      "matches_upstream_git_blob": true,
+      "license": "upstream licensing document",
+      "modification": "none"
+    },
+    {
+      "local": "donors/psx/psxrev.h",
+      "repo": "charlesvestal/fm1-loom",
+      "commit": "8aa4c86fd5e7b64fe580920074e3fcc1b152bbea",
+      "upstream_path": "app/dsp/psxrev.h",
+      "upstream_git_blob": "5cde7b48a44e264ff6236189fb0b7e21dfde5662",
+      "local_sha256": "0026c2689e49146b4873eb762a6bcca180be1beb21ea0d27dfcce224eee39d25",
+      "matches_upstream_git_blob": true,
+      "license": "MIT",
+      "modification": "none"
+    },
+    {
+      "local": "upstream/.github/workflows/test.yml",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": ".github/workflows/test.yml",
+      "local_sha256": "8ebd2503e3e9420daac9f913a132a75f4032dc92bd0cc0d320a052fc4123ff59",
+      "local_git_blob": "6dbf8c68a4d65c5520e71375b93e3c688a4dfefa",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/.gitignore",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": ".gitignore",
+      "local_sha256": "5428809a7af879ad0b6085b60c7b93293419bb3f0b3b4a050a119cb2a63a175b",
+      "local_git_blob": "048042bb0b28e625f6a50df3a498f467e29d35ee",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/LICENSE",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "LICENSE",
+      "local_sha256": "8d7a6483ea3289b07b1d9d5a4b760c8e6c69d22ca4248cad6fec14afa0ee5f4b",
+      "local_git_blob": "97fdd446292ca836be6b882863f542fd1bfd57b7",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/README.md",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "README.md",
+      "local_sha256": "d3e255d4b0004e967f9b5ac45faf1fd92733cca87733652dcc87c070670d75df",
+      "local_git_blob": "091f9515842eb44ca1d1e578e6f94a51f32009e9",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/dsp.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/dsp.c",
+      "local_sha256": "0c629caf50d1cd60ad23623e7c7593fb3d25d51bf911f9c0da0eb38979565370",
+      "local_git_blob": "bab47c5e752c36686e0408c9657c509145bcb1ff",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_analog.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_analog.c",
+      "local_sha256": "b71e8edd0ae6e065c8f512e20503e9caba3eb2bfc68ef05eba28f516c7dcaae2",
+      "local_git_blob": "f28219aa3dc7603380281e766a4c4d36f85b8438",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_lofi.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_lofi.c",
+      "local_sha256": "666749ee025b19f7b7c1d66e23a48bd4f7e3ad597deb0a61c8fad0cb0c4fcf98",
+      "local_git_blob": "fa20b177e91ecac01f500bc0f8328943b3d08415",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_noise.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_noise.c",
+      "local_sha256": "72c8f54765b1fff9f379cfd4322a464db83cc1e98b2c797bb27cbc31d68434f7",
+      "local_git_blob": "a2a225fa1107c997c276c95c414653f67479141e",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_phase.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_phase.c",
+      "local_sha256": "9efe51e1f31d2c0ce1cacfaa9574f7df657f333dcf5cffe8b331a8887438582a",
+      "local_git_blob": "386a3fc3f41ae14cc22434df55aa7c6d13185b23",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_trio.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_trio.c",
+      "local_sha256": "84ab7073d22f86bc05d80932986e23f13049d04891e1f3d47671e375884ce52c",
+      "local_git_blob": "691ddfc3b1632464332b6029bb34d2c37c509eee",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/eng_wheel.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/eng_wheel.c",
+      "local_sha256": "dd2b0cf2dcfba698f2dffa776b124bb9377140f65860b15726113a9f46d583d9",
+      "local_git_blob": "52faf9a7c06836eab7ccbb78c3889b9056e90347",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/src/felucca_engine.h",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "src/felucca_engine.h",
+      "local_sha256": "176d3a044ade0d61858cbfdd4feda7eee249e40f29cd2893788465747831f752",
+      "local_git_blob": "8e4dd5d5e1ec22f4a1a897ad15e783c42349037a",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tests/analog_signed_test.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tests/analog_signed_test.c",
+      "local_sha256": "fc54f6fec4a0b40fb54b2642e299664ce20bafee6315b352622c1467faaedc72",
+      "local_git_blob": "38c96abefd4dcaa9dfba55a6168ea650f81da315",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tests/fe_host.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tests/fe_host.c",
+      "local_sha256": "9c882cc37de69fd07881d5addba1450d7608359ce43da8a0025960739bda60d8",
+      "local_git_blob": "13ca501edc8e6650e52ebc0bada459b3114caa11",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tests/fs_check.c",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tests/fs_check.c",
+      "local_sha256": "cd58c7cd5273b8f8d4f7f351324dbc9ff502b0940a7ac1a81e84ede1484fcee9",
+      "local_git_blob": "c90b1a709cdbc42955232992bc011b6bbe949d6a",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tests/golden.txt",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tests/golden.txt",
+      "local_sha256": "22d606095131f642bfcddc6944b63ce32157c2eeb0defeab8efe821fe08165ac",
+      "local_git_blob": "20bfe2e5dcff1f09750bae2d4ef0e1e6f20718f1",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tests/run.sh",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tests/run.sh",
+      "local_sha256": "180f183caa84a0f8303c3b43e1bb8a18f636211b3a9311f1735262fa18f912b7",
+      "local_git_blob": "1cd68c545dc3d208d93a43f4868d7167ab278e69",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "upstream/tools/gen_engine_tables.py",
+      "repo": "hugelton/Felucca-Engines",
+      "commit": "9a304aac5b2c29b14f38b8c7777f2dea5531bb92",
+      "upstream_path": "tools/gen_engine_tables.py",
+      "local_sha256": "95e28abad7a923bf7dfc2c7627a0dbeeb3a47bf0dfd3e90c3a20beae9a4fec6e",
+      "local_git_blob": "889dd2f141db5ea418a37bf0a10d4d631185fe13",
+      "matches_pinned_archive": true,
+      "license": "MIT"
+    },
+    {
+      "local": "donors/ebur128/ebur128.c",
+      "repo": "jiixyj/libebur128",
+      "revision": "1f3fc73c9526c462405613e4fedca5d0f9fad9fc",
+      "upstream_path": "ebur128/ebur128.c",
+      "local_sha256": "8e74fe9504e97a5682025b48d32e077e1e597ebb0103cebe6da600f4f5420ad0",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "c72b30dbed9828da1ad0d5704045315e4fca2ea5",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/ebur128/ebur128.h",
+      "repo": "jiixyj/libebur128",
+      "revision": "1f3fc73c9526c462405613e4fedca5d0f9fad9fc",
+      "upstream_path": "ebur128/ebur128.h",
+      "local_sha256": "a988fa03828bcdd6258e6c52300d709a58727272a9ce6cd3fbf351f090517111",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "707bec00c44b47b8bd5ad5077691c08792bba4f5",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/ebur128/COPYING",
+      "repo": "jiixyj/libebur128",
+      "revision": "1f3fc73c9526c462405613e4fedca5d0f9fad9fc",
+      "upstream_path": "COPYING",
+      "local_sha256": "d6b4754bb67bdd08b97d5d11b2d7434997a371585a78fe77007149df3af8d09c",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "e3cebca683fcb5961b11b50150d6ed44e0dd4660",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/ebur128/ebur128/once.h",
+      "repo": "jiixyj/libebur128",
+      "revision": "1f3fc73c9526c462405613e4fedca5d0f9fad9fc",
+      "upstream_path": "ebur128/ebur128/once.h",
+      "local_sha256": "9e24cf482d658d5c2f7538d729e7cc2ed4264131e46e8da9def93632e959ea61",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "734e9b16ec65709fec44a22ea906d940008c6263",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/ebur128/ebur128/once.simple.c",
+      "repo": "jiixyj/libebur128",
+      "revision": "1f3fc73c9526c462405613e4fedca5d0f9fad9fc",
+      "upstream_path": "ebur128/ebur128/once.simple.c",
+      "local_sha256": "6e75f28cbd95ba54c7247733494c1f52b3a0b111ce972b4176e77000921fd077",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "f7538741e2cb73aedbc618a75e34ea3243d20283",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-stretch/signalsmith-stretch.h",
+      "repo": "Signalsmith-Audio/signalsmith-stretch",
+      "revision": "88061fd4eda56a2353c5d65c74aa3f4ccf76f9da",
+      "upstream_path": "signalsmith-stretch.h",
+      "local_sha256": "1188667959ac19dd40c0a6abbce694e44705615ec4f0e8db8af0f1cfb4c5dea7",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "cd13f2e98b8967577c6da9bc848d4e42c5eeab2a",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-stretch/LICENSE.txt",
+      "repo": "Signalsmith-Audio/signalsmith-stretch",
+      "revision": "88061fd4eda56a2353c5d65c74aa3f4ccf76f9da",
+      "upstream_path": "LICENSE.txt",
+      "local_sha256": "ee2ef82481ffb445ecdd4b3a4c1f82c0cddb2da8fe39d8e8dc384fffb3e7f06f",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "889031e63236bb72aa28ff2ec2362db1691723d1",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-linear/stft.h",
+      "repo": "Signalsmith-Audio/linear",
+      "revision": "7bb1c8f36794d6980080ce817c91f8da8fe56a66",
+      "upstream_path": "stft.h",
+      "local_sha256": "20f3695bb8d162cf4b3f1aacdca477f0c8a301ffebd6fec53b437e9ce623462b",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "eaa1aa4d14137fb9b2329c9186c0a24b069ec888",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-linear/fft.h",
+      "repo": "Signalsmith-Audio/linear",
+      "revision": "7bb1c8f36794d6980080ce817c91f8da8fe56a66",
+      "upstream_path": "fft.h",
+      "local_sha256": "fb55f69ac14cdbac66b9c76053069ff63bc36d18af20d8c028b9acc0aad6516a",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "49986af016d6eea6bae7e09e7c53858beac400be",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-linear/include/signalsmith-linear/stft.h",
+      "repo": "Signalsmith-Audio/linear",
+      "revision": "7bb1c8f36794d6980080ce817c91f8da8fe56a66",
+      "upstream_path": "include/signalsmith-linear/stft.h",
+      "local_sha256": "a323656e5ed80b271262106ea782d6150ef2f1c8b2f3c5896552b90b2ad6c17e",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "9665aee3ab1144ffe90b2c311a4c1604cb5e16a2",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-linear/include/signalsmith-linear/fft.h",
+      "repo": "Signalsmith-Audio/linear",
+      "revision": "7bb1c8f36794d6980080ce817c91f8da8fe56a66",
+      "upstream_path": "include/signalsmith-linear/fft.h",
+      "local_sha256": "98e7e64093b6fc8ccbba31f710370d5548243bad35beb489e8282de4dc25d76d",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "661709d42b37246d478792d595334e6c22bd0da9",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/signalsmith-linear/LICENSE.txt",
+      "repo": "Signalsmith-Audio/linear",
+      "revision": "7bb1c8f36794d6980080ce817c91f8da8fe56a66",
+      "upstream_path": "LICENSE.txt",
+      "local_sha256": "072b5e9eb5b22880bdf6256324654cf3ce53dba828edb911921121e1be09d9c3",
+      "license": "MIT",
+      "modification": "none",
+      "upstream_git_blob": "c2569820cd018245f891b974048dc4ab128f43b1",
+      "matches_upstream_git_blob": true
+    },
+    {
+      "local": "donors/airwindows/LICENSE",
+      "repo": "airwindows/airwindows",
+      "revision": "2b01569fde968f0ff7cd6c8caa0cbb5bea7eff89",
+      "upstream_path": "LICENSE",
+      "local_sha256": "b4f5719b00ba3fecf8c0ce651e843651bd80f08a10cf4cf1f00e673a5bcaf23b",
+      "license": "MIT",
+      "modification": "none"
+    },
+    {
+      "local": "donors/airwindows/native_colors.h",
+      "repo": "airwindows/airwindows",
+      "revision": "2b01569fde968f0ff7cd6c8caa0cbb5bea7eff89",
+      "upstream_path": "plugins/LinuxVST/src/{PurestDrive,ClipOnly2}/*Proc.cpp",
+      "local_sha256": "1749f8dac322184ccd50d9d5c23a8d0d42fc8c6fcaeab1d6c25f1b26fa24b275",
+      "license": "MIT",
+      "modification": "Adapted one-channel double precision processing, omit VST/denormal/dither, align ClipOnly2 at 44100 Hz.",
+      "reference_files": [
+        {
+          "path": "plugins/LinuxVST/src/PurestDrive/PurestDriveProc.cpp",
+          "sha256": "9a3c397e64bd64ee36e109c7feb7d044b4e6c44087420bfb582e240fcec47920",
+          "git_blob": "e49485280ffe86b226491308a56ebeb0b8736f95"
+        },
+        {
+          "path": "plugins/LinuxVST/src/ClipOnly2/ClipOnly2Proc.cpp",
+          "sha256": "8bfe5b21c1e79643965dcaede54e213eb43795da67371cf9720dad6dc172c3e0",
+          "git_blob": "f5d765a0dd25a4875ca2b70201d2d39374df1329"
+        }
+      ]
+    }
+  ],
+  "original_host_files": [
+    {
+      "local": "AGENTS.md",
+      "sha256": "983b3b0f4a7e41a30be7633b8001abab07bf08323debe1615d2fcf42b098989d",
+      "kind": "JAMLIN 0.1.0 host revision"
+    },
+    {
+      "local": "README.md",
+      "sha256": "4ab96a4de9fe044de17f7872885b2d1e028b37029a469830cff5b137d4dc4d24",
+      "kind": "JAMLIN 0.1.1 host"
+    },
+    {
+      "local": "acoustic.c",
+      "sha256": "37508f183a382f479c3b7b66f19f177af96146b0b9e6ba2476c3cf7121e925ce",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "acoustic_music.py",
+      "sha256": "2d852ec5ad9694c952d3bce1a5a93cfd407f3e881be7a28ede1259ba2de03aa8",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "asset.c",
+      "sha256": "f35a031528db3754b8776315be8871fbf54c61922df84f20a9b93f7c07890eb4",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "audio.py",
+      "sha256": "96d99faaa4f421acdeda71554ccf3c229666fa78929dec6b2a6746b18f95521d",
+      "kind": "JAMLIN 0.1.1 host"
+    },
+    {
+      "local": "audio_ops.c",
+      "sha256": "afa06010e4c7b37a24ac5bcee72fe51bf87eb978ef62a4eff5d05d5369c0d238",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "build-stretch.sh",
+      "sha256": "229ed8278e36d09c2c0dce2aaf326d8a7e754c7c9eba44a8e1c66097cf044739",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "build.sh",
+      "sha256": "57ca4d8bbfc867f1b61250efb34514c2f2cf454a030156e6f0fe8350619238b4",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "catalog-notices/jester-irs.txt",
+      "sha256": "3300a3e262e654fc4ef6a266d4440ca6b4680bc1ddf1ae3286d313e6e2a27bbe",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "catalog-notices/mpyre-sounds.txt",
+      "sha256": "3be56daf15ddf279added2141dee5a41fd88453c898473291ccd0ab05d0c4332",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "compose.py",
+      "sha256": "4aa598744c24c46b299f10c09e217afc57d5e78c9ac83fb533cb0140f820960f",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "contract.json",
+      "sha256": "61939ec79cbac193e0ff347f5924e3470440b324d927c942221e24e7bac72b00",
+      "kind": "JAMLIN public source"
+    },
+    {
+      "local": "control.py",
+      "sha256": "2ab7ae537995d6e9f20cec91732fad53d5b5570c16d7d4be18f04b239e316328",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "coverage.py",
+      "sha256": "45cb797736b77ef04578a182a9b599fe991765b0a0fe47332ece8ba1b54ce57c",
+      "kind": "JAMLIN public source"
+    },
+    {
+      "local": "creative.c",
+      "sha256": "4bb2850c2ef7aa54ea16b32151e36053d2bbc9e0a9240b6ddcf6f139c35a8f24",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "demo06.py",
+      "sha256": "eca250076cbb89de2cbf4a95c91d3110fb3f8c7e5f9861b817bdcb1b8d2d278d",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "demo09-map.json",
+      "sha256": "190c886d2a4546e86a450d05c20736e6dc3331ab00bdc71ae07f7bc57c954d16",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "demo09.py",
+      "sha256": "c4ede10cb3d251d9e9593fb10cd4c645a90e8d1b4e31c12f1f24a4173e0eca5e",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "demo_score.py",
+      "sha256": "aaa88e6dcc3e38f73c162844763e89549932e11b990a029c6c1897fa52caeb46",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "external-sounds.json",
+      "sha256": "8f6f4a71885897cb2a77d46d351bb608735b470a99d06a0b92170648ca25b6e0",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "external_sounds.py",
+      "sha256": "2e00ec8bfac2de2194a52f271033dd179aa6113490170c621024d18398e9f7ec",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "fx.c",
+      "sha256": "ceeca0a147a153dac377fd170b7f9ebb2a3df77c40e5a19d1350698fbc10954d",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "fx6.c",
+      "sha256": "373e121317d07f0033639aeabc19b74c8c09bbe4ad3d09bf8a8b54a506a3b0a7",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "fx_control.c",
+      "sha256": "55d1db48eab08b0be9d77c1f3d27b90834f373a3a14fbefba9ebd869fe26ee54",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "generators.py",
+      "sha256": "f0d5f4b168b7dc9dde8229e665ccab804d7abcac631f02d6c8137a4629801844",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "graph.py",
+      "sha256": "b32b75a15b7aac9e41c023cf9b35e7efda3c3ade82e7d9860220cb2253847874",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "humanize.py",
+      "sha256": "3b959bf8158d5bfbce82f533f5d75de037c893bdacf21e343cc487c008049dbb",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "instrument.py",
+      "sha256": "614ffeba188159f749cf57b50270a1380f6d6c486969f498748141362f68a111",
+      "kind": "JAMLIN 0.1.1 host"
+    },
+    {
+      "local": "meter.py",
+      "sha256": "b25cbe056d206fbc05e7af68a6793a74762b9d0d34163ffbb7f3a1b26605c56e",
+      "kind": "JAMLIN 0.1.0 host revision"
+    },
+    {
+      "local": "midi_io.py",
+      "sha256": "09f89264f64187eeae6d5989255ed6625fed3d1276a91a091da540c6d5cc9bd9",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "mpyre_pack.py",
+      "sha256": "bc0b68b60c7a42dc2de4cb06823a72da33250a0e9d792a305da6555dc6caaa6c",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "music-knowledge.json",
+      "sha256": "d90dbc8503db1992f0f9b43dce3487c32a8e995e7cc171c1085285295f7cd28a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "music.py",
+      "sha256": "203297b69947afbc7078ba706126f9ea80c1f3ea852f5ba08e030ef354c3d77e",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "nam_bridge.py",
+      "sha256": "1d8dd7ae7e02c0c3eaa5d7a57b0ef68eebb30c856da789238e8e283a66252b57",
+      "kind": "JAMLIN 0.1.1 host"
+    },
+    {
+      "local": "native.c",
+      "sha256": "18e53871939a9487ce0bcbb28263390872c5d241145500527eebb8e99874e153",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "optional/producer/moves.json",
+      "sha256": "3a1681cb91540d2676a7ecb92a38e22f37950a0e9755908fdfbbb65778f58093",
+      "kind": "JAMLIN 0.1.1 host"
+    },
+    {
+      "local": "optional/producer/producer.py",
+      "sha256": "2a5c6f8da1a4c39125ab92271e5cd2ac3a04b5334862f3326c0b8a79a8c0f05a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "optional/producer/test_producer.py",
+      "sha256": "325b303308b5cda80c4520fb6219de3942bfc3c729ad6f6d0a33e2a4801d4c75",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "performance.py",
+      "sha256": "ff48f4764689405019c77b4f96693ff898dfb7fc432018fc16c623dfd3488ec2",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "phoneme.c",
+      "sha256": "d5408361d0fb4e5448996fdebb30f5726150f363aebd25ca5479dc767320f47f",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "pitchfx.c",
+      "sha256": "6275fd495a5e78f968ae4b83e4453344a998e1c6d3ae4262b9834b9630a78575",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "research10.json",
+      "sha256": "f4a639036ec810497f853623683466153bb373dd2fd22bcacf869d2fbc5e20fc",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "sample-source-catalog.json",
+      "sha256": "f427358aeeab6baf6175b567e975ac5e52755465c3b878994f43dca395355177",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "sample_sources.py",
+      "sha256": "7c18078324bb42dfc37c1309713e264bbd5c85a89f5d88af7771c0ce31d1d0c0",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "sample_tools.py",
+      "sha256": "41b6eac7db528b0456f0eaa0177809a8cd396926eca1338d14aa525a466aeea4",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "score.schema.json",
+      "sha256": "d26bd684667a7f9a810bed98f4454dfc78c3e273c9c76b320a97ba88e5844828",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "sfz.py",
+      "sha256": "393a2bd40a559263560e37eefdec090b44da716e01a85b6aead7b3ab9ae7b99a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "soundcheck.py",
+      "sha256": "49fe4de387f9e554fe0e8208859bfa4876dcc091488ad88645b1972f27625ddd",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "stretch10.cpp",
+      "sha256": "b965810c0cd1a1abd0edcfd0cee35160fce7441556ba41fefd64051ee0b34943",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "studio-probe.json",
+      "sha256": "60ca9d430f3b12368f0ef220ccde712cc0cf5c60b53b6c696a9d78110b5c0d5c",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "studio.c",
+      "sha256": "7b4de136e2dab933dc45b8f4ecd16f4a400d98cee0237862ca03d2a43e6edd9a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "studio.py",
+      "sha256": "4704cddf577bd3abf7746ec2b2e06823f30303a0e02803eae2ff43949dfd20e1",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test04.py",
+      "sha256": "829dffa0f28fb537f5cab278f5c7a4f5f33e97997b0f63de0316022791a6cd5d",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test05.py",
+      "sha256": "4059bc1d809d06ee96685ac2d4f07076a53101e3b06104bb54e013717154dbcd",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test06.py",
+      "sha256": "f60686a237bf8819bfc32fc333608e08dedfa47260241db2578069ce984fac4a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test07.py",
+      "sha256": "24f8376f06628f38c4916f2d64be24755f40e5371de58a8cd8bfbeb7df42b697",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test08.py",
+      "sha256": "5cdfa1710eca37af20f45850d0e5403dee5939d6cdaa1ed44c2376a4c99daec5",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test09.py",
+      "sha256": "9bb1f684ba2b94698af5bde04f356616333b7233545f0e9734c7d464ef7097a1",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "test10.py",
+      "sha256": "24dc037512b147d34762d03f2d32d168ccb8e1be406253e8d76834d3a7245e6f",
+      "kind": "JAMLIN public source"
+    },
+    {
+      "local": "timbre_catalog.py",
+      "sha256": "ad15642afb07a3af1ef57562cd6b0119066f308af9879dccae79b178e42e7ddc",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "transcribe.py",
+      "sha256": "d9feed6a46d954b9e5f057c349eada61431ead299adc232422ed71a5f1e77d7a",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "voice.py",
+      "sha256": "9aa9ac37ab49820559910da4a220442b6b656ebfa183a0bc86cf65f00857575e",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "wavegen.py",
+      "sha256": "cdd14f1e582e7ab3f030ac14c4ba6e955f3b5a0b6a3bbd41613d9957a178fbc3",
+      "kind": "project host or provenance metadata, 0.10 snapshot"
+    },
+    {
+      "local": "jamlin_hash.py",
+      "sha256": "d6ad1726b3fe2ce9efc55a45caa6545667ed5346460f409147ef2d3b3b45e9a5",
+      "kind": "JAMLIN 0.1.1 host"
+    }
+  ],
+  "acoustic_research": "acoustic-research.json",
+  "sample_provenance": "demo09-map.json",
+  "external_asset_metadata": "external-sounds.json",
+  "new_research": "research10.json"
+}

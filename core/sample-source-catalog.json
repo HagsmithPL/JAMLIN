@@ -1,0 +1,1108 @@
+{
+  "schema": "ai-instrument.sample-source-catalog/0.2",
+  "as_of": "2026-12-30",
+  "purpose": "Standalone machine-readable source routing for original music production. No samples, model weights, accounts, SDKs or media are bundled. No acquisition performed; only source and license metadata and HTTP HEAD checks.",
+  "recommendation": [
+    "Choose timbre, articulation and dynamic coverage for the intended role before optimizing sample count or convenience. Use soundcheck on the actual take; consult external-sounds.json for targeted choices and pinned compact packs. Single-velocity or synthetic sounds can be deliberate.",
+    "For modern electric guitar: recorded DI + actual palm/pick techniques + recorded velocity layers when available, followed by amp and real cabinet IR. Audition dry and driven alternatives at matched level. Avoid bright twang for a heavy riff unless intended.",
+    "Existing authorized local sample or native synthesis if adequate",
+    "For realistic acoustic instruments: FreePats compact banks, known CC0 Git index or SFZ Instruments upstream",
+    "For electronic one-shots: own procedural engine, Stargate owner-origin samples or verified individual Oramics/Keyboardia assets; SampleRadar/99Sounds packs when appropriate",
+    "For a specific rare sound: Openverse CC0 search, confirm original host; sample.cloud or Freesound only with user-authorized credentials and compliant service terms",
+    "For vocals: original synthesized voice or authorized local recordings, search isolated phonemes/vowels/voice effects only; never acquire protected songs or their acapellas",
+    "Never rely on a preset genre loop to reconstruct recognizable copyrighted music."
+  ],
+  "tier_meanings": {
+    "A": "Preferred no-account source or discovery tool; verify asset rights and actual access.",
+    "B": "Useful optional pack, account/API or per-source licensing restrictions.",
+    "C": "Lower priority or research/quota; human/authorized credentials or additional rights check likely.",
+    "D": "Not default free music source; reference only."
+  },
+  "providers": [
+    {
+      "id": "mpyre-pack",
+      "name": "History Of Sky M-PYRE",
+      "tier": "A_pack",
+      "url": "https://github.com/HistoryOfSky/m-pyre/releases/tag/v1.0.3",
+      "roles": [
+        "electric guitar DI",
+        "palm mute",
+        "picked bass"
+      ],
+      "access": "320 KiB pack (4 slots); external_sounds.py fetch + mpyre_pack.py, no firmware or songs needed",
+      "license": "CC BY 4.0 with attribution, source catalog includes license notice",
+      "caveats": "27 isolated pitch zones; compressed 22.05 kHz ADPCM; one recorded dynamic per pitch/articulation. Useful compact option; compare full-resolution libraries when tone matters."
+    },
+    {
+      "id": "jester-cab",
+      "name": "Jester Dyne Brutal IR Pack",
+      "tier": "A_pack",
+      "url": "https://www.jester-dyne-productions.com/brutal-ir-pack/",
+      "roles": [
+        "guitar cabinet impulse response"
+      ],
+      "access": "external_sounds.py fetch pins two 3,116-byte measured mono cabinet captures",
+      "license": "CC0 1.0 per source handbook and mirror notice",
+      "caveats": "Original measured microphone/speaker only; 1024 samples trimmed by mirror, requires amp stage and level adjustment."
+    },
+    {
+      "id": "freepats",
+      "name": "FreePats",
+      "tier": "A_pack",
+      "url": "https://freepats.zenvoid.org/",
+      "roles": [
+        "acoustic instruments",
+        "GM categories",
+        "piano",
+        "guitar",
+        "bass",
+        "drums",
+        "world percussion",
+        "synth"
+      ],
+      "access": "Individual SF2/SFZ WAV/FLAC banks, direct page downloads, no account indicated",
+      "license": "Per bank CC0 or other open licenses; check page and bank notice",
+      "caveats": "Some banks large; GM collection incomplete; choose compact instrument-specific variant. Existing 0.6 SF2 supports common zones; SFZ still needs implementation or external decoder.",
+      "license_url": "https://freepats.zenvoid.org/about.html",
+      "quick_banks": [
+        {
+          "role": "clean electric guitar",
+          "url": "https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html",
+          "license": "CC0",
+          "options": "Small SFZ FLAC 3.0 MiB, WAV 4.5 MiB, SF2 6.3 MiB; separate unprocessed DI larger"
+        },
+        {
+          "role": "electronic drums",
+          "url": "https://freepats.zenvoid.org/Percussion/electric-percussion.html",
+          "license": "CC0",
+          "options": "SF2 1.0 MiB or SFZ WAV 1.8 MiB"
+        },
+        {
+          "role": "world percussion",
+          "url": "https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html",
+          "license": "CC0",
+          "options": "SFZ FLAC 6.6 MiB; SF2 4.9 MiB"
+        },
+        {
+          "role": "tenor sax",
+          "url": "https://freepats.zenvoid.org/Reed/saxophone.html",
+          "license": "CC0",
+          "options": "small SFZ FLAC 4.7 MiB or SF2 6.5 MiB"
+        }
+      ]
+    },
+    {
+      "id": "sfzinstruments",
+      "name": "SFZ Instruments",
+      "tier": "A_discovery",
+      "url": "https://sfzinstruments.github.io/",
+      "roles": [
+        "acoustic instruments",
+        "drums",
+        "piano",
+        "orchestra",
+        "guitar",
+        "world instruments",
+        "synth"
+      ],
+      "access": "Curated directory links to original projects; Git file/pack access varies",
+      "license": "Includes CC0, CC BY, commercial and custom; use per-bank license",
+      "caveats": "Directory not a universal license; SFZ mapping compatibility varies."
+    },
+    {
+      "id": "karoryfer",
+      "name": "Karoryfer Samples",
+      "tier": "A_discovery",
+      "url": "https://shop.karoryfer.com/pages/free-samples",
+      "roles": [
+        "guitar",
+        "bass",
+        "sax",
+        "drums",
+        "unusual instruments"
+      ],
+      "access": "Free library pages link to downloads and many open Git repos",
+      "license": "Most free libraries CC0; creator identifies exception Marie Ork",
+      "caveats": "Prefer source repository selected files, confirm license and isolated assets."
+    },
+    {
+      "id": "discordgm",
+      "name": "Discord SFZ GM Bank",
+      "tier": "A_discovery",
+      "url": "https://github.com/sfzinstruments/Discord-SFZ-GM-Bank",
+      "roles": [
+        "general MIDI",
+        "acoustic guitar",
+        "instruments"
+      ],
+      "access": "Public repo, individual SFZ and sample assets",
+      "license": "Per .sfz author license, project accepts CC0, CC BY or equivalent",
+      "caveats": "Work in progress; cannot assume complete GM. Read SFZ header and verify the exact asset."
+    },
+    {
+      "id": "openverse",
+      "name": "Openverse audio search",
+      "tier": "A_search",
+      "url": "https://openverse.org/",
+      "roles": [
+        "one-shot samples",
+        "field recordings",
+        "sound effects",
+        "unusual sounds"
+      ],
+      "access": "Anonymous official REST audio endpoint; tested metadata query returned 3 CC0 results",
+      "license": "Aggregates source-specific metadata; check original asset license, access and rights",
+      "caveats": "Not a file host; filter CC0 first then attribution-compatible CC BY, exclude songs/recognizable music and uncertain rights. Do not crawl entire catalog.",
+      "api": "https://api.openverse.org/v1/audio/",
+      "docs": "https://api.openverse.org/v1/",
+      "query_example": "?q=single%20snare%20hit&license=cc0&page_size=3",
+      "probe": {
+        "status": "metadata_success",
+        "returned": 3,
+        "license_values": [
+          "cc0"
+        ]
+      }
+    },
+    {
+      "id": "samplecloud",
+      "name": "sample.cloud",
+      "tier": "B_api_auth",
+      "url": "https://sample.cloud/",
+      "roles": [
+        "one-shots",
+        "instrument banks",
+        "drums",
+        "sound effects",
+        "synth"
+      ],
+      "access": "Official search API and CLI; client ID for anonymous metadata/search/preview, personal token or OAuth for original acquisition",
+      "license": "Per sound CC0/CC BY/royalty-free etc.; keep entitlement/license receipt",
+      "caveats": "API currently free, more than 40,000 catalog sounds per developer docs. Account required for original files; no shared tokens, no mirrored catalog, comply with rate limits, no paid acquisitions without explicit authorization.",
+      "api": "https://api.sample.cloud/v1/",
+      "docs": "https://sample.cloud/docs/",
+      "terms": "https://sample.cloud/docs/api/terms/",
+      "license_url": "https://sample.cloud/licenses"
+    },
+    {
+      "id": "freesound",
+      "name": "Freesound",
+      "tier": "B_api_auth",
+      "url": "https://freesound.org/",
+      "roles": [
+        "voice syllables",
+        "field recordings",
+        "foley",
+        "one-shots",
+        "impulses",
+        "odd sounds"
+      ],
+      "access": "Official API key for searching; original audio requires OAuth2",
+      "license": "Per asset CC0, CC BY or CC BY-NC etc.; prefer CC0/CC BY",
+      "caveats": "714,671 sounds at end of 2025 according to Freesound blog. API use free only for noncommercial purposes; contact service for commercial API license, in addition to sample rights. No bypass via previews or scraping.",
+      "docs": "https://freesound.org/docs/api/overview.html",
+      "terms": "https://freesound.org/docs/api/terms_of_use.html",
+      "size_source": "https://blog.freesound.org/"
+    },
+    {
+      "id": "sampleradar",
+      "name": "MusicRadar SampleRadar",
+      "tier": "B_pack",
+      "url": "https://www.musicradar.com/news/tech/free-music-samples-royalty-free-loops-hits-and-multis-to-download-sampleradar",
+      "roles": [
+        "electronic drums",
+        "synth multisamples",
+        "acoustic instruments",
+        "genre sound design",
+        "production ready one-shots"
+      ],
+      "access": "A-Z archive links to individual free WAV packs; use specific pack rather than entire collection",
+      "license": "Royalty-free for use in music, not redistribution",
+      "caveats": "98,873 downloads listed in hub dated 2026-12-16. Use licensed isolated one-shots and instrument notes; do not fetch protected compositions/recognizable passages. Pack links may change."
+    },
+    {
+      "id": "99sounds",
+      "name": "99Sounds",
+      "tier": "B_pack",
+      "url": "https://99sounds.org/sounds/",
+      "roles": [
+        "drums",
+        "cinematic sound design",
+        "foley",
+        "ambient textures",
+        "field recordings"
+      ],
+      "access": "Free packs with download links on each page",
+      "license": "Publisher says royalty-free commercial/noncommercial; check pack terms",
+      "caveats": "Not generalized programmatic API, do not rebundle raw audio.",
+      "license_url": "https://99sounds.org/about/"
+    },
+    {
+      "id": "bpb",
+      "name": "Bedroom Producers Blog",
+      "tier": "B_discovery",
+      "url": "https://bedroomproducersblog.com/free-samples/",
+      "roles": [
+        "classic drum machines",
+        "synths",
+        "piano",
+        "sound design"
+      ],
+      "access": "Discovery archive and own free packs; often direct ZIP, third-party accounts may vary",
+      "license": "Per pack terms; not blanket redistribution permission",
+      "caveats": "Check upstream original recording origin."
+    },
+    {
+      "id": "sampleswap",
+      "name": "SampleSwap",
+      "tier": "B_review",
+      "url": "https://sampleswap.org/",
+      "roles": [
+        "electronic",
+        "drum hits",
+        "voice",
+        "effects"
+      ],
+      "access": "Free community collection; access/login and per-asset verification as needed",
+      "license": "Contributor policy requests original public-domain donations, collection notice allows sharing with notice, prohibits sale",
+      "caveats": "19,000+ sounds claimed; not proof every sound is rights-cleared; skip unknown provenance, acapellas or song-derived material.",
+      "license_url": "https://sampleswap.org/SAMPLESWAP/%20%20LEGAL%20LICENSE%20INFO%20READ%20ME.html"
+    },
+    {
+      "id": "cymatics",
+      "name": "Cymatics free downloads",
+      "tier": "B_pack",
+      "url": "https://cymatics.fm/collections/free-downloads",
+      "roles": [
+        "EDM",
+        "trap",
+        "pop",
+        "hip hop",
+        "processed drums",
+        "synths"
+      ],
+      "access": "Free pack collection, check sign-up/licensing",
+      "license": "Per selected pack license; get the license from provider",
+      "caveats": "Not an open raw sample bank; do not harvest melodic song loops or copyrighted material."
+    },
+    {
+      "id": "samplefocus",
+      "name": "Sample Focus",
+      "tier": "C_auth_quota",
+      "url": "https://samplefocus.com/",
+      "roles": [
+        "one-shots",
+        "loops",
+        "drums",
+        "genre samples"
+      ],
+      "access": "Account with weekly credit refill (3 according to FAQ at research date)",
+      "license": "Standard license for use as part of a new work",
+      "caveats": "Not a free unlimited automation source; explicit entitlement, no quota bypass. Verify individual rights.",
+      "terms": "https://samplefocus.com/license",
+      "faq": "https://samplefocus.com/about"
+    },
+    {
+      "id": "bandlab",
+      "name": "BandLab Sounds",
+      "tier": "C_auth_quota",
+      "url": "https://www.bandlab.com/sounds",
+      "roles": [
+        "commercial-style sample packs",
+        "drums",
+        "instruments"
+      ],
+      "access": "Account and claims; membership-exclusive material and changing free plans",
+      "license": "Nonexclusive use within larger original compositions; no raw redistribution",
+      "caveats": "160,000+ listed on site, not all free. Not a primary free unattended route.",
+      "help": "https://help.bandlab.com/hc/en-us/articles/360018942593-BandLab-Sounds"
+    },
+    {
+      "id": "phil",
+      "name": "Philharmonia sound samples",
+      "tier": "B_instrument",
+      "url": "https://philharmonia.co.uk/resources/sound-samples/",
+      "roles": [
+        "orchestra",
+        "guitar",
+        "mandolin",
+        "banjo",
+        "percussion"
+      ],
+      "access": "Official archive, instrument-specific accessible downloads",
+      "license": "Free use in music; no as-is redistribution or making available as sampler instrument",
+      "caveats": "Personal/production use consistent with terms; not a source for republished instrument banks."
+    },
+    {
+      "id": "iowa",
+      "name": "University of Iowa MIS",
+      "tier": "A_instrument",
+      "url": "https://theremin.music.uiowa.edu/MIS.html",
+      "roles": [
+        "strings",
+        "brass",
+        "winds",
+        "percussion",
+        "Steinway",
+        "chromatic scales",
+        "articulation"
+      ],
+      "access": "Official audio pages; notes often grouped as recorded scales",
+      "license": "Official page permits unrestricted use of recordings for projects",
+      "caveats": "Select isolated notes, split own authorized scale recordings if appropriate; direct media path/format varies."
+    },
+    {
+      "id": "vocalset",
+      "name": "VocalSet",
+      "tier": "B_voice_research",
+      "url": "https://zenodo.org/records/1203819",
+      "roles": [
+        "sustained vowels",
+        "singing techniques",
+        "vocalise"
+      ],
+      "access": "Research archive download; bulk dataset, not quick per-file API",
+      "license": "Verify exact release/license and singer-related permissions before usage",
+      "caveats": "Includes scales, arpeggios and excerpts. Prefer only authorized isolated non-identifying vowel tones; no song excerpts or impersonation. Not a conversational voice or singing model."
+    },
+    {
+      "id": "wikimedia",
+      "name": "Wikimedia Commons",
+      "tier": "B_search",
+      "url": "https://commons.wikimedia.org/",
+      "roles": [
+        "field recordings",
+        "instrument isolated tones",
+        "historic effects"
+      ],
+      "access": "MediaWiki Action API file metadata and per-file URL. Verify source rights before any file transfer",
+      "license": "Per file license and source, not blanket permission",
+      "caveats": "Use imageinfo extmetadata for media files; metadata may be incomplete. No protected music/recordings.",
+      "docs": "https://commons.wikimedia.org/wiki/Commons:API"
+    },
+    {
+      "id": "pixabay",
+      "name": "Pixabay Sound Effects",
+      "tier": "B_review",
+      "url": "https://pixabay.com/sound-effects/",
+      "roles": [
+        "foley",
+        "environment",
+        "sound effects"
+      ],
+      "access": "Website download terms; account/asset access varies",
+      "license": "Pixabay Content License — adapted larger works, no standalone distribution",
+      "caveats": "Not an open audio bank, no automatic music fetch or unclear third-party rights.",
+      "terms": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "id": "splice",
+      "name": "Splice Sounds",
+      "tier": "D_paid_reference",
+      "url": "https://splice.com/sounds",
+      "roles": [
+        "producer production samples"
+      ],
+      "access": "Subscription/credits for most original files",
+      "license": "Royalty-free in original music subject to terms",
+      "caveats": "Industry reference for workflow, not a free source; no paid subscriptions by agent."
+    },
+    {
+      "id": "sonniss",
+      "name": "Sonniss GDC audio bundles",
+      "tier": "D_media_only",
+      "url": "https://gdc.sonniss.com/",
+      "roles": [
+        "commercial game/film effects"
+      ],
+      "access": "Large archives",
+      "license": "Specific media production use license",
+      "caveats": "Not a default music sample source: current bundle site restricts use to certain media production. Verify terms before any use.",
+      "terms": "https://sonniss.com/gdc-bundle-license/"
+    },
+    {
+      "id": "nsynth",
+      "name": "NSynth",
+      "tier": "C_research",
+      "url": "https://magenta.tensorflow.org/datasets/nsynth",
+      "roles": [
+        "isolated note timbre research"
+      ],
+      "access": "Bulk dataset archives/tfrecords, not convenient one-shot search/download",
+      "license": "Confirm exact asset/dataset license and source author permissions",
+      "caveats": "305,979 notes per project documentation; not needed for small core. Avoid large downloads; use only authorized isolated notes."
+    }
+  ],
+  "git_sources": [
+    {
+      "repo": "sgossner/VCSL",
+      "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "tree_sha": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "truncated": false,
+      "audio_path_count": 4255,
+      "extension_counts": {
+        "wav": 4231,
+        "mp3": 6,
+        "ogg": 18
+      },
+      "top_directory_counts": {
+        "Aerophones": 751,
+        "Chordophones": 1767,
+        "Electrophones": 189,
+        "Idiophones": 827,
+        "Membranophones": 721
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "vcsl",
+      "name": "Versilian Community Sample Library",
+      "roles": [
+        "orchestral",
+        "world instruments",
+        "grand piano",
+        "sax",
+        "percussion",
+        "mallets",
+        "organ",
+        "unusual instruments"
+      ],
+      "homepage": "https://github.com/sgossner/VCSL",
+      "tree_api": "https://api.github.com/repos/sgossner/VCSL/git/trees/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/",
+      "license_evidence": [
+        {
+          "provider": "vcsl",
+          "path": "LICENSE",
+          "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "vcsl",
+          "path": "README.md",
+          "blob": "655eaa2be2a415dfa526bf6e7729aa40590ac0e8",
+          "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct",
+      "license": "CC0-1.0 verified root notice; verify specific source path and source provenance before use",
+      "access": "individual note/hit files; fetch only score-required roots, velocities and articulations; filename conventions vary",
+      "sfz_mapping_branch": {
+        "commit": "1c8769679c4bda22cd7d8f493dc4c248623b1ceb",
+        "tree_sha": "1c8769679c4bda22cd7d8f493dc4c248623b1ceb",
+        "url": "https://api.github.com/repos/sgossner/VCSL/git/trees/1c8769679c4bda22cd7d8f493dc4c248623b1ceb?recursive=1",
+        "sfz_count": 183,
+        "note": "Separate snapshot contains audio and mapping files; validate mapping paths and file-specific licenses against chosen revision; do not assume all raw tree paths are identical."
+      },
+      "route_probe": {
+        "path": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_A#-1_v2_rr1_Player.wav",
+        "bytes_git_blob": 2546696,
+        "blob_sha": "39b1c4e152bb2c6e539d27badc8a30f25ff4fb29",
+        "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains/GPiano_sus_A%23-1_v2_rr1_Player.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "sgossner/VSCO-2-CE",
+      "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "tree_sha": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "truncated": false,
+      "audio_path_count": 3174,
+      "extension_counts": {
+        "wav": 3168,
+        "mp3": 6
+      },
+      "top_directory_counts": {
+        "Brass": 814,
+        "Keys": 213,
+        "Miscellania Raw": 158,
+        "Percussion": 329,
+        "Strings": 767,
+        "VSCO 1 Percussion": 513,
+        "Woodwinds": 380
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "vsco",
+      "name": "VSCO 2 Community Edition",
+      "roles": [
+        "chamber orchestra",
+        "woodwind",
+        "brass",
+        "bowed strings",
+        "orchestral percussion",
+        "keyboard"
+      ],
+      "homepage": "https://github.com/sgossner/VSCO-2-CE",
+      "tree_api": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/trees/440300901dfe9275fd84e0b7763af1f8443ae62e?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/",
+      "license_evidence": [
+        {
+          "provider": "vsco",
+          "path": "LICENSE",
+          "blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "vsco",
+          "path": "README.md",
+          "blob": "64362229eaee3d93aae6cb86446b6b5f4f0a1170",
+          "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct",
+      "license": "CC0-1.0 verified root notice; verify specific source path and source provenance before use",
+      "access": "individual note/hit files; fetch only score-required roots, velocities and articulations; filename conventions vary",
+      "sfz_mapping_branch": {
+        "commit": "6dd651d55dde97fd4028699be9d4481f26917891",
+        "tree_sha": "6dd651d55dde97fd4028699be9d4481f26917891",
+        "url": "https://api.github.com/repos/sgossner/VSCO-2-CE/git/trees/6dd651d55dde97fd4028699be9d4481f26917891?recursive=1",
+        "sfz_count": 75,
+        "note": "Separate snapshot contains audio and mapping files; validate mapping paths and file-specific licenses against chosen revision; do not assume all raw tree paths are identical."
+      },
+      "route_probe": {
+        "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v1_rr1.wav",
+        "bytes_git_blob": 3398084,
+        "blob_sha": "685f2d59ac73190c90384112d889083bc37a33c0",
+        "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_A%233_v1_rr1.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "sfzinstruments/karoryfer.black-and-green-guitars",
+      "commit": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c",
+      "tree_sha": "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c",
+      "truncated": false,
+      "audio_path_count": 1776,
+      "extension_counts": {
+        "wav": 1776
+      },
+      "top_directory_counts": {
+        "Samples": 1776
+      },
+      "sfz_file_count": 71,
+      "status": "metadata_only",
+      "id": "blackgreen",
+      "name": "Black and Green Guitars",
+      "roles": [
+        "electric guitar",
+        "pick",
+        "hammer-on",
+        "staccato",
+        "release",
+        "articulation"
+      ],
+      "homepage": "https://github.com/sfzinstruments/karoryfer.black-and-green-guitars",
+      "tree_api": "https://api.github.com/repos/sfzinstruments/karoryfer.black-and-green-guitars/git/trees/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-green-guitars/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c/",
+      "license_evidence": [
+        {
+          "provider": "blackgreen",
+          "path": "LICENSE",
+          "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-green-guitars/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "blackgreen",
+          "path": "readme.txt",
+          "blob": "46ea341e15292bca33993f05320d502e430c1857",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-green-guitars/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c/readme.txt",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct",
+      "license": "CC0-1.0 verified root notice; verify specific source path and source provenance before use",
+      "access": "individual note/hit files; fetch only score-required roots, velocities and articulations; filename conventions vary",
+      "route_probe": {
+        "path": "Samples/green/hammer/hammer_a3_rr1.wav",
+        "bytes_git_blob": 520194,
+        "blob_sha": "93376fee5a6e4831436e91a40fbb07c91cd68829",
+        "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.black-and-green-guitars/b3b3249d37dc977a1a297bd2dc053e6d9b6b805c/Samples/green/hammer/hammer_a3_rr1.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "sfzinstruments/karoryfer.growlybass",
+      "commit": "4f483268fc66b5a6d5781d421c0d11b8d08d3fc6",
+      "tree_sha": "4f483268fc66b5a6d5781d421c0d11b8d08d3fc6",
+      "truncated": false,
+      "audio_path_count": 380,
+      "extension_counts": {
+        "wav": 380
+      },
+      "top_directory_counts": {
+        "release": 70,
+        "scrape": 16,
+        "staccato": 70,
+        "sustain": 224
+      },
+      "sfz_file_count": 7,
+      "status": "metadata_only",
+      "id": "growlybass",
+      "name": "Growlybass",
+      "roles": [
+        "electric bass",
+        "sustain",
+        "staccato",
+        "release",
+        "scrape",
+        "velocity",
+        "round robin"
+      ],
+      "homepage": "https://github.com/sfzinstruments/karoryfer.growlybass",
+      "tree_api": "https://api.github.com/repos/sfzinstruments/karoryfer.growlybass/git/trees/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/",
+      "license_evidence": [
+        {
+          "provider": "growlybass",
+          "path": "LICENSE",
+          "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "growlybass",
+          "path": "readme.txt",
+          "blob": "631a43ddba4a4bb321067e2d33abdb9e6a4d5575",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/readme.txt",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct",
+      "license": "CC0-1.0 verified root notice; verify specific source path and source provenance before use",
+      "access": "individual note/hit files; fetch only score-required roots, velocities and articulations; filename conventions vary",
+      "route_probe": {
+        "path": "sustain/a2_f_rr1.wav",
+        "bytes_git_blob": 796606,
+        "blob_sha": "a5e573691aa06ac30c21544374a46037c4ef28a4",
+        "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a2_f_rr1.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "sfzinstruments/virtuosity_drums",
+      "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "tree_sha": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "truncated": false,
+      "audio_path_count": 4858,
+      "extension_counts": {
+        "flac": 3390,
+        "wav": 1468
+      },
+      "top_directory_counts": {
+        "Samples": 4858
+      },
+      "sfz_file_count": 419,
+      "status": "metadata_only",
+      "id": "virtuosity",
+      "name": "Virtuosity Drums",
+      "roles": [
+        "acoustic drums",
+        "jazz",
+        "velocity layers",
+        "round robin",
+        "multiple microphone positions",
+        "percussion"
+      ],
+      "homepage": "https://github.com/sfzinstruments/virtuosity_drums",
+      "tree_api": "https://api.github.com/repos/sfzinstruments/virtuosity_drums/git/trees/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/",
+      "license_evidence": [
+        {
+          "provider": "virtuosity",
+          "path": "LICENSE",
+          "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "virtuosity",
+          "path": "README.md",
+          "blob": "6ac5d4502d499e1480f4f2f512b1594011076919",
+          "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct",
+      "license": "CC0-1.0 verified root notice; verify specific source path and source provenance before use",
+      "access": "individual note/hit files; fetch only score-required roots, velocities and articulations; filename conventions vary",
+      "route_probe": {
+        "path": "Samples/mid/snare/mid_snare_buzz_vl1.flac",
+        "bytes_git_blob": 256370,
+        "blob_sha": "47f08351cb54e7c78efb90c2204822a33eeab412",
+        "url": "https://raw.githubusercontent.com/sfzinstruments/virtuosity_drums/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/Samples/mid/snare/mid_snare_buzz_vl1.flac",
+        "HEAD": "200 audio/flac",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "stargatedaw/stargate-sample-pack",
+      "commit": "dbfd6ec52d4ed53b60bdbea5fc6adf295127c027",
+      "tree_sha": "dbfd6ec52d4ed53b60bdbea5fc6adf295127c027",
+      "truncated": false,
+      "audio_path_count": 348,
+      "extension_counts": {
+        "wav": 346,
+        "aiff": 2
+      },
+      "top_directory_counts": {
+        "stargate-sample-pack": 348
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "stargate",
+      "name": "Stargate community sample pack",
+      "roles": [
+        "electronic drums",
+        "synthetic one-shots",
+        "sound design"
+      ],
+      "homepage": "https://github.com/stargatedaw/stargate-sample-pack",
+      "tree_api": "https://api.github.com/repos/stargatedaw/stargate-sample-pack/git/trees/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027/",
+      "license_evidence": [
+        {
+          "provider": "stargate",
+          "path": "LICENSE",
+          "blob": "0cb817174267fbfbc0961b1fbfbc097fe22d4f87",
+          "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027/LICENSE",
+          "verified": true
+        },
+        {
+          "provider": "stargate",
+          "path": "README.md",
+          "blob": "d98379fd5cd801a675339b51fe309e5f0fefa66c",
+          "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027/README.md",
+          "verified": true
+        },
+        {
+          "provider": "stargate",
+          "path": "stargate-sample-pack/freesound/README.md",
+          "blob": "68b1e6ece413321a8524e025bed8019f3849a41c",
+          "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027/stargate-sample-pack/freesound/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct_conditional",
+      "license": "Root CC0, third-party notices require independent source check; prefer own-sourced isolated hits",
+      "access": "Direct Git audio paths. Avoid loops, vocal phrases and imported FreeSound folders unless provenance and authorization established.",
+      "route_probe": {
+        "path": "stargate-sample-pack/fugue-state-audio/drums/claps/distkit-clap.wav",
+        "bytes_git_blob": 51122,
+        "blob_sha": "44e4f84201f472fab632285a07894ddd2d40904c",
+        "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/dbfd6ec52d4ed53b60bdbea5fc6adf295127c027/stargate-sample-pack/fugue-state-audio/drums/claps/distkit-clap.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "oramics/sampled",
+      "commit": "84d3405e107ad52986e7ca99af6a4ed3efe205de",
+      "tree_sha": "84d3405e107ad52986e7ca99af6a4ed3efe205de",
+      "truncated": false,
+      "audio_path_count": 3051,
+      "extension_counts": {
+        "wav": 652,
+        "mp3": 2399
+      },
+      "top_directory_counts": {
+        "DM": 358,
+        "DRUMS": 241,
+        "IR": 53,
+        "ORCHESTRA": 2398,
+        "TEST": 1
+      },
+      "sfz_file_count": 5,
+      "status": "metadata_only",
+      "id": "oramics",
+      "name": "Oramics Sampled",
+      "roles": [
+        "classic drum machines",
+        "drums",
+        "orchestra",
+        "cabinet/reverb impulse responses"
+      ],
+      "homepage": "https://github.com/oramics/sampled",
+      "tree_api": "https://api.github.com/repos/oramics/sampled/git/trees/84d3405e107ad52986e7ca99af6a4ed3efe205de?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/oramics/sampled/84d3405e107ad52986e7ca99af6a4ed3efe205de/",
+      "license_evidence": [
+        {
+          "provider": "oramics",
+          "path": "README.md",
+          "blob": "9b87222a1e3308d101a0412ab6b499da043ea828",
+          "url": "https://raw.githubusercontent.com/oramics/sampled/84d3405e107ad52986e7ca99af6a4ed3efe205de/README.md",
+          "verified": true
+        },
+        {
+          "provider": "oramics",
+          "path": "DM/LM-2/README.md",
+          "blob": "73d2d2e403dd329c1d1e08b9652e1bed724a80ba",
+          "url": "https://raw.githubusercontent.com/oramics/sampled/84d3405e107ad52986e7ca99af6a4ed3efe205de/DM/LM-2/README.md",
+          "verified": true
+        },
+        {
+          "provider": "oramics",
+          "path": "DM/CR-78/README.md",
+          "blob": "2242e46f6fc373849f11d999b3a3b82d3fcad075",
+          "url": "https://raw.githubusercontent.com/oramics/sampled/84d3405e107ad52986e7ca99af6a4ed3efe205de/DM/CR-78/README.md",
+          "verified": true
+        },
+        {
+          "provider": "oramics",
+          "path": "DM/TR-505/README.md",
+          "blob": "9b8868f8ddecbefc249502a99994d6222840be24",
+          "url": "https://raw.githubusercontent.com/oramics/sampled/84d3405e107ad52986e7ca99af6a4ed3efe205de/DM/TR-505/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "B_direct_conditional",
+      "license": "Per-library licensing; code MIT does not license samples; primary source verification needed",
+      "access": "Public instrument JSON and direct sample links",
+      "catalog": "https://oramics.github.io/sampled/DM/instruments.json"
+    },
+    {
+      "repo": "adewale/keyboardia",
+      "commit": "aa67598560f8eaf2509a3ad4bc73edee2f8bea8a",
+      "tree_sha": "aa67598560f8eaf2509a3ad4bc73edee2f8bea8a",
+      "truncated": false,
+      "audio_path_count": 144,
+      "extension_counts": {
+        "mp3": 114,
+        "wav": 30
+      },
+      "top_directory_counts": {
+        "app": 144
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "keyboardia",
+      "name": "Keyboardia instrument library",
+      "roles": [
+        "small per-instrument note sets",
+        "synth drums",
+        "acoustic drums",
+        "guitar",
+        "bass",
+        "piano",
+        "brass",
+        "world instruments"
+      ],
+      "homepage": "https://github.com/adewale/keyboardia",
+      "tree_api": "https://api.github.com/repos/adewale/keyboardia/git/trees/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/",
+      "license_evidence": [
+        {
+          "provider": "keyboardia",
+          "path": "app/public/instruments/LICENSE.md",
+          "blob": "bdb7e610129bde4f3359307bbd7d433321bda361",
+          "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/LICENSE.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "A_direct_conditional",
+      "license": "Per-instrument manifest credits/ledger; CC0 and other permissive terms mixed",
+      "access": "app/public/instruments/<instrument>/manifest.json and note file paths; inspect each manifest; no separate app needed.",
+      "route_probe": {
+        "path": "app/public/instruments/acoustic-guitar/Ab4.wav",
+        "bytes_git_blob": 154528,
+        "blob_sha": "e8b02b2db7be98650134e7e5a25294e901b5c870",
+        "url": "https://raw.githubusercontent.com/adewale/keyboardia/aa67598560f8eaf2509a3ad4bc73edee2f8bea8a/app/public/instruments/acoustic-guitar/Ab4.wav",
+        "HEAD": "200 audio/wav",
+        "verified_url": true
+      }
+    },
+    {
+      "repo": "HistoryOfSky/m-pyre",
+      "commit": "f50926b251c49a67df882cc8d33d1044005cf9d8",
+      "tree_sha": "f50926b251c49a67df882cc8d33d1044005cf9d8",
+      "truncated": false,
+      "audio_path_count": 76,
+      "extension_counts": {
+        "wav": 76
+      },
+      "top_directory_counts": {
+        "assets": 76
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "mpyre",
+      "name": "M-PYRE source and sound pack references",
+      "roles": [
+        "DI guitar",
+        "palm mute",
+        "picked bass",
+        "heavy kit",
+        "cabinet impulse responses"
+      ],
+      "homepage": "https://github.com/HistoryOfSky/m-pyre",
+      "tree_api": "https://api.github.com/repos/HistoryOfSky/m-pyre/git/trees/f50926b251c49a67df882cc8d33d1044005cf9d8?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/f50926b251c49a67df882cc8d33d1044005cf9d8/",
+      "license_evidence": [
+        {
+          "provider": "mpyre",
+          "path": "LICENSING.md",
+          "blob": "248d5af8ec5cf1eca70c8f590d03f77cea4e758f",
+          "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/f50926b251c49a67df882cc8d33d1044005cf9d8/LICENSING.md",
+          "verified": true
+        },
+        {
+          "provider": "mpyre",
+          "path": "assets/samples-cc0/ATTRIBUTION.txt",
+          "blob": "e31357650ce572c24dcdd3cbe3c3781d4244d9ab",
+          "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/f50926b251c49a67df882cc8d33d1044005cf9d8/assets/samples-cc0/ATTRIBUTION.txt",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "B_pack_conditional",
+      "license": "Author DI, mutes, bass & IR CC BY 4.0 and drums CC0 per LICENSING.md, other assets separate",
+      "access": "Main DI/mute/bass sources are NOT tracked as loose audio at assets/mpyre-src in inspected Git tree; release soundpack.bin is distinct. Prefer source-author authorized isolated notes if obtainable; no proprietary/undocumented pack parsing required."
+    },
+    {
+      "repo": "kennethreitz/infinite-state-sample-pack",
+      "commit": "3964ced66fb94809f928fcdf17b9d524492f36bc",
+      "tree_sha": "3964ced66fb94809f928fcdf17b9d524492f36bc",
+      "truncated": false,
+      "audio_path_count": 190,
+      "extension_counts": {
+        "wav": 127,
+        "aiff": 63
+      },
+      "top_directory_counts": {
+        "Ableton Presets": 52,
+        "Loops": 12,
+        "OP-1": 63,
+        "Samples": 63
+      },
+      "sfz_file_count": 0,
+      "status": "metadata_only",
+      "id": "infinitestate",
+      "name": "Infinite State sample pack",
+      "roles": [
+        "synth isolated notes",
+        "one shots",
+        "presets"
+      ],
+      "homepage": "https://github.com/kennethreitz/infinite-state-sample-pack",
+      "tree_api": "https://api.github.com/repos/kennethreitz/infinite-state-sample-pack/git/trees/3964ced66fb94809f928fcdf17b9d524492f36bc?recursive=1",
+      "raw_base": "https://raw.githubusercontent.com/kennethreitz/infinite-state-sample-pack/3964ced66fb94809f928fcdf17b9d524492f36bc/",
+      "license_evidence": [
+        {
+          "provider": "infinitestate",
+          "path": "README.md",
+          "blob": "95dbcabc3509288ed24e850dc6346d0a854d5053",
+          "url": "https://raw.githubusercontent.com/kennethreitz/infinite-state-sample-pack/3964ced66fb94809f928fcdf17b9d524492f36bc/README.md",
+          "verified": true
+        }
+      ],
+      "auth": "none for public files; observe Git host/API rate limits",
+      "tier": "C_review",
+      "license": "Repository readme describes open source but no explicit license file found in inspected root; verify source rights before use",
+      "access": "Do not automatically use; source lead only."
+    }
+  ],
+  "metadata_index": {
+    "file": "AI-Instrument-Open-Sample-Paths-0.1.json.gz",
+    "sha256": "9d6ba72166ae154b66c872de0ebf23f11cc7e5c36f6e43a84f20fa594c15c611",
+    "bytes": 113498,
+    "candidate_path_count": 14442,
+    "root_tree_audio_path_count": 14443,
+    "providers": [
+      "vcsl",
+      "vsco",
+      "blackgreen",
+      "growlybass",
+      "virtuosity"
+    ],
+    "note": "Compressed path metadata only. Optional; equivalent lists obtainable from pinned tree API. No claim of unique sounds."
+  },
+  "resolver_contract": {
+    "inputs": [
+      "role",
+      "instrument",
+      "note_range",
+      "articulation",
+      "velocity_layers",
+      "round_robins",
+      "microphone",
+      "mono_or_stereo",
+      "duration_budget",
+      "byte_budget",
+      "allowed_license",
+      "account_allowed"
+    ],
+    "output_record": [
+      "provider_id",
+      "original_source_page",
+      "creator",
+      "license_id",
+      "license_version_or_url",
+      "attribution_text",
+      "source_revision_or_asset_id",
+      "path_or_authorized_download_url",
+      "expected_format",
+      "sample_root_midi",
+      "articulation",
+      "velocity_zone",
+      "round_robin",
+      "file_size",
+      "sha256_after_authorized_acquisition",
+      "local_path"
+    ],
+    "selection": "Prefer CC0/PD or permitted CC BY isolated source; check actual author license and platform terms separately; reject unknown, NC for commercial, ND for edits, material that is an excerpt of a protected work or uncertain provenance. Rights checks precede acquisition. Keep portable metadata separate from user assets.",
+    "access": "Agent optionally acquires permitted assets through official authorized routes under explicit budget; instrument core still only accepts local paths. Do not share private credentials; use approved APIs and ordinary access, obey quotas, no unauthorized scraping or paywall bypass. Cache content by hash outside source core; per-score manifests contain only used files, not entire remote banks. For restricted composition-only assets, preserve license receipt separately and do not redistribute raw samples.",
+    "format": "0.6 PCM WAV direct; optional installed FFmpeg for FLAC/AIF/MP3; SF2 partial common zones. SFZ mapping import and performance extension pending as of 0.6."
+  },
+  "verification": {
+    "pinned_git_trees": 10,
+    "source_notice_blobs_verified": 21,
+    "original_file_http_head_checks": {
+      "vcsl": "200 audio/wav",
+      "vsco": "200 audio/wav",
+      "blackgreen": "200 audio/wav",
+      "growlybass": "200 audio/wav",
+      "virtuosity": "200 audio/flac",
+      "keyboardia": "200 audio/wav",
+      "stargate": "200 audio/wav"
+    },
+    "openverse_metadata_check": {
+      "status": "metadata_success",
+      "returned": 3,
+      "license_values": [
+        "cc0"
+      ]
+    },
+    "audio_bodies_downloaded": 0,
+    "sample_quality_listening_tested": false,
+    "limits": [
+      "Count is file-path metadata not unique samples. HEAD confirms endpoint response and media type, not sound quality or actual content.",
+      "No current relative popularity ranking verified; quoted catalog counts are vendor claims, not comparable usage.",
+      "No source integration or resolver implementation yet. Access and licenses may change; verify per asset at use time."
+    ],
+    "verified_external_assets_0_9": {
+      "scope": "Voltage Run bank and external-sounds.json assets; previous counts describe historical metadata-index verification only.",
+      "sample_rows": 93,
+      "pitched_root_checks_consistent": 76,
+      "mpyre_decoded_notes": 27,
+      "cabinet_impulses": 2,
+      "audible_quality_judged": false
+    }
+  },
+  "external_pinned_assets": "external-sounds.json"
+}

@@ -1,0 +1,38 @@
+{
+  "assets": {
+    "mpyre-pack": {
+      "url": "https://raw.githubusercontent.com/HistoryOfSky/m-pyre/v1.0.3/docs/firmware/soundpack.bin",
+      "bytes": 327680,
+      "sha256": "a5ce2cdc28601891dfeec3c5d58387f24ee3ee4e19901a55c429bb891f2dbd34",
+      "license": "CC BY 4.0",
+      "creator": "History Of Sky",
+      "source": "https://github.com/HistoryOfSky/m-pyre/blob/v1.0.3/LICENSING.md",
+      "representation": "Four sample slots; 27 isolated notes, guitar/palm/bass, ADPCM 22.05 kHz"
+    },
+    "jester-v30-sm57": {
+      "url": "https://raw.githubusercontent.com/dashersw/coyopedal/0bea4c72382dec14ff454a4e6a9b9aa79657b471/assets/cabinets/jester-v30-sm57.wav",
+      "bytes": 3116,
+      "sha256": "73ede4aaec04785ba61bf02c3c79b2a429814e32029475156f62516d43f6cde7",
+      "license": "CC0 1.0",
+      "creator": "Bastian Karschewski (Jester Dyne Productions)",
+      "source": "https://www.jester-dyne-productions.com/brutal-ir-pack/",
+      "representation": "Measured cab/mic IR, 48 kHz / PCM24, first 1024 original frames"
+    },
+    "jester-dv77-sm57": {
+      "url": "https://raw.githubusercontent.com/dashersw/coyopedal/0bea4c72382dec14ff454a4e6a9b9aa79657b471/assets/cabinets/jester-dv77-sm57.wav",
+      "bytes": 3116,
+      "sha256": "c002b94cdb1c6ef89aa707b8d2db4f452bc5ec7b8c559a7c726b2588f6329be8",
+      "license": "CC0 1.0",
+      "creator": "Bastian Karschewski (Jester Dyne Productions)",
+      "source": "https://www.jester-dyne-productions.com/brutal-ir-pack/",
+      "representation": "Measured cab/mic IR, 48 kHz / PCM24, first 1024 original frames"
+    }
+  },
+  "recommendations": {
+    "electric_guitar": "Prioritize recorded DI with real articulation/dynamic layers; M-PYRE mutes are compact but 22.05 kHz ADPCM. Use the amp then cabinet; prefer enough original roots; compare a clean and a driven sound.",
+    "bass": "Use recorded picked or fingered layers plus release articulations when appropriate; choose a tight low end. The Growlybass catalog has pp,p,f,ff and multiple takes.",
+    "piano": "Prefer the full VCSL Kawai dynamic layers or alternate local multisample banks. Map soft and hard attacks from distinct recordings, preserve pedals.",
+    "drums": "Virtuosity has many dynamic hits and mic positions. Select consistent kits and mic layers; avoid mapping every hit to the same sample.",
+    "electronic": "Native synths and FX may be used without any recordings; single-layer cases and dry amp sounds are valid creative choices."
+  }
+}

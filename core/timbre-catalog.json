@@ -1,0 +1,535 @@
+{
+  "schema": "ai-instrument.timbre-catalog/0.6",
+  "method": "one original half-second test note at velocity 90, 1024-point FFT windows, median centroid/flatness; not sound quality ratings",
+  "bands_hz": [
+    [
+      0,
+      150
+    ],
+    [
+      150,
+      800
+    ],
+    [
+      800,
+      3500
+    ],
+    [
+      3500,
+      22050
+    ]
+  ],
+  "records": [
+    {
+      "role": "sub",
+      "recipe_index": 0,
+      "engine": "analog",
+      "patch": {},
+      "note": 48,
+      "rms_fs": 0.14595570349645215,
+      "peak_raw": 24180,
+      "nonzero_frames": 25624,
+      "sha256": "c152b8c97a08d92c3477d76bc58da210c7f87cf55beaeeddd95921d3b628f24c",
+      "centroid_hz": 1035.845122510736,
+      "flatness": 0.016939758338397594,
+      "band_energy_fraction": [
+        0.2778304781502291,
+        0.6259063999376581,
+        0.0953439962828961,
+        0.0009191256292167138
+      ],
+      "zero_crossing_rate": 0.0034684832753363636
+    },
+    {
+      "role": "sub",
+      "recipe_index": 1,
+      "engine": "creative",
+      "patch": {
+        "0": 1,
+        "1": 127,
+        "2": 100
+      },
+      "note": 48,
+      "rms_fs": 0.08046406404374062,
+      "peak_raw": 10163,
+      "nonzero_frames": 26486,
+      "sha256": "385ef83f7ef9249c21ad1fb10262b9bd9cd8fa90851ce7a2efc6b174439e5b29",
+      "centroid_hz": 194.05425366287506,
+      "flatness": 0.0016110326047179084,
+      "band_energy_fraction": [
+        0.8093293660123977,
+        0.19057897504399052,
+        9.165432993898194e-05,
+        4.613672778851948e-09
+      ],
+      "zero_crossing_rate": 0.0017909162009906714
+    },
+    {
+      "role": "bass",
+      "recipe_index": 0,
+      "engine": "creative",
+      "patch": {
+        "0": 9,
+        "1": 75,
+        "4": 85,
+        "5": 75
+      },
+      "note": 48,
+      "rms_fs": 0.06624969176310921,
+      "peak_raw": 10802,
+      "nonzero_frames": 26472,
+      "sha256": "4fcc30aa9029698d2efc4227ed0314339bf19d7dfa121c5767b74a48a1907e42",
+      "centroid_hz": 518.0905877047732,
+      "flatness": 0.0026193448601787256,
+      "band_energy_fraction": [
+        0.549281346951564,
+        0.42032052794436126,
+        0.03033177108080922,
+        6.635402326552985e-05
+      ],
+      "zero_crossing_rate": 0.0017909162009906714
+    },
+    {
+      "role": "bass",
+      "recipe_index": 1,
+      "engine": "fm6",
+      "patch": {},
+      "note": 48,
+      "rms_fs": 0.2675792580439121,
+      "peak_raw": 16945,
+      "nonzero_frames": 88211,
+      "sha256": "eccfcc77fb3b916b962361cf97b1d9642201476fe13ac149c0750b0143cbfb60",
+      "centroid_hz": 217.86431209716508,
+      "flatness": 0.003704614569089118,
+      "band_energy_fraction": [
+        0.813255182069991,
+        0.18637214730857238,
+        0.0003724983378171115,
+        1.7228361945173676e-07
+      ],
+      "zero_crossing_rate": 0.005928159323532412
+    },
+    {
+      "role": "bass",
+      "recipe_index": 2,
+      "engine": "trio",
+      "patch": {},
+      "note": 48,
+      "rms_fs": 0.12761219714569935,
+      "peak_raw": 24018,
+      "nonzero_frames": 26489,
+      "sha256": "53eb71c3990dba318bcd7afcb9a9ad45745d550bdc123737268f768c5d05d13b",
+      "centroid_hz": 660.8988426904751,
+      "flatness": 0.008978439392430385,
+      "band_energy_fraction": [
+        0.6517779740022165,
+        0.31092098065821927,
+        0.03718320396059146,
+        0.00011784137897278401
+      ],
+      "zero_crossing_rate": 0.0027203790394795006
+    },
+    {
+      "role": "lead",
+      "recipe_index": 0,
+      "engine": "phase",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.27694417539778216,
+      "peak_raw": 33780,
+      "nonzero_frames": 26491,
+      "sha256": "f5699af949777061cd6bdf284bb21c7a517f9ec9ad502ee5e63c1836ebd6422d",
+      "centroid_hz": 606.9012638572357,
+      "flatness": 0.0040081707043169625,
+      "band_energy_fraction": [
+        6.2365596376603254e-06,
+        0.963188033014476,
+        0.03678565018131489,
+        2.0080244571516682e-05
+      ],
+      "zero_crossing_rate": 0.003581832401981343
+    },
+    {
+      "role": "lead",
+      "recipe_index": 1,
+      "engine": "super",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.043387960881990706,
+      "peak_raw": 8511,
+      "nonzero_frames": 26480,
+      "sha256": "d60a75d40f5309749e24e4ef232525a36c0e7ca3875e3a49b02d06eb767855a3",
+      "centroid_hz": 3111.1281626940486,
+      "flatness": 0.2506427881354403,
+      "band_energy_fraction": [
+        3.215176991678791e-05,
+        0.8420005816916767,
+        0.14063828904096679,
+        0.01732897749743972
+      ],
+      "zero_crossing_rate": 0.012196366026999762
+    },
+    {
+      "role": "lead",
+      "recipe_index": 2,
+      "engine": "creative",
+      "patch": {
+        "0": 10,
+        "1": 40,
+        "2": 65,
+        "3": 50
+      },
+      "note": 60,
+      "rms_fs": 0.09844215180129863,
+      "peak_raw": 11257,
+      "nonzero_frames": 26491,
+      "sha256": "77b8303dec23fc40d9523a98c72f857a15cf6f7d66afbb6a6183adefc2987ee1",
+      "centroid_hz": 6208.043800674919,
+      "flatness": 0.3514567393461391,
+      "band_energy_fraction": [
+        0.15916172349609406,
+        0.44655651199092616,
+        0.15162280503748007,
+        0.24265895947549979
+      ],
+      "zero_crossing_rate": 0.06411026603040024
+    },
+    {
+      "role": "pad",
+      "recipe_index": 0,
+      "engine": "creative",
+      "patch": {
+        "0": 11,
+        "1": 35
+      },
+      "note": 60,
+      "rms_fs": 0.022435309964596733,
+      "peak_raw": 3732,
+      "nonzero_frames": 48402,
+      "sha256": "36d95f00ee796469733127e9a5e2759bcdfafccea6b7cfb850d8eaa98a2e9459",
+      "centroid_hz": 4431.3470250265955,
+      "flatness": 0.29659033137461915,
+      "band_energy_fraction": [
+        3.358370294576341e-06,
+        0.48132698014880054,
+        0.4389921418549193,
+        0.07967751962598554
+      ],
+      "zero_crossing_rate": 0.027929224805322873
+    },
+    {
+      "role": "pad",
+      "recipe_index": 1,
+      "engine": "wheel",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.12796058185417125,
+      "peak_raw": 26188,
+      "nonzero_frames": 26489,
+      "sha256": "1e66d991c05ec31edc704d50cd94f388d7f50bba21b30d46bd329151a909a2c5",
+      "centroid_hz": 328.3700572491794,
+      "flatness": 0.005368761028862898,
+      "band_energy_fraction": [
+        0.271731552542883,
+        0.7282653021336123,
+        1.1539083007137255e-06,
+        1.9914152039571835e-06
+      ],
+      "zero_crossing_rate": 0.003672511703297326
+    },
+    {
+      "role": "pad",
+      "recipe_index": 2,
+      "engine": "voice",
+      "patch": {
+        "0": 0,
+        "1": 3,
+        "2": 100
+      },
+      "note": 60,
+      "rms_fs": 0.046248896279197725,
+      "peak_raw": 10735,
+      "nonzero_frames": 26479,
+      "sha256": "419aed6ef29f6dd6125f11a950ac6bedbcb75264130178f90478c1cc57c0345c",
+      "centroid_hz": 2015.7019211160737,
+      "flatness": 0.13884229913513926,
+      "band_energy_fraction": [
+        2.9413189990014214e-06,
+        0.6481175629634984,
+        0.3490397750759492,
+        0.0028397206415534198
+      ],
+      "zero_crossing_rate": 0.010722827380615032
+    },
+    {
+      "role": "pluck",
+      "recipe_index": 0,
+      "engine": "phys",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.13385002357601142,
+      "peak_raw": 16588,
+      "nonzero_frames": 26487,
+      "sha256": "5e289d0ba8b9d479145cba05383e0867bedd85e02fd0bde40e830da2d732c1d8",
+      "centroid_hz": 439.04049511723593,
+      "flatness": 0.0013976546793694898,
+      "band_energy_fraction": [
+        0.0009767890827670665,
+        0.9683978823491226,
+        0.030414322187926005,
+        0.00021100638018439592
+      ],
+      "zero_crossing_rate": 0.003581832401981343
+    },
+    {
+      "role": "pluck",
+      "recipe_index": 1,
+      "engine": "creative",
+      "patch": {
+        "0": 12
+      },
+      "note": 60,
+      "rms_fs": 0.03225371109818112,
+      "peak_raw": 7225,
+      "nonzero_frames": 28657,
+      "sha256": "87263427884df172a236532d4d1e2800229c40d248192f4bd9ed09f5f3e475ba",
+      "centroid_hz": 1217.4370647967048,
+      "flatness": 0.007960159707278248,
+      "band_energy_fraction": [
+        1.4211337656574747e-05,
+        0.1564570126179031,
+        0.5814396319663621,
+        0.26208914407807826
+      ],
+      "zero_crossing_rate": 0.014372669258583362
+    },
+    {
+      "role": "pluck",
+      "recipe_index": 2,
+      "engine": "fm6",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.2433783155639919,
+      "peak_raw": 16944,
+      "nonzero_frames": 88211,
+      "sha256": "b1be1b61a91b24e1a49b167ef35c7bfe54b0cbe6c2d7ac3da2c79ea4e3a1b665",
+      "centroid_hz": 393.11550432753705,
+      "flatness": 0.0038809592206759335,
+      "band_energy_fraction": [
+        7.6757736236343e-06,
+        0.9996121419855015,
+        0.00019005124224827667,
+        0.00019013099862658575
+      ],
+      "zero_crossing_rate": 0.011856318647064825
+    },
+    {
+      "role": "percussion",
+      "recipe_index": 0,
+      "engine": "drum",
+      "patch": {},
+      "note": 36,
+      "rms_fs": 0.05888274870514568,
+      "peak_raw": 14481,
+      "nonzero_frames": 26472,
+      "sha256": "2b69d78c37170c0d2ae6a3d45be229af5f31c69389c398d359bd70c6bd1421e0",
+      "centroid_hz": 89.42484693623038,
+      "flatness": 0.0022338708597941484,
+      "band_energy_fraction": [
+        0.9903144146014478,
+        0.009685570230916866,
+        6.32966822737874e-09,
+        8.837967081141494e-09
+      ],
+      "zero_crossing_rate": 0.0008161137118438503
+    },
+    {
+      "role": "percussion",
+      "recipe_index": 1,
+      "engine": "noise",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.08680599116911715,
+      "peak_raw": 18253,
+      "nonzero_frames": 26446,
+      "sha256": "abdf6df165cef234457da39aa4c2f5c8b036a5bd4030d8b32d8a81a1dc48d943",
+      "centroid_hz": 1908.2937389567392,
+      "flatness": 0.13367026900399093,
+      "band_energy_fraction": [
+        0.4940805019584721,
+        0.37782788671319256,
+        0.12101567051418599,
+        0.00707594081414935
+      ],
+      "zero_crossing_rate": 0.0098160343674552
+    },
+    {
+      "role": "texture",
+      "recipe_index": 0,
+      "engine": "lofi",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.1896627872976265,
+      "peak_raw": 21258,
+      "nonzero_frames": 26495,
+      "sha256": "ada0623606fe213deddcc4eb159f480af0aa86fd193ca4edbb47019b8d07af28",
+      "centroid_hz": 5221.232134905728,
+      "flatness": 0.41758724545471265,
+      "band_energy_fraction": [
+        3.663584479981551e-05,
+        0.8559865955279028,
+        0.11224659058318504,
+        0.031730178044112385
+      ],
+      "zero_crossing_rate": 0.003559162576652347
+    },
+    {
+      "role": "texture",
+      "recipe_index": 1,
+      "engine": "creative",
+      "patch": {
+        "0": 15
+      },
+      "note": 60,
+      "rms_fs": 0.0706905080134679,
+      "peak_raw": 11059,
+      "nonzero_frames": 26486,
+      "sha256": "4ae81c532db8b05e7341b27e0a46c498828fd350a5d00ab5491e1459d4045a13",
+      "centroid_hz": 6420.316485910627,
+      "flatness": 0.5449587846364353,
+      "band_energy_fraction": [
+        0.032957302356162795,
+        0.2392449455391395,
+        0.4365959171217839,
+        0.29120183498291374
+      ],
+      "zero_crossing_rate": 0.03921879781916281
+    },
+    {
+      "role": "vocal",
+      "recipe_index": 0,
+      "engine": "phoneme",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.04899344663860188,
+      "peak_raw": 8016,
+      "nonzero_frames": 26485,
+      "sha256": "100a9f04ebadcab37d0b41eef4d97a98858dacd587a62d0ec9fecbcda3722096",
+      "centroid_hz": 1509.7402309888903,
+      "flatness": 0.12206482791848927,
+      "band_energy_fraction": [
+        5.570194585417122e-06,
+        0.9844668734698313,
+        0.015216303649422362,
+        0.00031125268616088704
+      ],
+      "zero_crossing_rate": 0.004057898733890256
+    },
+    {
+      "role": "vocal",
+      "recipe_index": 1,
+      "engine": "voice",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.04689520723748307,
+      "peak_raw": 10740,
+      "nonzero_frames": 26482,
+      "sha256": "ecc9e33e1fa730e335f241730cba60a67394e0ce6e566d37bda1de0eaff899fb",
+      "centroid_hz": 2016.0314050594627,
+      "flatness": 0.13879883529586987,
+      "band_energy_fraction": [
+        2.8580016689282093e-06,
+        0.6532832128339472,
+        0.3439135440111151,
+        0.0028003851532687517
+      ],
+      "zero_crossing_rate": 0.010722827380615032
+    },
+    {
+      "role": "acoustic",
+      "recipe_index": 0,
+      "engine": "phys",
+      "patch": {},
+      "note": 60,
+      "rms_fs": 0.13385002357601142,
+      "peak_raw": 16588,
+      "nonzero_frames": 26487,
+      "sha256": "5e289d0ba8b9d479145cba05383e0867bedd85e02fd0bde40e830da2d732c1d8",
+      "centroid_hz": 439.04049511723593,
+      "flatness": 0.0013976546793694898,
+      "band_energy_fraction": [
+        0.0009767890827670665,
+        0.9683978823491226,
+        0.030414322187926005,
+        0.00021100638018439592
+      ],
+      "zero_crossing_rate": 0.003581832401981343
+    },
+    {
+      "role": "acoustic",
+      "recipe_index": 1,
+      "engine": "creative",
+      "patch": {
+        "0": 13
+      },
+      "note": 60,
+      "rms_fs": 0.05819099484756287,
+      "peak_raw": 4694,
+      "nonzero_frames": 26327,
+      "sha256": "b22472cb78741519b0b21ff55934cb765ab690efd883549ba6109c5f78195960",
+      "centroid_hz": 138.41788931678119,
+      "flatness": 0.010719985879303602,
+      "band_energy_fraction": [
+        0.9999955030789871,
+        3.6170311361515796e-06,
+        3.3274629170771117e-07,
+        5.471435850013149e-07
+      ],
+      "zero_crossing_rate": 0.0
+    },
+    {
+      "role": "wavetable",
+      "recipe_index": 0,
+      "engine": "creative",
+      "patch": {
+        "0": 2
+      },
+      "note": 60,
+      "rms_fs": 0.029420425441534143,
+      "peak_raw": 4800,
+      "nonzero_frames": 26485,
+      "sha256": "13ae96fafb89b9377cc81f9a89d8400487e64e9018d95afa1e11c883bbf3fa3c",
+      "centroid_hz": 3227.0610581639903,
+      "flatness": 0.061079154255047605,
+      "band_energy_fraction": [
+        7.320471363476391e-06,
+        0.7937836247434742,
+        0.17441351141601802,
+        0.03179554336914429
+      ],
+      "zero_crossing_rate": 0.005780805458893939
+    },
+    {
+      "role": "wavetable",
+      "recipe_index": 1,
+      "engine": "asset",
+      "patch": {
+        "0": 5
+      },
+      "note": 60,
+      "rms_fs": 0.1028323565362405,
+      "peak_raw": 11349,
+      "nonzero_frames": 26495,
+      "sha256": "37c6c5bfbd8b0ed080e5b5df03f7cf708380c60cf4c2c378a1c990e103b1c8f7",
+      "centroid_hz": 459.8806559345005,
+      "flatness": 0.0008628810596912494,
+      "band_energy_fraction": [
+        6.545009156965467e-06,
+        0.9697535768910097,
+        0.030239875231845743,
+        2.8679874661437293e-09
+      ],
+      "zero_crossing_rate": 0.003559162576652347
+    }
+  ]
+}

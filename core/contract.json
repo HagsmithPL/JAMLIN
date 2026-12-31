@@ -1,0 +1,273 @@
+{
+  "schema": "ai-instrument.contract/0.10",
+  "purpose": "Offline AI-native synthesis, performance sampling, composition and production; network only explicit optional sample acquisition",
+  "entrypoints": {
+    "build": "python3 instrument.py build",
+    "describe": "python3 instrument.py describe",
+    "effects": "python3 instrument.py effects",
+    "capabilities": "python3 instrument.py capabilities",
+    "validate": "python3 instrument.py validate SCORE.json",
+    "render": "python3 instrument.py render SCORE.json NEW_OUTPUT_DIR [--preview]",
+    "selftest": "python3 instrument.py selftest",
+    "baseline_test": "python3 instrument.py baseline-test",
+    "wavegen": "python3 wavegen.py RECIPE.json NEW_TABLE.wav",
+    "meter": "python3 meter.py RAW CHANNELS",
+    "fx_direct": "build/fx ID CHANNELS INPUT.raw OUTPUT.raw [RAW_PARAMS...] [--side SIDE.raw] [--tempo BPM] [--automation LANES.txt] [--targets NOTES.txt] [--scale MASK]",
+    "knowledge": "python3 music.py knowledge",
+    "music_compile": "python3 music.py compile BEAT_INTENT.json",
+    "chord": "python3 music.py chord ROOT QUALITY [INVERSION]",
+    "scale": "python3 music.py scale ROOT MODE LOW HIGH",
+    "roles": "python3 music.py roles ROLE",
+    "phoneme_track": "python3 voice.py track SYLLABLES.json",
+    "speech": "python3 voice.py speech TEXT_FILE NEW_WAV [VOICE]; optional FFmpeg/libflite",
+    "sample_analyze": "python3 sample_tools.py analyze WAV",
+    "sample_slice": "python3 sample_tools.py slice WAV NEW_WAV START END",
+    "wavetable_bank": "python3 sample_tools.py bank RECIPE.json NEW_WAV",
+    "timbre_measure": "python3 timbre_catalog.py",
+    "audio_decode": "python3 audio.py decode LOCAL_AUDIO NEW_RAW [pcm|ffmpeg|chip] [CHIP_FRAMES] [CHIP_TRACK]",
+    "audio_inspect": "python3 audio.py inspect LOCAL_AUDIO [pcm|ffmpeg]",
+    "audio_export": "python3 audio.py export STEREO_RAW NEW_WAV [16|24|32]",
+    "channel_pack": "python3 audio.py pack CHANNEL_RECIPE.json NEW_WAV",
+    "formula_sample": "python3 generators.py formula RECIPE.json NEW_WAV",
+    "spectral_bank": "python3 generators.py spectral-bank RECIPE.json NEW_WAV",
+    "coverage": "python3 coverage.py",
+    "generated_sample_vocal_demo": "python3 demo06.py NEW_OUTPUT_DIR",
+    "acoustic_knowledge": "python3 music.py acoustic",
+    "sfz": "python3 sfz.py LOCAL_BANK.sfz",
+    "sample_search": "python3 sample_sources.py search QUERY [--provider ID]",
+    "sample_resolve": "python3 sample_sources.py resolve PROVIDER EXACT_PATH",
+    "sample_fetch": "python3 sample_sources.py fetch PROVIDER EXACT_PATH NEW_LOCAL_PATH --authorized-cc0",
+    "band_demo": "python3 demo09.py EXTERNAL_ASSETS NEW_OUTPUT_DIR [--fetch] [--amount 0..1]",
+    "take": "python3 instrument.py take SCORE.json",
+    "ideas": "python3 music.py ideas [PATH | MOVE...]",
+    "soundcheck": "python3 instrument.py soundcheck SCORE.json",
+    "external_sounds": "python3 external_sounds.py list",
+    "fetch_pinned_sound": "python3 external_sounds.py fetch ID LOCAL_PATH --authorized",
+    "mpyre_import": "python3 mpyre_pack.py LOCAL_SOUNDPACK NEW_DIR",
+    "studio": "python3 instrument.py studio",
+    "composition": "python3 compose.py score RECIPE.json",
+    "composition_plan": "python3 compose.py generate RECIPE.json",
+    "composition_styles": "python3 compose.py genres",
+    "composition_reflect": "python3 compose.py reflect SCORE.json [BPM]",
+    "midi_import": "python3 midi_io.py score AUTHORIZED.mid [ENGINE]",
+    "midi_export": "python3 midi_io.py write SCORE.json NEW.mid [BPM]",
+    "midi_read": "python3 midi_io.py read AUTHORIZED.mid",
+    "transcribe": "python3 transcribe.py AUTHORIZED_AUDIO [pcm|ffmpeg|basic-pitch]",
+    "compare": "python3 meter.py compare A.raw B.raw",
+    "matched_ab": "python3 meter.py ab A.raw B.raw NEW_DIR",
+    "stretch_build": "./build-stretch.sh",
+    "studio_tests": "python3 test10.py"
+  },
+  "files": {
+    "score_schema": "score.schema.json",
+    "compiled_descriptors": "native-description.json",
+    "effect_descriptors": "fx-description.json",
+    "parameters": "mode-registry.json",
+    "capabilities": "capabilities.json",
+    "test_snapshot": "test-results.json",
+    "source_provenance": "source-manifest.json",
+    "example": "probe-score.json",
+    "music_knowledge": "music-knowledge.json",
+    "timbre_fingerprints": "timbre-catalog.json",
+    "vocal_research": "vocal-research.json",
+    "effect_research": "effect-research.json",
+    "example_sample_vocal": "demo06.py",
+    "acoustic_knowledge": "acoustic-knowledge.json",
+    "sample_sources": "sample-source-catalog.json",
+    "sample_index": "sample-paths.json.gz",
+    "acoustic_research": "acoustic-research.json",
+    "band_demo": "demo09.py",
+    "band_provenance": "demo09-map.json",
+    "humanize": "humanize.py",
+    "sample_quality": "external-sounds.json",
+    "sample_quality_checker": "soundcheck.py",
+    "studio_registry": "studio.py",
+    "research": "research10.json",
+    "studio_example": "studio-probe.json"
+  },
+  "protocol": {
+    "stdout": "one JSON value; failures nonzero exit, diagnostic stderr",
+    "sample_rate_hz": 44100,
+    "block_frames": 32,
+    "max_tracks": 16,
+    "max_voices_per_track": 16,
+    "max_notes": 30000,
+    "score_max_seconds": 300,
+    "fx_max_seconds": 600,
+    "notes": "Native tuple [start_frame,duration_frames,MIDI_pitch,velocity] or object {at,length,pitch,velocity,expression:[[offset_frame,bend_1_16_semitone,level_permille],...]}; native expression per voice, block update; donor engines may latch/ignore pitch. Native release must fit timeline.",
+    "automation": "Track [frame,index,value] block-ceil step; indices 1..7 except FM6 slot 7; phoneme also index 0; index 8 always signed pitch bend (-768..768, 1/16 semitone). Some donor engine fields latch or ignore pitch. Use control.lfo/evaluator/lane to generate curves.",
+    "patch": "8 raw integers or object keyed by string indices; omitted values use descriptor defaults",
+    "assets": "Local authorized paths only. Legacy asset engine WAV mono/downmixed and first SF2 zone; graph audio retains stereo, graph sampler has independent polyphonic key/velocity regions, graph soundfont layers common preset zones. No bundled assets or network acquisition.",
+    "matrix": "ratios_milli, waves, carriers_milli (six each), routes_milli (36 rows destination x source), one-sample delayed modulation; wave enum 0 sine, 1 saw, 2 pulse, 3 triangle, 4 softclip sine",
+    "graph": "Ordered stereo DAG; source nodes include tracks and explicit local audio; DAG effects, mix, sampler, soundfont, warp, network, rubberband, mastering. Delayed cycles allowed inside network, not entire DAG. Inputs must precede nodes. Explicit silence/tails where required. New studio, stretch_hq, nam graph ops are optional.",
+    "graph_side": "Prior stereo source; compatible effects use side chain (e.g. dynamics, vocoder, convolution, spectral_morph); native descriptors authoritative.",
+    "graph_mix": "gain_db -96..24, pan -1..1; unequal stream lengths silence-padded; values limited to signed headroom; FX input/output also safety-bounded; optional gain_db_curve, pan_curve, level_curve arrays [frame,value]; interpolated per sample; level 0 exactly mutes, level 1 nominal. To bypass any effect route dry/wet branches and automate levels.",
+    "raw": "signed i32 LE interleaved, Q15 amplitude, native stems mono, master stereo",
+    "preview": "PCM16 WAV peak-scaled to at most -1 dBFS; not raw master; no graph = mono dry sum",
+    "output": "stem-NN.raw, score.json, report.json, optional master.raw, preview.wav; fresh directory only; render length rounded up to full 32-frame block",
+    "wave_recipe": "{frames:32..8192,partials:[[harmonic,amplitude,phase_turns],...]}; 1..256 partials, 1<=harmonic<frames/2, |amplitude|<=1, |phase_turns|<=100; no arbitrary executable expressions",
+    "fx_automation": "Effect automation [frame,index,raw0..32767], unique ascending frames per lane; linear interpolation from explicit base (Pendel initial parameters required), update at block/hop or effect-specific rate. Native descriptor automation_mask authoritative; mode changes can click/reset, global stretch length and master peak target static. Direct CLI text rows frame index value.",
+    "phoneme": "engine phoneme, 31 symbolic choices query descriptor; [frame,symbol] writes track-wide PHONE lane. Voice helper syllables [frame,duration,midi,velocity,[symbols]], no automatic language guess; overlap rejected. Approximate robot singing not natural speech.",
+    "tune": "Effect tune [p,q,r,mix], p=0 scale mode or fixed MIDI p/32767*127, q=correction, r=smoothing, mix=wet; optional targets [[frame,midi_number]] step-held from 0, overrides scale/fixed pitch; optional 12-bit pitch class scale mask (C bit0), default chromatic. Monophonic, confidence bypass, parallel harmony branches; no live MIDI device.",
+    "asset_bank": "asset mode 5, WAV cycle_frames 16..8192, equal-length cycles, position patch index 5 morphs adjacent frames; adaptive windowed-sinc reading. Mono synthesis. Generate/edit spectral bank on demand.",
+    "music": "Optional symbolic compile_beats uses absolute rational beat notes and constant BPM; knowledge contains scales/chords/rhythm/role/genre priors; timbre catalog actual measured patch probes. Agent free to ignore priors. No stored songs.",
+    "audio": "Native integer PCM WAV 8/16/24/32-bit mono/stereo, sample-rate conversion to 44100 stereo. Optional explicit installed FFmpeg codec or libgme chip adapter. All decoded samples converted to Q15 amplitude; 24/32-bit export does not recover source precision. Input up to 600 seconds; analysis caps spectral/pitch scan at 90 seconds.",
+    "sampler": "Graph node notes tuple or {at,length,pitch,velocity,expression:[[offset_frame,bend_semitones,level_linear,pan],...]}; up to 64 regions, total 30000 matched layer events, note expression 4096 knots. Each region source, key/velocity inclusive ranges, root, start/end (frames), gain_db, pan, tune_cents, rate, attack/release in frames, reverse, loop [start,end,forward|pingpong,crossfade_frames]. Crossfade <= half forward loop, no crossfade for pingpong. Frame-accurate note timing.",
+    "soundfont": "Local SF2 common sampled instrument presets, up to 64 matching zones, overlapping zones, pan, attenuation, tune and loops; no complete SF2 modulators, stereo-linked sample semantics or all generators.",
+    "warp": "Graph source, frames, optional monotonic map [[output_frame,input_frame]] starts at 0 and covers output, optional pitch [[output_frame,semitones]] ±36, formant 0..1. Approximate stereo phase-vocoder style warp, may smear attacks/complex spectra. Independent constant time/pitch optional RubberBand via installed FFmpeg.",
+    "network": "Graph inputs 1..32, modules [kind,input_index,param] 1..64 (source/gain/lowpass/highpass/saturate/sum), up to 256 edges [from,to,delay_frames,gain]. Cycles require >=1 sample delay. Zero-delay edges forward only. Max 5s per delay; 128 MiB delay budget. Output module index. This is a bounded modular network, not arbitrary cycles of every FX.",
+    "mastering": "Graph mastering uses libebur128 integrated LUFS and new true-peak limiter; bounded gain, may not reach loudness to respect ceiling. Not a certified lab meter. Legacy mastering output may differ.",
+    "lpc": "Approximate LPC spectral-envelope vocal resynthesis; effect note targets and control lanes query descriptors. Combine with synth/voice/authorized audio, warp, tune, formant, harmony, modulation and dynamics.",
+    "generator": "Bounded formula recipe {expression,frames,rate,mode:byte|float}; mathematical AST interpreter; no arbitrary execution. Spectral-bank recipe edits equal power-of-two cycles; permitted fields in generators.py. No sample content stored.",
+    "multichannel": "Stereo graph, independent per-channel packing of 1..8 channels via audio.py pack; not arbitrary multichannel FX routing. Recipe {channels:[{path:local stereo raw,channel:0|1},...],bits:16|24|32}; output speaker mask not encoded, channel ordering caller-defined.",
+    "performance": "Graph op performance: frames, notes (sampler note plus optional articulation/id/string), regions OR local sfz, optional pedals {sustain,sostenuto,soft}: [[frame,value],...] step-held at >=0.5; half sustain below .5 lengthens release up to 2.5x. Regions source OR path/decoder; existing sampler controls plus articulation, rr=[group,1-based-position,count], trigger=attack|release|key_release, group/off_by/choke_frames, one_shot, xf_in/xf_out velocity range, native_offsets, veltrack,keytrack, held loop. Key/velocity inclusive, sample end exclusive. Round-robin counter per key/articulation/group, coherent layers. Strict default rejects unmapped notes. 4096 regions, 30000 layer events, 512 decoded sources max, 64 sources and 128MiB native buffers per batch, 512MiB decoded scratch budget. No network in render.",
+    "sfz": "Local SFZ subset: control/global/master/group/region and bounded relative includes; explicit region articulations from sw_last ks:MIDI, switch metadata only, list of accepted opcodes in sfz.SUPPORTED; unknown opcodes/directives reject. Explicit loop points required. Real banks may need translation. No implicit keyswitch MIDI/control state, macro support or full SFZ engine.",
+    "strings": "Graph op strings: frames, tuning MIDI pitches (1–12 strings), notes at,length,pitch,velocity,string, articulation pick|hammer|pull|slide|mute|harmonic, decay seconds, position normalized, pan, glide frames, expression. Optional preceding excitation audio. Max fret default 24; harmonic is octave above note. One voice per string, carry for active legato; delay-line approximation.",
+    "amp_model": "Graph op amp_model source, oversample 1|2|4, stages 1–4, drive 1–40, bias -0.8..0.8, sag 0..1, bass_clean 0..1, hp_hz 10..1500, lp_hz 500..18000, tone -1..1, gain 0..4, mix 0..1. Static model parameters; use existing downstream automation and graph IR convolution. Original model, not proprietary amp reproduction.",
+    "sympathetic": "Graph op sympathetic source,pitches (1–88 MIDI values 24..108), pedal [[frame,0..1],...] linearly interpolated, wet 0..1, closed_decay/open_decay seconds. Driven tuned modal rings, not a complete piano model.",
+    "source_catalog": "34 provider routes + pinned 14442 candidate paths across 5 CC0 repositories (gzip metadata only). Resolve returns exact asset URL/bytes/license caveat. Explicit authorized fetch only for indexed isolated CC0 assets after provenance review; no redirects; byte limit and magic verification + SHA256; no credentials, protected music or full bank downloads. Additional pinned CC BY or CC0 pack/IR routes are exposed by external_sounds.py. For other authorized local samples, supply path manually. No guarantee network availability.",
+    "physical_planning": "acoustic_music.fret_voicing/strum and drum_humanize provide opt-in bounded playable fret/string and two-hand/two-foot sequence planning. acoustic-knowledge.json supplies technique and range priors, not enforced genre rules.",
+    "humanize": {
+      "input": "Optional top-level score/0.8 or beat intent. Number 0..1 = amount. Omit or set 0 for bypass. Object defaults below.",
+      "defaults": {
+        "amount": 0.5,
+        "seed": 0,
+        "timing_ms": 7,
+        "velocity": 6,
+        "gate": 0,
+        "parts": {}
+      },
+      "ranges": {
+        "amount": [
+          0,
+          1
+        ],
+        "seed": "integer",
+        "velocity": "integer 0..30",
+        "timing_ms": [
+          0,
+          40
+        ],
+        "gate": [
+          0,
+          0.3
+        ],
+        "parts": "object keyed by note-source ID, local amount default 1 multiplies global. Other local bounds as above except no seed or parts. Optional group nonblank string default band, offset_ms -50..50 default 0."
+      },
+      "example": {
+        "amount": 0.7,
+        "seed": 9,
+        "parts": {
+          "bass": {
+            "group": "time"
+          },
+          "kit": {
+            "group": "time"
+          },
+          "piano": {
+            "group": "piano",
+            "offset_ms": 6,
+            "gate": 0.05
+          },
+          "lead": {
+            "amount": 0
+          }
+        }
+      },
+      "scope": [
+        "native",
+        "sampler",
+        "soundfont",
+        "performance",
+        "strings"
+      ],
+      "timing": "Amount scales offset, timing range, velocity deviation and fractional gate range. Same group and effective timing/offset share timing for simultaneous attacks. Related drift between attacks. 32-frame increments for groups with native tracks. Other groups use single frames. Keep relative expression knots, pitch, authored automation, pedals and phonemes. Recheck short runs or separate parts with different constraints.",
+      "limits": "Explicit performance velocity zones and sampler releases checked. External SFZ/SF2 zone coverage and real voice budgets can still fail during rendering. Lock velocity to zero variation for sparse external banks. Preserve pitch-dependent articulation manually.",
+      "output": "take prints a detached plain score. When humanize is present, render keeps score.json and take.json. Re-render take.json to freeze changes. Asset paths still need their source files."
+    },
+    "optional_producer": {
+      "installed_if": "optional/producer/producer.py",
+      "use": "Only on request. Remove directory to omit. music.py ideas without arguments still gives reflection prompts. No downloads or listening claims.",
+      "cli": "python3 optional/producer/producer.py",
+      "tests": "python3 optional/producer/test_producer.py .",
+      "examples": "optional/producer/AGENTS.md"
+    },
+    "soundcheck": {
+      "purpose": "Advisory actual note/region matching on the prepared take; available versus used velocity recording sets, round robin, articulations, pitch stretch and downstream convolution candidates. Included in render report for sample graphs. No new score schema, no mutations or ratings; zero or one layer can be intentional.",
+      "limits": "Metadata and topology only. External/internally mapped instruments may be unknown. Different files can hold identical sounds; a convolution need not be a cabinet. No claim of listening. Cabinet recommendations apply when electric guitar/bass amp color is intended.",
+      "song_reproduction": "Use isolated, explicitly licensed external material. All demo assets are outside the package and digest checked."
+    },
+    "external_sounds": {
+      "purpose": "Pin small authorized external samples and IRs by exact size and SHA256. No renderer network.",
+      "mpyre": "History Of Sky CC BY 4.0 soundpack v1.0.3, four 80 KiB FSMP slots with IMA ADPCM at 22050 Hz. Import local PCM, manifest.json and ready-to-use regions.json; approximate loop restart. Not firmware execution. No protected songs fetched.",
+      "cabinet": "Jester Dyne CC0 1.0 captures. An amp-model node can feed a convolve effect with an audio side node. Level match before use."
+    },
+    "studio": {
+      "node": {
+        "id": "node",
+        "op": "studio",
+        "source": "prior",
+        "processor": "compress",
+        "params": {
+          "threshold_db": -20,
+          "ratio": 4,
+          "attack_ms": 5,
+          "release_ms": 150
+        },
+        "side": "key",
+        "automation": {
+          "threshold_db": [
+            [
+              0,
+              -20
+            ],
+            [
+              44100,
+              -16
+            ]
+          ]
+        }
+      },
+      "registry": "instrument.py studio; [default,min,max,automatable] per named parameter",
+      "side": "compress/equalizer/spectrum/vocoder; impulse_morph requires both side and side2; both IRs <=4 sec; source duration unchanged",
+      "mix": "static zero exact bypass; wet defaults 1; no compulsory processing; most curves sample-updated, spectral/coeff-block updates per algorithm",
+      "limits": "Per processor 30k total automation points, 128 graph nodes, 600s raw. Spectrum/STFT and grains approximate. LR4 magnitude-flat phase-shifted splits; no linear phase claim. Compressor detector/sidechain and limiter lookahead are offline aligned. Limiter static fully wet ceiling independently checked by libebur128. Not a real-time plugin host."
+    },
+    "meter": {
+      "backend": "libebur128 1.2.6 MIT; R128 integrated, short-term, momentary, LRA, true peak; last-window and maxima values; not standards-certified",
+      "compatibility": "loudness_estimate_lufs aliases integrated_lufs; approximate broad-band metrics retained; silent or short yields null loudness",
+      "ab": "compare reports B gain to match A, ab writes matched stereo raw files and report with common peak-safe attenuation; no artistic verdict"
+    },
+    "stretch_hq": {
+      "fields": "source, tempo [.125,8], pitch [-36,36], formant bool default false, formant_semitones [-24,24]",
+      "backend": "Optional native Signalsmith MIT; C++17 portable build on first use, exact output length, short input padded; no new dependency for core. Existing warp/RubberBand options retained."
+    },
+    "nam": {
+      "fields": "source, local model .nam, model_rate optional inferred, input_db/output_db [-48,24], mix [0,1]",
+      "backend": "Explicit AI_INSTRUMENT_NAM_RENDER trusted local NAM Core render executable, optional FFmpeg; mono only, no bundled executable/weights/cabinets, no network. No score-defined executable. Inference not tested without external model."
+    },
+    "composition": {
+      "guide": "compose.py STYLE/parts/sections, seed per-part, chord degree sequence or explicit pitch class voicings, motif [beat,duration,scale degree,velocity], arbitrary rhythms and meter 2..12; output ordinary score; reflect possible keys/chords and note counts, no grade gate",
+      "midi": "SMF 0/1 notes, tempo maps; import groups by channel/track; use only authorized material. No sustain/CC/bend/program reproduction. Native note/voice limits apply.",
+      "transcription": "native approximate monophonic note detection from local WAV, explicit FFmpeg other files; optional Basic Pitch runtime not bundled/verified."
+    }
+  },
+  "limits": [
+    "source-only, portable POSIX-oriented; tested on current x86_64 Linux host",
+    "offline renderer; no realtime latency warranty",
+    "fixed 44.1kHz/32-frame blocks",
+    "FM6 factory slots 0..7 only; custom six-op matrix uses creative mode 22",
+    "all 65 families mapped; partial and conditional entries remain; not licensed commercial instrument clones",
+    "nonzero, hash, isolation, load and sanitizer tests are not acoustic fidelity or human listening",
+    "no bundled recordings, samples or external banks",
+    "ASan/UBSan enabled, leak detector disabled in environment; not exhaustive",
+    "full-array FX memory scales with input duration; disk space scales with tracks and nodes",
+    "Autotune approximation: monophonic, 60–1000Hz analysis, not robust on polyphony, octave errors, broad shifts or all consonants; no hard real-time guarantee.",
+    "No live device/MIDI input; rendered time-varying automation is deterministic and offline.",
+    "No natural neural singer, multilingual phonemizer or voice clone bundled; externally produced authorized recordings can be used on demand.",
+    "63 representative implemented capability families, 1 conditional on external assets and 1 partial for exact all-chip emulation. Not exhaustive circuit/model equivalence.",
+    "No general arbitrary polyphonic source separation, full SF2 spec, arbitrary format guarantee or real-time hardware input; pitch correction monophonic and warp approximated.",
+    "Sample-rate conversion and ingest reduce to Q15; exported 24/32-bit PCM stores the existing signal in wider container.",
+    "Optional external FFmpeg, libflite, RubberBand, libgme features depend on host installation. No auto-downloads."
+  ]
+}

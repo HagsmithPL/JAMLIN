@@ -1,0 +1,345 @@
+{
+ "use": {
+  "schema": "ai-instrument.producer/0.1",
+  "needs": "Python 3.10+ stdlib. Score edits target JAMLIN Core score schema 0.8. No network or downloads.",
+  "cli": "python3 producer.py [get ID... | root FILE.wav MIDI | bank manifest.json [--assets DIR] | choose BANK_REPORT KIND MIDI | audit SCORE BPM BARS [--beats N] | trial SCORE BPM PART space|bend FIRST_BAR BARS [--beats N] | compare A/report.json B/report.json | motion SOURCE NEW_ID BPM BEATS PERIOD_BEATS]",
+  "units": "1-based bars, 4 quarter-note beats by default. 44100 frames/sec. MIDI 60 = sounding C4. trial emits a score, motion emits a single effect node. Redirect to fresh files only. get accepts a path alone or multiple move IDs.",
+  "prompt": "What makes this take worth keeping? If curious, try one change or compare a similar passage from an authorized local reference."
+ },
+ "decision": "Optional experiments. A clue can be an intentional choice. Compare by ear at matched level when possible. Meter readings cannot pick a winner.",
+ "columns": [
+  "when",
+  "try",
+  "0.8 control",
+  "keep if / caveat",
+  "source"
+ ],
+ "paths": {
+  "song": [
+   "intent",
+   "arc",
+   "motif",
+   "variation",
+   "space",
+   "turn",
+   "voicing"
+  ],
+  "acoustic": [
+   "root",
+   "stretch",
+   "layers",
+   "groove",
+   "bend",
+   "gate",
+   "pedal",
+   "cab"
+  ],
+  "dubstep": [
+   "half",
+   "density",
+   "sub",
+   "motion",
+   "answer",
+   "print",
+   "duck",
+   "drop"
+  ],
+  "drums": [
+   "groove",
+   "touch",
+   "density",
+   "gate",
+   "duck"
+  ],
+  "vocal": [
+   "comp",
+   "ride",
+   "tune",
+   "space",
+   "room"
+  ],
+  "mix": [
+   "balance",
+   "mask",
+   "gate",
+   "room",
+   "mono",
+   "reference"
+  ],
+  "design": [
+   "sub",
+   "motion",
+   "print",
+   "macro",
+   "cab"
+  ],
+  "review": [
+   "root",
+   "balance",
+   "mono",
+   "reference"
+  ]
+ },
+ "moves": {
+  "intent": [
+   "Starting a production",
+   "Write the focal part and one intended feeling per section. In a comparison pass attend separately to rhythm, contour, harmony and lyric stress.",
+   "Keep section plan outside score. music.py knowledge + roles",
+   "Can identify what should be noticed first. Instrumental music may use a texture as the hook.",
+   "listen"
+  ],
+  "arc": [
+   "Loop has no destination",
+   "Map setup, rise, peak and aftermath. Plan one audible handoff into each new section. Try a quiet peak when intimacy is the goal.",
+   "music.py compile + mix.inputs[].level_curve",
+   "Sections differ at equal level. A deliberate static groove may need only small changes.",
+   "arc"
+  ],
+  "motif": [
+   "Hook wanders",
+   "Sketch a short rhythmic gesture. Repeat its outline, then answer with a different contour or ending. Leave room after the high point.",
+   "music.py scale + beat_notes",
+   "Identity survives a single dry voice. Avoid adding a countermelody just to fill rests.",
+   "contour"
+  ],
+  "variation": [
+   "Repeated bars feel copied",
+   "Keep an anchor. Change only the last attack, duration or accent of one phrase. Have a second player answer in that gap.",
+   "notes[].at,length,velocity or native note tuples",
+   "Next downbeat feels prepared. Leave hypnotic or dance anchors alone if intentional.",
+   "mutate"
+  ],
+  "space": [
+   "Every part enters in every bar",
+   "Suspend one backing part for a phrase and bring it back at a boundary. Compare against the busy take.",
+   "trial space removes attacks only. Use mix.inputs[].level_curve for fades.",
+   "Foreground becomes clearer without losing propulsion. Notes already held may ring.",
+   "subtract"
+  ],
+  "turn": [
+   "Section boundary goes unnoticed",
+   "Add one nonrecurring pickup, reversed original hit or stop. Leave the next downbeat clear.",
+   "sampler.regions[].reverse or notes",
+   "A recognizable transition survives without an extra permanent layer.",
+   "unique"
+  ],
+  "voicing": [
+   "Two comping parts duplicate the same register",
+   "Keep the rhythm guitar short. Try piano thirds/sevenths in a separate register or play only replies. Check actual sounding pitches.",
+   "music.py chord inversion + acoustic_music.fret_voicing",
+   "Distinct roles stay audible in mono. Deliberate doubling can be the intended sound.",
+   "mask"
+  ],
+  "root": [
+   "Pitched sample before mapping",
+   "Measure sustained pitch against declared root and adjacent octaves. Confirm intentional transposition. Rebuild zones around verified sounding MIDI keys and choose closer recordings.",
+   "root WAV MIDI or bank MANIFEST + choose REPORT KIND MIDI then performance.regions[].root,key,tune_cents",
+   "Verify a held note in the rendered output. Skip drums, noisy attacks and chords. A strong overtone may fool pitch tracking.",
+   "logic"
+  ],
+  "stretch": [
+   "Sparse samples or pitch-dependent tone jumps",
+   "Inspect largest note-to-root jumps. Compare the outlier with a closer recording at the same dynamic, including its attack and decay.",
+   "performance.regions[].key,root,articulation",
+   "Keep if transitions sound consistent. Three semitones is a review trigger only. Intentional repitching is valid.",
+   "sampler"
+  ],
+  "layers": [
+   "Quiet notes are just smaller copies of loud ones",
+   "Use genuinely different soft and hard recordings, match their roots, then audition a slow velocity sweep. Use RR for repeated strikes within each layer.",
+   "performance.regions[].velocity,xf_in,xf_out,rr",
+   "No dead velocities or volume cliff. If layers comb, use a switch. RR alone cannot supply the missing soft timbre.",
+   "sampler"
+  ],
+  "groove": [
+   "Band feels rigid or drifts",
+   "Keep pulse anchors, then shift one role against them. Treat timing and accents separately. Move linked hits together, including mics.",
+   "Adjust note frames and velocities. music.py swing affects offbeat eighths of native beat notes only.",
+   "Phrase gains feel without losing the downbeat. Avoid unrelated random jitter across every player.",
+   "grooves"
+  ],
+  "touch": [
+   "Drums sound mechanically repeated",
+   "Program strong and weak strokes before shifting hits. Try softer lead-in notes and a playable fill. Keep tied kick and cymbal hits aligned.",
+   "acoustic_music.drum_humanize for GM limb check. Strip limb field for score. performance rr and off_by",
+   "Check both feet and both hands. A deliberately quantized beat may only need accents. Community suggestion.",
+   "discussion"
+  ],
+  "bend": [
+   "All guitar notes use one bend shape",
+   "Start from a straight take. Bend into a selected target or delay vibrato on long notes. Keep passing notes plain for comparison.",
+   "trial bend zeros only pitch in selected expressions. Native bend16 differs from performance semitones.",
+   "Pitch contour follows a phrase or technique. Do not remove a repeated deliberate hook.",
+   "bends"
+  ],
+  "gate": [
+   "Kick and bass blur or feel late",
+   "Check note ends and release tails against kick attacks. Compare removing an overlap or moving a bass pickup before adding compression.",
+   "notes length, adsr release_ms, performance release frames",
+   "Both attacks read and bass still sustains where needed. One-shot samples ignore note length.",
+   "kick"
+  ],
+  "pedal": [
+   "Piano chord changes smear",
+   "Try a damper lift before a harmonic change and reengage after the next attack. Keep overlapping tones that belong to both chords.",
+   "performance.pedals.sustain step lane, sympathetic.pedal continuous lane",
+   "Clear changes with connected phrases. Compare physical key releases with pedal-held voices.",
+   "local"
+  ],
+  "cab": [
+   "Amp-driven DI guitar sounds fizzy or distant",
+   "Compare a dry baseline with a real cabinet response after the amp. Back off drive before boosting highs.",
+   "amp_model then convolve with side=local IR node; max 4 s",
+   "Check attack in the band. Avoid double cabinet filtering if the recording already includes one.",
+   "cab"
+  ],
+  "half": [
+   "Classic dubstep starting pocket",
+   "Try 140 BPM in 4/4, kick on 1, snare on 3. Add offbeat hat motion, then move a kick pickup against the bass.",
+   "music.py compile uses zero-based beats 0 and 2; drum engine",
+   "Slow backbeat works against faster upper motion. Two-step and other styles can depart from this.",
+   "half"
+  ],
+  "density": [
+   "Bass and percussion keep interrupting one another",
+   "Leave percussion gaps under active bass phrases. Put fills where the bass holds or rests.",
+   "Edit beat_notes before processing",
+   "Call and answer remain distinct. Keep intentional unison punches.",
+   "density"
+  ],
+  "sub": [
+   "Distortion makes bass weight unstable",
+   "Render a centered simple sine underneath a separate textured mid voice. Reduce competing lows in the mid path and check polarity.",
+   "analog patch index 0=3, 1=0, 2=0, 3=0; creative mode 10; filter_models high-pass on mid only",
+   "Mono has stable weight and midrange gives pitch on small speakers. Skip extra sub if one voice already covers it.",
+   "riot"
+  ],
+  "motion": [
+   "Static bass needs rhythmic movement",
+   "Try a filter on the mid voice cycling every 0.75 quarter beats (dotted eighth). Compare 0.5 or 1 beat and reduce depth if it steals the groove.",
+   "motion MID NEW_ID BPM BEATS 0.75 emits filter_models with cutoff automation. Route NEW_ID to mix instead of MID.",
+   "Motion supports drum accents. Do not modulate every phrase identically.",
+   "edm"
+  ],
+  "answer": [
+   "Drop repeats a single bass gesture",
+   "Sketch A B A C. Return to the opening gesture and replace the last reply with a contrasting timbre or a rest.",
+   "Separate native tracks or sampler articulations; mix.inputs[].gain_db_curve",
+   "Recognizable return and an audible turnaround. Keep alternatives sparse.",
+   "riot"
+  ],
+  "print": [
+   "Complex patch has one useful moment",
+   "Render an original phrase dry, crop the strong gesture, fade the ends, remap or reverse a copy. Keep original controls for recall.",
+   "instrument.py render, audio.py export, sample_tools.py slice, sampler",
+   "Gestures land tightly without clicks. Render with headroom and avoid normalizing every hit.",
+   "routing"
+  ],
+  "duck": [
+   "Sustaining bass hides the kick only on hits",
+   "Try a shorter tail first, then key bass dynamics from the kick. Use a drawn gain curve for explicit recovery timing.",
+   "effect dynamics source=bass side=kick, or mix.inputs[].gain_db_curve",
+   "Kick emerges and sustained pitch remains. Keep detector centered. Do not assume a release knob exists in 0.8 dynamics.",
+   "low"
+  ],
+  "drop": [
+   "Big entry feels flat",
+   "Reduce sub, width or part count in the preceding phrase. Restore one element on the intended impact. Compare at fixed output gain.",
+   "mix.inputs[].level_curve per input, note rests or a bypass branch",
+   "Peak is easier to locate without extra limiting. Preserve flow if silence hurts the groove.",
+   "arc"
+  ],
+  "macro": [
+   "Promising sound design gets lost",
+   "Snapshot the score and seed. Lock pitch and rhythm. Vary one parameter family at a time. Save winning settings with context.",
+   "Copy patch and effect params. Map automation only to lanes enabled in instrument.py effects.",
+   "Decision is reproducible. A linked macro must translate each target range independently.",
+   "rack"
+  ],
+  "comp": [
+   "Vocal take has uneven phrasing",
+   "Compare whole phrases first. Combine strong takes around breaths or low energy. Preserve consonants and review joins solo and with backing.",
+   "Use local audio regions, start/end, attack/release, mix.inputs[].level_curve overlaps",
+   "No clicks, doubled consonants or changes of room. Keep emotional continuity over surgical perfection.",
+   "comp"
+  ],
+  "ride": [
+   "Words disappear or compression pumps",
+   "Adjust outsized syllables before compression, then ride the phrase against competing parts downstream.",
+   "mix.inputs[].gain_db_curve before dynamics and a separate mix after",
+   "Articulation stays readable and breaths remain natural. Check before adding a gate.",
+   "ride"
+  ],
+  "tune": [
+   "Singing drifts in exposed passages",
+   "Define intended stable targets. Compare gentle correction on held vowels with bypass on transitions, breaths and consonants.",
+   "effect tune targets in MIDI, dry/wet mix.inputs[].level_curve branches",
+   "Intonation improves without flattening slides. Hard quantization is a separate aesthetic choice.",
+   "local"
+  ],
+  "balance": [
+   "Starting a mix",
+   "Set one focal part, then add its rhythmic and harmonic support. Mute and reintroduce each at a low monitoring level. Compare before dynamics.",
+   "mix input gain_db and pan, then mix.inputs[].gain_db_curve for section rides",
+   "Hierarchy holds across quiet and dense passages. Loudness alone is not evidence of quality.",
+   "reference"
+  ],
+  "mask": [
+   "A part vanishes only in the full mix",
+   "Mute the suspected competitor for a passage. Try register, note length or level first. Then try a small band cut on the less important part.",
+   "mix.inputs[].gain_db_curve, effect eq, or dynamics side",
+   "Both roles become intelligible. Spectral overlap alone is not a defect.",
+   "mask"
+  ],
+  "room": [
+   "All instruments sit at the same distance",
+   "Keep dry paths. Feed selected parts at different gains to a shared return. Start with less send for already ambient recordings.",
+   "Build a second mix for sends -> effect reverb params[3]=32767 -> mix with dry bus. Allow tail time.",
+   "Depth increases without softening attacks. Check that the return adds no duplicate dry path.",
+   "mixer"
+  ],
+  "mono": [
+   "Width disappears on small speakers",
+   "Fold stereo to mono. Compare center elements and bass before and after widening. Test timing and polarity of correlated layers.",
+   "effect pan params [16384,0,0,32767] for mono audition; inspect correlation",
+   "Lead and pulse remain audible. Global correlation cannot rule out local cancellation.",
+   "mono"
+  ],
+  "reference": [
+   "Judging two renders or a local authorized reference",
+   "Choose equivalent passages, match loudness with attenuation, and compare one quality per pass. Swap order and repeat. Keep a tie option.",
+   "compare two 0.8 reports or meter JSON files. Apply returned trims only for playback.",
+   "Require repeatable evidence. Band deltas guide attention, never force spectrum matching or a quality score.",
+   "reference"
+  ]
+ },
+ "sources": {
+  "listen": "https://online.berklee.edu/takenote/four-critical-listening-tips-for-songwriters/",
+  "arc": "https://makingmusic.ableton.com/dramatic-arc",
+  "contour": "https://makingmusic.ableton.com/creating-melodies-1-contour",
+  "mutate": "https://makingmusic.ableton.com/creating-variation-2-mutation-over-generations",
+  "subtract": "https://makingmusic.ableton.com/arranging-as-a-subtractive-process",
+  "unique": "https://makingmusic.ableton.com/unique-events",
+  "logic": "https://support.apple.com/guide/logicpro/quickly-create-an-instrument-lgcp4eecaaff/mac",
+  "sampler": "https://www.ableton.com/en/live-manual/12/live-instrument-reference/",
+  "grooves": "https://www.ableton.com/en/live-manual/12/using-grooves/",
+  "discussion": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/10qxlhk",
+  "bends": "https://www.soundonsound.com/techniques/secrets-expressive-sequencing-part-1",
+  "kick": "https://www.soundonsound.com/techniques/mix-tips-kick-bass",
+  "cab": "https://www.soundonsound.com/techniques/using-di-boxes",
+  "half": "https://blog.soundtrap.com/?p=1288",
+  "density": "https://www.musicradar.com/tuition/tech/14-dubstep-production-tips-178489",
+  "riot": "https://slamacademy.com/blog/virtual-riot-masterclass",
+  "edm": "https://www.edmprod.com/how-to-make-dubstep/",
+  "routing": "https://www.ableton.com/en/live-manual/12/routing-and-i-o/",
+  "low": "https://izotope.com/community/blog/7-tips-for-mixing-the-low-end",
+  "rack": "https://www.ableton.com/en/manual/instrument-drum-and-effect-racks/",
+  "comp": "https://www.ableton.com/en/live-manual/12/comping/",
+  "ride": "https://www.soundonsound.com/sound-advice/q-can-set-vocal-levels-using-clip-gains?amp=",
+  "reference": "https://izotope.com/community/blog/13-tips-for-using-references-while-mixing",
+  "mask": "https://izotope.com/community/blog/what-is-frequency-masking",
+  "mixer": "https://www.ableton.com/en/live-manual/12/the-mixer/",
+  "mono": "https://izotope.com/community/blog/mono-vs-stereo",
+  "local": "Project proposal based on 0.8 contract and source. Confirm by controlled audition."
+ }
+}

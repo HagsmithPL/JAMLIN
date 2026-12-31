@@ -1,0 +1,14 @@
+{
+  "schema":"ai-instrument.effect-research/0.5",
+  "references":[
+    {"name":"HeadRush Prime/Core MIDI vocal harmony","url":"https://support.headrushfx.com/en/support/solutions/articles/69000864097-prime-and-core-how-to-control-the-vocal-harmony-effect-using-a-midi-keyboard","finding":"MIDI-held notes select harmony targets. Adopt note-target lanes and multiple independent graph branches, not a pedal UI."},
+    {"name":"x42 Auto Tune / zita-at1","url":"https://www.x42-plugins.com/x42/x42-autotune","finding":"Monophonic correction can use MIDI or selected pitch classes; the documented resampling approach is primarily correction of small errors, not transparent transposition. No code imported."},
+    {"name":"Autotalent reference card","url":"https://web.mit.edu/tbaran/www/autotalent-0.2_refcard.pdf","finding":"Independent correction strength, fixed note, scale, smoothness, formant and wet/dry controls are useful. No code imported."},
+    {"name":"YIN pitch estimation paper","url":"https://pubmed.ncbi.nlm.nih.gov/12002874/","finding":"Periodic signal estimation using autocorrelation-derived methods. Implemented normalized correlation and first salient peak; not YIN implementation."},
+    {"name":"Aalto speech processing PSOLA","url":"https://speechprocessingbook.aalto.fi/Representations/Pitch-Synchoronous_Overlap-Add_PSOLA.html","finding":"Pitch-synchronous overlapping short waveform grains can adjust fundamental frequency with less effect on timbre than simple resampling. Compact original peak-aligned approach, not a full robust PSOLA implementation."},
+    {"name":"Signalsmith Stretch","url":"https://github.com/Signalsmith-Audio/signalsmith-stretch","finding":"Candidate for higher-fidelity pitch, variable stretch and formant compensation; not embedded or claimed tested in 0.5."},
+    {"name":"Voice and sampler source research","file":"vocal-research.json","finding":"Existing firmware/model candidate evidence retained. GPL speech engines not copied into this host; optional external speech adapter; existing Nullwave formant voice preserved."}
+  ],
+  "implemented":{"pitch_detection":"original normalized autocorrelation, confidence threshold, peak interpolation, monophonic","pitch_correction":"original target-period overlap add, scale mask and explicit notes, smoothness, bypass uncertain input","formant":"original approximate spectral envelope warp, not independent perfect formant preservation","vocal":"original synthetic source-filter 31 phone states, no neural dependency","control":"indexed raw automation, MIDI-equivalent note targets, independent parallel harmonies, shared sample clock"},
+  "not_embedded":["full commercial pedal emulations","neural singing models/voice cloning weights","full plugin host","human GUI","GPL source from vocal projects"]
+}

@@ -1,0 +1,726 @@
+{
+  "schema": "ai-instrument.modes/0.6",
+  "creative": {
+    "raw_patch_indices": {
+      "0": "mode",
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D",
+      "5": "E",
+      "6": "F",
+      "7": "LEVEL"
+    },
+    "raw_range": [
+      0,
+      127
+    ],
+    "common": {
+      "C": "also shared LFO rate",
+      "E": "also tone lowpass",
+      "LEVEL": "gain .1+.75*(raw/127)",
+      "unused": "macros not listed have no independent mode-specific behavior"
+    },
+    "modes": [
+      {
+        "id": 0,
+        "name": "FM2",
+        "mechanism": "two-operator phase modulation",
+        "macros": {
+          "A": "modulator ratio 0.5..8",
+          "B": "index 0.05..5.05"
+        }
+      },
+      {
+        "id": 1,
+        "name": "ADDITIVE",
+        "mechanism": "harmonic additive",
+        "macros": {
+          "A": "spectral slope",
+          "B": "even attenuation",
+          "C": "harmonic phase motion"
+        }
+      },
+      {
+        "id": 2,
+        "name": "WAVETABLE",
+        "mechanism": "bandlimited shape morph",
+        "macros": {
+          "A": "shape position",
+          "B": "motion depth"
+        }
+      },
+      {
+        "id": 3,
+        "name": "VECTOR",
+        "mechanism": "four-shape vector",
+        "macros": {
+          "A": "X",
+          "B": "Y",
+          "C": "X motion"
+        }
+      },
+      {
+        "id": 4,
+        "name": "WSEQ",
+        "mechanism": "stepped waveform sequence",
+        "macros": {
+          "A": "steps per second"
+        }
+      },
+      {
+        "id": 5,
+        "name": "TERRAIN",
+        "mechanism": "two-dimensional nonlinear trajectory",
+        "macros": {
+          "A": "X fold",
+          "B": "Y fold",
+          "C": "Y ratio"
+        }
+      },
+      {
+        "id": 6,
+        "name": "VPS",
+        "mechanism": "variable phase split",
+        "macros": {
+          "A": "pivot",
+          "B": "split"
+        }
+      },
+      {
+        "id": 7,
+        "name": "FOLD",
+        "mechanism": "wavefold/ring blend",
+        "macros": {
+          "A": "fold amount",
+          "B": "ring blend",
+          "C": "ring ratio"
+        }
+      },
+      {
+        "id": 8,
+        "name": "SYNC",
+        "mechanism": "oscillator reset",
+        "macros": {
+          "A": "slave ratio"
+        }
+      },
+      {
+        "id": 9,
+        "name": "ACID",
+        "mechanism": "nonlinear ladder slide/accent",
+        "macros": {
+          "A": "cutoff",
+          "B": "saw/pulse switch",
+          "C": "filter decay",
+          "D": "velocity accent",
+          "E": "resonance and tone",
+          "F": "glide"
+        }
+      },
+      {
+        "id": 10,
+        "name": "GROWL",
+        "mechanism": "wavetable/PM nonlinear blend",
+        "macros": {
+          "A": "shape",
+          "B": "index",
+          "C": "drive"
+        }
+      },
+      {
+        "id": 11,
+        "name": "ENSEMBLE",
+        "mechanism": "six detuned saws",
+        "macros": {
+          "A": "detuning"
+        }
+      },
+      {
+        "id": 12,
+        "name": "TINE",
+        "mechanism": "decaying PM tine",
+        "macros": {
+          "A": "index",
+          "B": "index decay",
+          "C": "drive",
+          "D": "decay"
+        }
+      },
+      {
+        "id": 13,
+        "name": "BOW",
+        "mechanism": "nonlinear delay string",
+        "macros": {
+          "A": "bow drive",
+          "B": "friction",
+          "C": "loss",
+          "D": "feedback loss"
+        }
+      },
+      {
+        "id": 14,
+        "name": "BLOW",
+        "mechanism": "nonlinear delay air-column",
+        "macros": {
+          "A": "pressure",
+          "B": "feedback drive",
+          "C": "loss",
+          "D": "feedback loss"
+        }
+      },
+      {
+        "id": 15,
+        "name": "BYTEBEAT",
+        "mechanism": "original integer formula",
+        "macros": {
+          "A": "clock",
+          "B": "nonlinear shaping switch"
+        }
+      },
+      {
+        "id": 16,
+        "name": "CHAOS",
+        "mechanism": "bounded nonlinear oscillator",
+        "macros": {
+          "A": "chaos coefficient"
+        }
+      },
+      {
+        "id": 17,
+        "name": "INSECT",
+        "mechanism": "gated buzz",
+        "macros": {
+          "A": "carrier harmonic",
+          "B": "pulse sharpness",
+          "C": "pulse rate"
+        }
+      },
+      {
+        "id": 18,
+        "name": "RAIN",
+        "mechanism": "random decaying impulses",
+        "macros": {
+          "A": "density",
+          "B": "decay"
+        }
+      },
+      {
+        "id": 19,
+        "name": "CHIP",
+        "mechanism": "quantized pulse",
+        "macros": {
+          "A": "pulse width",
+          "B": "quantization"
+        }
+      },
+      {
+        "id": 20,
+        "name": "FM_DRUM",
+        "mechanism": "decaying PM/noise",
+        "macros": {
+          "A": "FM index",
+          "B": "amplitude decay",
+          "C": "ratio",
+          "D": "modulator decay",
+          "E": "pitch drop and tone"
+        }
+      },
+      {
+        "id": 21,
+        "name": "FOF",
+        "mechanism": "formant wavelet train",
+        "macros": {
+          "A": "first frequency",
+          "B": "first decay",
+          "C": "second frequency"
+        }
+      },
+      {
+        "id": 22,
+        "name": "MATRIXFM",
+        "mechanism": "six operator delayed modulation matrix",
+        "macros": {
+          "B": "default matrix route depth; explicit matrix overrides"
+        }
+      },
+      {
+        "id": 23,
+        "name": "DIVIDER",
+        "mechanism": "shared running clock, octave/string footages",
+        "macros": {
+          "A": "two-footage amount",
+          "B": "higher octave amount",
+          "C": "sine blend"
+        }
+      },
+      {
+        "id": 24,
+        "name": "HAND_DRUM",
+        "mechanism": "dispersive modal membrane, strike/noise",
+        "macros": {
+          "A": "mode ratio 2",
+          "B": "mode ratio 3",
+          "C": "mode ratio 4",
+          "D": "damping",
+          "F": "strike noise decay"
+        }
+      },
+      {
+        "id": 25,
+        "name": "JAWARI",
+        "mechanism": "driven pluck, nonlinear bridge buzz",
+        "macros": {
+          "A": "strike",
+          "B": "loss lowpass",
+          "C": "bridge buzz",
+          "D": "decay"
+        }
+      },
+      {
+        "id": 26,
+        "name": "PSG",
+        "mechanism": "clock divisor, pulse/triangle/noise, stepped DAC",
+        "macros": {
+          "A": "duty ratio",
+          "B": "mode",
+          "C": "noise clock",
+          "D": "noise blend"
+        }
+      },
+      {
+        "id": 27,
+        "name": "REED",
+        "mechanism": "pressure-driven nonlinear reed and reflected tube",
+        "macros": {
+          "A": "pressure",
+          "B": "opening stiffness",
+          "C": "breath",
+          "D": "bell loss"
+        }
+      },
+      {
+        "id": 28,
+        "name": "RESON_KICK",
+        "mechanism": "triggered pitch sweep and decaying saturated oscillator",
+        "macros": {
+          "A": "sweep depth",
+          "B": "decay",
+          "C": "sweep rate",
+          "D": "impact",
+          "F": "drive"
+        }
+      },
+      {
+        "id": 29,
+        "name": "METAL_HAT",
+        "mechanism": "inharmonic oscillators, noise, highpass and damping",
+        "macros": {
+          "A": "frequency multiplier",
+          "B": "decay",
+          "C": "filter",
+          "D": "noise amount"
+        }
+      }
+    ]
+  },
+  "asset": {
+    "mode_ids": {
+      "0": "SAMPLE",
+      "1": "GRAIN",
+      "2": "SLICE",
+      "3": "WAVETABLE",
+      "4": "SF2",
+      "5": "WAVETABLE_BANK"
+    },
+    "patch_notes": {
+      "1": "tune semitones, live; pitch event index 8 applies to samples",
+      "2": "reverse >63; latched",
+      "3": "off/file/full loop; latched; SF2 own loop",
+      "4": "grain 15..165ms or slice count 2..64; latched",
+      "5": "grain start position, or bank scan between equal-cycle frames",
+      "6": "grain jitter / onset slicing >63",
+      "7": "level"
+    },
+    "limits": "WAV PCM16/24 or float, stereo downmix; SF2 one zone; wavetable user asset no mipmapping; cycle bank uses adaptive windowed-sinc for speed>1, not ideal bandlimited tables"
+  },
+  "fx": {
+    "raw_range": [
+      0,
+      32767
+    ],
+    "normalized_macros": "p,q,r,mix = raw/32767; defaults .5,.5,.5,1; mix dry/wet except stretch, master peak scaling after blend; Pendel uses donor descriptors and donor defaults",
+    "extra": [
+      {
+        "id": "pan",
+        "params": {
+          "p": "pan position",
+          "q": "stereo width",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "eq",
+        "params": {
+          "p": "center 25..17500 Hz exponential",
+          "q": "gain -12..12 dB",
+          "r": "Q .2..12"
+        }
+      },
+      {
+        "id": "filter_models",
+        "params": {
+          "p": "cutoff 40..11040 Hz squared",
+          "q": "mode floor(q*7.999): LP HP BP notch peak nonlinear ladder variants",
+          "r": "resonance"
+        }
+      },
+      {
+        "id": "dynamics",
+        "params": {
+          "p": "threshold .02..0.9 FS",
+          "q": "compression exponent",
+          "r": "gate when >.75"
+        }
+      },
+      {
+        "id": "multiband",
+        "params": {
+          "p": "low crossover",
+          "q": "high crossover / low saturation",
+          "r": "mid/high saturation"
+        }
+      },
+      {
+        "id": "chorus",
+        "params": {
+          "p": "delay base",
+          "q": "LFO rate",
+          "r": ".15*feedback"
+        }
+      },
+      {
+        "id": "stereo_delay",
+        "params": {
+          "p": "delay .015..975 s",
+          "q": "unused",
+          "r": "feedback"
+        }
+      },
+      {
+        "id": "reverb",
+        "params": {
+          "p": "delay base",
+          "q": "unused",
+          "r": "feedback/decay"
+        }
+      },
+      {
+        "id": "convolve",
+        "params": {
+          "p": "unused",
+          "q": "unused",
+          "r": "unused; side IR required"
+        }
+      },
+      {
+        "id": "frequency_shift",
+        "params": {
+          "p": "shift 5..1000 Hz",
+          "q": "unused",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "stretch",
+        "params": {
+          "p": "duration ratio .5..2",
+          "q": "unused",
+          "r": "unused; wet only, mix ignored"
+        }
+      },
+      {
+        "id": "ring",
+        "params": {
+          "p": "5..1000 Hz",
+          "q": "unused",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "vocoder",
+        "params": {
+          "p": "unused when side",
+          "q": "unused",
+          "r": "unused; side modulator required"
+        }
+      },
+      {
+        "id": "granular_delay",
+        "params": {
+          "p": "lag .06..96 s",
+          "q": "grain 256..8448 frames",
+          "r": ">.5 reverse; >.85 freeze origin"
+        }
+      },
+      {
+        "id": "stutter",
+        "params": {
+          "p": "segment .02..47 s",
+          "q": "alternate mute >.5",
+          "r": "reverse >.5"
+        }
+      },
+      {
+        "id": "tape",
+        "params": {
+          "p": "unused",
+          "q": "wow modulation rate",
+          "r": "hiss"
+        }
+      },
+      {
+        "id": "spectral",
+        "params": {
+          "p": "<.5 freeze, else blur",
+          "q": "unused",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "resonator",
+        "params": {
+          "p": "frequency 55..935 Hz",
+          "q": "unused",
+          "r": "feedback"
+        }
+      },
+      {
+        "id": "spatial",
+        "params": {
+          "p": "interchannel delay",
+          "q": "unused",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "master",
+        "params": {
+          "p": "unused",
+          "q": "soft saturation",
+          "r": "target peak .5..89 FS; gain cap x4"
+        }
+      },
+      {
+        "id": "shaper",
+        "params": {
+          "p": "drive",
+          "q": "hard clip / tanh / fold",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "psx_color",
+        "params": {
+          "p": "9 SPU-style modes",
+          "q": "time scale",
+          "r": "feedback/decay"
+        }
+      },
+      {
+        "id": "transient",
+        "params": {
+          "p": "attack emphasis/reduction",
+          "q": "unused",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "rotary",
+        "params": {
+          "p": "unused",
+          "q": "rotation rate",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "tune",
+        "params": {
+          "p": "0 scale quantization; >0 MIDI target=p*127; explicit targets override",
+          "q": "correction amount",
+          "r": "retune smoothing up to 150ms",
+          "mix": "wet amount; low-confidence frames bypass"
+        }
+      },
+      {
+        "id": "formant",
+        "params": {
+          "p": "envelope warp -12..+12 semitones",
+          "q": "spectral envelope smoothing",
+          "r": "warp strength"
+        }
+      },
+      {
+        "id": "deess",
+        "params": {
+          "p": "highpass 2..8.5kHz",
+          "q": "threshold",
+          "r": "max reduction"
+        }
+      },
+      {
+        "id": "gate",
+        "params": {
+          "p": "threshold",
+          "q": "closed depth 0..-60dB",
+          "r": "release rate"
+        }
+      },
+      {
+        "id": "limiter",
+        "params": {
+          "p": "sample peak ceiling .05..99FS",
+          "q": "input gain 1..8x",
+          "r": "release rate; not true-peak limiter"
+        }
+      },
+      {
+        "id": "utility",
+        "params": {
+          "p": "five modes gain/DC-remove/mono/width/right-polarity",
+          "q": "gain or width",
+          "r": "unused"
+        }
+      },
+      {
+        "id": "shelving",
+        "params": {
+          "p": "crossover 30..10030Hz",
+          "q": "gain -12..12dB",
+          "r": "low shelf below .5, high shelf otherwise"
+        }
+      },
+      {
+        "id": "exciter",
+        "params": {
+          "p": "highpass 500..8000Hz",
+          "q": "amount",
+          "r": "drive"
+        }
+      },
+      {
+        "id": "balance",
+        "params": {
+          "p": "L/R balance",
+          "q": "width 0..2",
+          "r": "balance/MS encode/MS decode/swap mode"
+        }
+      },
+      {
+        "id": "tilt",
+        "params": {
+          "p": "pivot frequency 80..7080 Hz",
+          "q": "tilt gain",
+          "r": "soft saturation blend"
+        }
+      },
+      {
+        "id": "crossover",
+        "params": {
+          "p": "low split 40..2000 Hz",
+          "q": "high split 1000..18000 Hz",
+          "r": "band low/mid/high; sum reconstructs original"
+        }
+      },
+      {
+        "id": "multicomp",
+        "params": {
+          "p": "low threshold",
+          "q": "mid threshold",
+          "r": "high threshold; fixed 180/2500 Hz splits"
+        }
+      },
+      {
+        "id": "filter24",
+        "params": {
+          "p": "cutoff 30..12000 Hz",
+          "q": "resonance",
+          "r": "eight modes LP HP BP notch peak LP24 HP24 saturated LP cascade"
+        }
+      },
+      {
+        "id": "dither",
+        "params": {
+          "p": "2..16 quantization bits",
+          "q": "noise-shaping toggle",
+          "r": "triangular noise amount"
+        }
+      },
+      {
+        "id": "bbd",
+        "params": {
+          "p": "delay and clock",
+          "q": "LFO rate",
+          "r": "feedback"
+        }
+      },
+      {
+        "id": "binaural",
+        "params": {
+          "p": "azimuth -1..1",
+          "q": "mono blend",
+          "r": "far-ear lowpass/intensity"
+        }
+      },
+      {
+        "id": "spaceverb",
+        "params": {
+          "p": "4 scattering network modes",
+          "q": "feedback decay",
+          "r": "damping brightness"
+        }
+      },
+      {
+        "id": "spectral_morph",
+        "params": {
+          "p": "magnitude morph",
+          "q": "side spectral warp",
+          "r": "phase morph; side optional"
+        }
+      },
+      {
+        "id": "lpc",
+        "params": {
+          "p": "excitation 55..550Hz or targets override",
+          "q": "noise excitation blend",
+          "r": "order 6..18"
+        }
+      },
+      {
+        "id": "true_limit",
+        "params": {
+          "p": "ceiling .05..99 FS",
+          "q": "drive",
+          "r": "release; ext peak correction full wet static ceiling"
+        }
+      }
+    ],
+    "pendel": "See fx-description.json for ordered parameter names; donor set_param implementations are authoritative for mapping. --tempo 20..255 BPM, only tempo-aware modules respond.",
+    "automation": "Native descriptor automation_mask determines supported parameter lanes; linear interpolation, DSP block/hop update. Global duration stretch and master peak target remain static. Pendel automated fields must be initialized explicitly. Mix curves allow universal wet/dry control."
+  },
+  "phoneme": {
+    "engine": "phoneme",
+    "phone_param": 1,
+    "symbols": "query native descriptor",
+    "controls": {
+      "0": "breath",
+      "1": "phone id",
+      "2": "formant shift semitones",
+      "3": "brightness",
+      "4": "vibrato depth",
+      "5": "resonance",
+      "6": "transition length",
+      "7": "vibrato rate"
+    }
+  }
+}
